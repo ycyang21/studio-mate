@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>['gesturestart', 'gesturechange', 'gestureend'].forEach(function(t) { document.addEventListener(t, function(e) { e.preventDefault(); }, { passive: false }); });</script>
 <title>行程</title>
-<!-- 家人看行程：只能看行程（時間、名字、地點），看不到任何金額，也不能修改。資料是老師的 App 另外存的一份。 -->
+<!-- 分享連結網頁：只能看行程（時間、名字、地點），看不到任何金額，也不能修改。資料是老師的 App 另外存的一份；
+     每次連上就在手機裡存一份最新的，沒網路時打開會顯示存的那份（網頁本身由 family-sw.js 存）。 -->
 <link rel="manifest" href="manifest-family.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,13 +16,14 @@
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#FAF7F2">
 <style>
-  :root { --bg: #FAF7F2; --card: #FFFFFF; --ink: #1E2A3A; --ink2: #3F4856; --muted: #6B7280; --faint: #9AA0A8; --line: #E8E1D6; --line2: #F1ECE4; --lesson: #1F3A5F; --rent: #C08A1E; --today: #E3EAF3; --sel: #1F3A5F; }
+  :root { --bg: #FAF7F2; --card: #FFFFFF; --ink: #1E2A3A; --ink2: #3F4856; --muted: #6B7280; --faint: #9AA0A8; --line: #E8E1D6; --line2: #F1ECE4; --lesson: #1F3A5F; --rent: #C08A1E; --personal: #C2477F; --today: #E3EAF3; --sel: #1F3A5F; }
   * { box-sizing: border-box; }
   html, body, * { touch-action: pan-x pan-y; } /* 快速點兩下不會放大 */
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
   body { padding: calc(14px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)); max-width: 760px; margin: 0 auto; -webkit-user-select: none; user-select: none; }
   h1 { font-size: 20px; margin: 4px 2px 2px; }
   #updated { font-size: 12px; color: var(--faint); margin: 0 2px 12px; }
+  #updated .off { color: #A8661B; font-weight: bold; }
   .nav { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
   .nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 15px; cursor: pointer; }
   .nav #range { flex: 1; text-align: center; font-weight: bold; font-size: 15px; }
@@ -41,6 +43,10 @@
   .blk .n { font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .blk.rent { background: var(--rent); }
   .blk.lesson { background: var(--lesson); }
+  .blk.personal { background: var(--personal); }
+  .adrow { position: relative; border-bottom: 1px solid var(--line); padding: 2px 2px 0; }
+  .adchip { background: var(--personal); color: #fff; font-size: 10px; font-weight: bold; text-align: center; border-radius: 3px; padding: 0 2px; margin-bottom: 2px; height: 16px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .adlabel { font-size: 9px; color: var(--faint); text-align: right; padding-right: 3px; line-height: 18px; }
   .legend { font-size: 12px; color: var(--muted); margin: 8px 2px 0; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 4px 0 8px; }
   .day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
@@ -50,6 +56,7 @@
   .row .when { flex: 0 0 58px; font-weight: bold; font-variant-numeric: tabular-nums; }
   .row .what .k { font-size: 12px; color: var(--muted); }
   .row.rent .when { color: var(--rent); }
+  .row.personal .when { color: var(--personal); }
   .empty { color: var(--faint); font-size: 14px; }
   .msg { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; font-size: 15px; line-height: 1.7; color: var(--ink2); }
   #safe-top { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
@@ -101,14 +108,18 @@
     // 時間範圍：跟老師的使用表一樣（預設 09–21），有更早／更晚的就往外延
     let hr = share.hours || {};
     let st = (Number.isInteger(hr.start) ? hr.start : 9) * 60, en = (Number.isInteger(hr.end) ? hr.end : 21) * 60;
-    days.forEach(d => (byDay[d] || []).forEach(it => { st = Math.min(st, Math.floor(mins(it.s) / 60) * 60); en = Math.max(en, Math.ceil(mins(it.e) / 60) * 60); }));
+    days.forEach(d => (byDay[d] || []).forEach(it => { if (it.a || it.x) return; st = Math.min(st, Math.floor(mins(it.s) / 60) * 60); en = Math.max(en, Math.ceil(mins(it.e) / 60) * 60); }));
+    // 整天的（例如出國）：放在日期下面一排，不畫在時間表裡；跨天行程的前後段也不用把時間表撐大
+    let maxAll = Math.max(0, ...days.map(d => (byDay[d] || []).filter(it => it.a).length));
+    const adH = maxAll ? maxAll * 18 + 2 : 0;
     const PX = 0.9, H = (en - st) * PX;
     let lines = '', labels = '';
     for (let m = st; m <= en; m += 60) { let top = (m - st) * PX; lines += '<div class="line" style="top:' + top + 'px"></div>'; labels += '<div class="tl" style="top:' + top + 'px' + (m === st ? ';transform:none' : m === en ? ';transform:translateY(-100%)' : '') + '">' + pad(m / 60) + '</div>'; }
     let html = '<div class="nav"><button id="prev" aria-label="上一週">‹</button><div id="range">' + md(days[0]) + '（一）– ' + md(days[6]) + '（日）</div><button id="next" aria-label="下一週">›</button><button id="thisweek">本週</button></div>';
-    html += '<div class="grid"><div class="times"><div class="head"></div><div style="position:relative;height:' + H + 'px">' + labels + '</div></div>';
+    html += '<div class="grid"><div class="times"><div class="head"></div>' + (adH ? '<div class="adrow adlabel" style="height:' + adH + 'px">整天</div>' : '') + '<div style="position:relative;height:' + H + 'px">' + labels + '</div></div>';
     days.forEach(d => {
-      let list = (byDay[d] || []).map(it => ({ it, s0: mins(it.s), e0: mins(it.e) })).sort((a, b) => a.s0 - b.s0);
+      let list = (byDay[d] || []).filter(it => !it.a).map(it => ({ it, s0: Math.max(mins(it.s), st), e0: Math.min(mins(it.e), en) })).filter(c => c.e0 > c.s0).sort((a, b) => a.s0 - b.s0);
+      let allDay = (byDay[d] || []).filter(it => it.a).map(it => '<div class="adchip">' + esc(it.n) + '</div>').join('');
       // 時間重疊的並排
       let cluster = [], end = -1;
       const flush = () => { let n = Math.max(1, ...cluster.map(c => c.lane + 1)); cluster.forEach(c => c.lanes = n); cluster = []; };
@@ -116,15 +127,15 @@
       if (cluster.length) flush();
       let blocks = list.map(c => {
         let w = 100 / c.lanes, h = Math.max(14, (c.e0 - c.s0) * PX - 2);
-        return '<div class="blk ' + (c.it.r ? 'rent' : 'lesson') + '" style="top:' + ((c.s0 - st) * PX) + 'px;height:' + h + 'px;left:calc(' + (w * c.lane) + '% + 2px);width:calc(' + w + '% - 4px)"><div class="t"><div>' + esc(c.it.s) + '</div>' + (h < 35 ? '' : '<div>' + esc(c.it.e) + '</div>') + '</div><div class="n">' + esc(c.it.n) + '</div></div>';
+        return '<div class="blk ' + (c.it.p ? 'personal' : c.it.r ? 'rent' : 'lesson') + '" style="top:' + ((c.s0 - st) * PX) + 'px;height:' + h + 'px;left:calc(' + (w * c.lane) + '% + 2px);width:calc(' + w + '% - 4px)"><div class="t"><div>' + esc(c.it.s) + '</div>' + (h < 35 ? '' : '<div>' + esc(c.it.e) + '</div>') + '</div><div class="n">' + esc(c.it.n) + '</div></div>';
       }).join('');
-      html += '<div class="col" data-d="' + d + '"><div class="head' + (d === today ? ' today' : '') + (d === sel ? ' sel' : '') + '">' + md(d) + '<br><span class="wd">' + wd(d) + '</span></div><div style="position:relative;height:' + H + 'px">' + lines + blocks + '</div></div>';
+      html += '<div class="col" data-d="' + d + '"><div class="head' + (d === today ? ' today' : '') + (d === sel ? ' sel' : '') + '">' + md(d) + '<br><span class="wd">' + wd(d) + '</span></div>' + (adH ? '<div class="adrow" style="height:' + adH + 'px">' + allDay + '</div>' : '') + '<div style="position:relative;height:' + H + 'px">' + lines + blocks + '</div></div>';
     });
-    html += '</div><div class="legend"><i style="background:var(--lesson)"></i>上課<i style="background:var(--rent)"></i>琴房出租　點任何一天看那天的行程</div>';
+    html += '</div><div class="legend"><i style="background:var(--lesson)"></i>上課<i style="background:var(--rent)"></i>琴房出租' + (items.some(it => it.p) ? '<i style="background:var(--personal)"></i>個人行程' : '') + '　點任何一天看那天的行程</div>';
     // 選到的那一天：完整列出
-    let dl = (byDay[sel] || []).slice().sort((a, b) => mins(a.s) - mins(b.s));
+    let dl = (byDay[sel] || []).slice().sort((a, b) => ((b.a || 0) - (a.a || 0)) || mins(a.s) - mins(b.s));
     html += '<div class="day"><h2>' + md(sel) + '（' + wd(sel) + '）' + (sel === today ? '・今天' : '') + '</h2>' +
-      (dl.length ? dl.map(it => '<div class="row' + (it.r ? ' rent' : '') + '"><div class="when"><div>' + esc(it.s) + '</div><div>' + esc(it.e) + '</div></div><div class="what">' + esc(it.n) + (it.l ? '・' + esc(it.l) : '') + '<div class="k">' + esc(it.k) + '</div></div></div>').join('')
+      (dl.length ? dl.map(it => '<div class="row' + (it.p ? ' personal' : it.r ? ' rent' : '') + '"><div class="when">' + (it.a ? '<div>整天</div>' : '<div>' + esc(it.s) + '</div><div>' + esc(it.e) + '</div>') + '</div><div class="what">' + esc(it.n) + (it.l ? '・' + esc(it.l) : '') + '<div class="k">' + esc(it.k) + '</div></div></div>').join('')
         : '<div class="empty">這天沒有安排。</div>') + '</div>';
     if (sel < share.from || sel > share.to) html += '<p class="empty" style="margin:8px 2px;">（只看得到前一週到之後兩個月）</p>';
     $('app').innerHTML = html;
@@ -150,38 +161,90 @@
     $('hint').innerHTML = h; $('hint').style.display = 'block';
   })();
 
-  if (!token) {
-    showMsg('這個連結不完整，請跟老師要一次分享連結。');
-    $('updated').textContent = '';
-  } else {
+  // ---- 沒網路也能看：每次拿到最新的行程就存一份在手機裡，打開時先顯示這份，連上網路再換成最新的 ----
+  // 網頁本身由 family-sw.js 存在手機裡（只管這一頁，不影響 Studio Mate 本身）
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('family-sw.js', { scope: './family.html' }).catch(e => console.warn(e));
+  const SAVE_PREFIX = 'sm_family_data_', SAVE_KEY = SAVE_PREFIX + token;
+  function loadSaved() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
+  function saveData(d) { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ title: d.title || '', from: d.from || '', to: d.to || '', items: d.items || '[]', hours: d.hours || null, publishedAt: d.publishedAt || 0 })); } catch (e) {} }
+  function clearSaved() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+  // 換過連結的話，舊連結存的那份用不到了，清掉
+  try { Object.keys(localStorage).forEach(k => { if (k.indexOf(SAVE_PREFIX) === 0 && k !== SAVE_KEY) localStorage.removeItem(k); }); } catch (e) {}
+
+  let live = false;      // 現在顯示的是不是剛跟雲端確認過的最新行程
+  let connected = false; // 雲端連線元件有沒有載入成功（沒網路時打開會載不到，連上網路再試）
+  let failed = false;    // 剛剛試著連線但失敗了
+
+  function applyShare(d) {
+    share = d;
+    try { items = JSON.parse(share.items || '[]'); } catch (e) { items = []; }
+    $('title').textContent = (share.title || '') + ' 的行程';
+    document.title = (share.title || '') + ' 的行程';
+    render();
+    updateStatus();
+  }
+  function updateStatus() {
+    if (!share) return;
+    let p = new Date(share.publishedAt || Date.now());
+    let when = (p.getMonth() + 1) + '/' + p.getDate() + ' ' + pad(p.getHours()) + ':' + pad(p.getMinutes());
+    if (live && navigator.onLine !== false) $('updated').textContent = '更新於 ' + when + '（老師一改就會自動更新）';
+    else if (navigator.onLine === false || connected || failed) $('updated').innerHTML = '<span class="off">📴 目前沒有網路</span>，先顯示 ' + when + ' 的行程，連上網路後會自動更新';
+    else $('updated').textContent = '更新中…（先顯示 ' + when + ' 的行程）';
+  }
+
+  async function connect() {
+    if (connected) return;
+    failed = false;
     try {
-      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js');
+      const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js');
       const fs = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js');
-      const db = fs.getFirestore(initializeApp(firebaseConfig));
-      fs.onSnapshot(fs.doc(db, 'shares', token), snap => {
+      if (connected) return;
+      connected = true;
+      const db = fs.getFirestore(getApps().length ? getApps()[0] : initializeApp(firebaseConfig));
+      fs.onSnapshot(fs.doc(db, 'shares', token), { includeMetadataChanges: true }, snap => {
+        if (snap.metadata.fromCache) {
+          // 還沒跟雲端確認過（通常是沒網路）：先顯示手機裡存的那份，不能當成連結失效
+          live = false;
+          if (snap.exists()) applyShare(snap.data());
+          else if (!share) showMsg('目前沒有網路，連不上行程。<br>連上網路後會自動顯示。');
+          updateStatus();
+          return;
+        }
+        live = true;
         if (!snap.exists()) {
           share = null;
+          clearSaved(); // 老師重設或停止了連結：手機裡存的那份也一起清掉
           showMsg('這個連結已經失效了，請跟老師要新的連結。');
           $('updated').textContent = '';
           return;
         }
-        share = snap.data();
-        try { items = JSON.parse(share.items || '[]'); } catch (e) { items = []; }
-        $('title').textContent = (share.title || '') + ' 的行程';
-        document.title = (share.title || '') + ' 的行程';
-        let p = new Date(share.publishedAt || Date.now());
-        $('updated').textContent = '更新於 ' + (p.getMonth() + 1) + '/' + p.getDate() + ' ' + pad(p.getHours()) + ':' + pad(p.getMinutes()) + '（老師一改就會自動更新）';
-        render();
+        let d = snap.data();
+        saveData(d);
+        applyShare(d);
       }, err => {
         console.error(err);
-        showMsg('讀不到行程，請確認網路後再打開一次。');
-        $('updated').textContent = '';
+        live = false;
+        if (share) updateStatus();
+        else { showMsg('讀不到行程，請確認網路後再打開一次。'); $('updated').textContent = ''; }
       });
     } catch (err) {
-      console.error(err);
-      showMsg('沒有網路，連不上行程。請連上網路後再打開一次。');
-      $('updated').textContent = '';
+      console.error(err); // 沒網路，雲端連線元件載不到：有存過的就先顯示存的那份
+      live = false; failed = true;
+      if (share) updateStatus();
+      else { showMsg('目前沒有網路，連不上行程。<br>連上網路後會自動顯示。'); $('updated').textContent = ''; }
     }
+  }
+
+  if (!token) {
+    showMsg('這個連結不完整，請跟老師要一次分享連結。');
+    $('updated').textContent = '';
+  } else {
+    let saved = loadSaved();
+    if (saved) applyShare(saved); // 先顯示上次存的那份，不用等網路
+    connect();
+    // 網路恢復：剛剛連線元件沒載到的話，重新整理一次（瀏覽器會記住載入失敗，直接重試不一定有用）；有載到的話雲端會自己接上
+    window.addEventListener('online', () => { if (!connected) location.reload(); else updateStatus(); });
+    window.addEventListener('offline', () => { live = false; updateStatus(); });
   }
   // 從背景切回來、跨過一天，「今天」要跟著換
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && share) render(); });

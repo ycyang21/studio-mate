@@ -511,6 +511,35 @@
       --ev-absent: #C24A86; --ev-done-fg: #FFFFFF;
     }
 
+    /* 個人行程：月曆上用另一個顏色（工作的課都沒用過的玫瑰粉），永遠是「淺底＋左邊一條」 */
+    :root { --ev-personal-bg: #FBE4EC; --ev-personal-fg: #8E2F5A; --ev-personal-line: #C2477F; }
+    :root[data-theme="dark"], :root[data-theme="night"] { --ev-personal-bg: #3A2230; --ev-personal-fg: #F2BFD4; --ev-personal-line: #D66A9A; }
+    .event-personal { --ev-line: var(--ev-personal-line); background-color: var(--ev-personal-bg) !important; color: var(--ev-personal-fg) !important; box-shadow: inset 3px 0 0 var(--ev-line), inset 0 0 0 1px var(--c-ev-ring) !important; }
+    #calendar.calendar-compact .fc-event.event-personal .fc-compact-name { padding-left: 5px; }
+    .fc-event.event-personal .fc-ev { padding-left: 5px; }
+    .cal-view-row { display: flex; gap: 8px; width: 90%; margin: 0 auto 10px auto; align-items: stretch; }
+    .cal-view-seg { flex: 1; display: flex; }
+    .cal-view-seg button { flex: 1; padding: 8px 4px; white-space: nowrap; }
+    .cal-view-row .cal-personal-add { flex: 0 0 auto; margin: 0; padding: 8px 12px; background: var(--ev-personal-bg); color: var(--ev-personal-fg); border: 1px solid var(--ev-personal-line); white-space: nowrap; }
+    .day-add-row { flex-wrap: wrap; }
+    .day-add-row .day-add-personal { flex: 1 0 100%; background: var(--ev-personal-bg); color: var(--ev-personal-fg); border-color: var(--ev-personal-line); } /* 個人的放第二排，跟工作的分開 */
+    .cal-hidden-note { font-size: 12px; color: var(--c-faint); margin: 10px 0 0; }
+    .todo-view-row { width: 90%; margin: 0 auto 12px auto; }
+    .todo-view-seg, .todo-scope-seg { display: flex; }
+    .todo-view-seg button, .todo-scope-seg button { flex: 1; padding: 8px 4px; white-space: nowrap; }
+    .todo-scope-seg button.active[data-scope="personal"] { background: var(--ev-personal-line); }
+    .todo-personal-tag { font-size: 11px; background: var(--ev-personal-bg); color: var(--ev-personal-fg); padding: 2px 6px; border-radius: 4px; margin-right: 6px; }
+    .usage-block.usage-personal { background: var(--ev-personal-line); }
+    .pe-allday { display: flex; align-items: center; gap: 6px; font-weight: normal; font-size: 14px; margin: 0 0 14px; }
+    .pe-allday input { width: 18px; height: 18px; }
+    .pe-days { display: flex; gap: 4px; margin-top: 8px; }
+    .pe-days button { flex: 1; min-width: 0; padding: 7px 0; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-surface); color: var(--c-text2); font-size: 14px; cursor: pointer; }
+    .pe-days button.on { background: var(--c-primary); border-color: var(--c-primary); color: #FFFFFF; font-weight: bold; }
+    .pe-clash { border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.6; margin-top: 4px; }
+    .pe-clash.warn { background: var(--c-danger-soft); color: var(--c-danger-text); border: 1px solid var(--c-danger-line); }
+    .pe-clash.ok { background: var(--c-primary-soft); color: var(--c-primary-text); }
+    .pe-clash ul { margin: 4px 0 0; padding-left: 18px; }
+    .pe-series-note { font-size: 13px; line-height: 1.6; color: var(--c-text2); background: var(--ev-personal-bg); border-radius: 10px; padding: 8px 10px; margin-bottom: 12px; }
     /* ===================== 外觀主題 ===================== */
     /* 所有顏色都用「顏色角色」（--c-xxx），每個主題在上面替這些角色配一組值；換主題 = 換 <html data-theme="..."> */
     body { font-family: var(--c-font); background-color: var(--c-bg); color: var(--c-text); -webkit-font-smoothing: antialiased; }
@@ -1089,6 +1118,10 @@
 
   <div id="calendar-page" style="display: none;">
     <h2 style="font-weight: 300;">📅 點擊課表即可點名</h2>
+    <div class="cal-view-row">
+      <div class="usage-seg cal-view-seg"><button type="button" data-view="all" onclick="setCalView('all')">全部</button><button type="button" data-view="work" onclick="setCalView('work')">工作</button><button type="button" data-view="personal" onclick="setCalView('personal')">🏠 個人</button></div>
+      <button type="button" class="small-btn cal-personal-add" onclick="openPersonalEventModal()">➕ 個人行程</button>
+    </div>
     <div class="cal-actions" style="display:flex; gap:8px; width:90%; margin:0 auto 15px auto;">
       <button class="small-btn" style="flex:1; padding:10px; background-color:var(--c-blue); color:white;" onclick="openTempLessonModal()">➕ 新增臨時課</button>
       <button class="small-btn" style="flex:1; padding:10px; background-color:var(--c-accent); color:white;" onclick="openNewMakeupModal()">🔄 新增補課</button>
@@ -1885,8 +1918,10 @@
 
   <div id="todo-page" style="display: none;">
     <h2 style="font-weight: 300;">📝 待辦事項</h2>
+    <div class="todo-view-row"><div class="usage-seg todo-view-seg" id="todo-scope-view"><button type="button" data-v="all" onclick="setTodoScopeView('all')">全部</button><button type="button" data-v="work" onclick="setTodoScopeView('work')">工作</button><button type="button" data-v="personal" onclick="setTodoScopeView('personal')">🏠 個人</button></div></div>
     <div class="card" style="background-color: var(--c-tint); border: 1px solid var(--c-primary-line);">
       <h3 style="margin-top:0; font-size: 16px;">➕ 新增待辦事項</h3>
+      <div class="form-group"><div class="usage-seg todo-scope-seg" id="todo-scope-seg"><button type="button" data-scope="work" class="active" onclick="setTodoFormScope('todo', 'work')">工作</button><button type="button" data-scope="personal" onclick="setTodoFormScope('todo', 'personal')">🏠 個人</button></div></div>
       <div class="form-group">
         <input type="text" id="todo-text" class="form-control" placeholder="例如：準備下週的教材">
       </div>
@@ -1897,6 +1932,7 @@
         <div id="todo-student-dropdown" class="searchable-dropdown" style="display:none;"></div>
       </div>
       <div class="form-group"><label>日期／提醒時間（選填）</label><div class="todo-when-row"><input type="date" id="todo-due" class="form-control"><div class="time-bar todo-remind-bar"><span class="todo-remind-icon">🔔</span><div class="time24" id="todo-remind" style="flex:1;"><input class="time24-seg" data-unit="hour" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="時"><span class="time24-colon">:</span><input class="time24-seg" data-unit="minute" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="分"></div></div></div><div class="todo-when-hint">有填提醒時間，到時候會跳通知；只填日期就不會通知</div></div>
+      <div class="form-group"><label>🔁 重複</label><select id="todo-repeat" class="form-control"><option value="none">不重複</option><option value="daily">每天</option><option value="weekly">每週</option><option value="monthly">每月（同一天）</option><option value="yearly">每年（同一天）</option></select><div class="todo-when-hint">重複的打勾完成後，會自動出現下一次（沒填日期就從今天開始）</div></div>
       <div class="form-group"><label>類別（選填）</label><select id="todo-category" class="form-control todo-category-select"></select></div>
       <div class="form-group"><label>輕重緩急</label><div class="radio-group">
         <label><input type="radio" name="todo-priority" value="q1"> 🔥 重要緊急</label>
@@ -2016,8 +2052,33 @@
         <button type="button" onclick="dayAdd('makeup')">🔄 補課</button>
         <button type="button" class="rental-feature" onclick="dayAdd('rental')">🔑 租借</button>
         <button type="button" onclick="dayAdd('pay')">💰 繳費</button>
+        <button type="button" class="day-add-personal" onclick="dayAdd('personal')">🏠 新增個人行程</button>
       </div>
       <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeDayModal()">關閉</button>
+    </div>
+  </div>
+
+  <div id="personal-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 9999; align-items: center; justify-content: center;">
+    <div class="modal-content" style="text-align: left;">
+      <h3 id="personal-modal-title" style="margin-top: 0; font-size: 18px; color: var(--c-text); text-align:center;">🏠 新增個人行程</h3>
+      <div id="pe-series-note" class="pe-series-note" style="display:none;"></div>
+      <div class="form-group"><input type="text" id="pe-title" class="form-control" placeholder="例如：看牙醫、聚餐、出國" oninput="pePreview()"></div>
+      <label class="pe-allday"><input type="checkbox" id="pe-allday" onchange="peToggleAllDay()"> 整天（沒有特定時間，例如出國、放假）</label>
+      <div class="form-group"><label>開始</label><div class="todo-when-row"><input type="date" id="pe-start-date" class="form-control" onchange="peStartChanged()"><div class="time-bar todo-remind-bar pe-time"><div class="time24" id="pe-start-time" style="flex:1;" oninput="peStartChanged()"><input class="time24-seg" data-unit="hour" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="時"><span class="time24-colon">:</span><input class="time24-seg" data-unit="minute" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="分"></div></div></div></div>
+      <div class="form-group"><label>結束</label><div class="todo-when-row"><input type="date" id="pe-end-date" class="form-control" onchange="pePreview()"><div class="time-bar todo-remind-bar pe-time"><div class="time24" id="pe-end-time" style="flex:1;" oninput="pePreview()"><input class="time24-seg" data-unit="hour" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="時"><span class="time24-colon">:</span><input class="time24-seg" data-unit="minute" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="分"></div></div></div><div class="todo-when-hint">跨好幾天的（例如出國），結束選最後一天</div></div>
+      <div class="form-group"><label>🔁 重複</label><select id="pe-repeat" class="form-control" onchange="peSyncForm()">
+        <option value="none">不重複</option><option value="daily">每天</option><option value="weekly">每週</option><option value="biweekly">每兩週</option><option value="monthly">每月（同一天）</option><option value="yearly">每年（同一天）</option>
+      </select>
+        <div id="pe-days" class="pe-days" style="display:none;"></div>
+        <div id="pe-until-row" style="display:none; margin-top:8px;"><label style="font-weight:normal; font-size:13px;">重複到（選填，不填就一直重複）</label><input type="date" id="pe-until" class="form-control" onchange="pePreview()"></div>
+      </div>
+      <div class="form-group"><label>⏰ 提醒</label><select id="pe-remind" class="form-control"></select></div>
+      <div class="form-group"><label>📍 地點（選填）</label><input type="text" id="pe-location" class="form-control"></div>
+      <div class="form-group"><label>備註（選填）</label><input type="text" id="pe-note" class="form-control"></div>
+      <div id="pe-clash"></div>
+      <button class="button" style="width:100%; margin:12px 0 0 0;" onclick="submitPersonalEvent()">💾 儲存</button>
+      <button class="button" id="pe-delete-btn" style="width:100%; margin:10px 0 0 0; background-color:var(--c-danger);" onclick="deletePersonalEvent()">🗑️ 刪除</button>
+      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closePersonalModal()">取消</button>
     </div>
   </div>
 
@@ -2106,8 +2167,10 @@
         <div class="nt-sub">今天的課、今天的租借</div>
         <div class="nt-sub"><label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal;"><input type="checkbox" id="notify-morning-pay"> 💰 列出今天要收費的學生</label></div>
         <div class="nt-sub"><label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal;"><input type="checkbox" id="notify-morning-pw"> 🔧 列出 7 天內還沒改密碼的租借</label></div>
+        <div class="nt-sub"><label style="display:inline-flex; align-items:center; gap:6px; font-weight:normal;"><input type="checkbox" id="notify-morning-personal"> 🏠 列出今天的個人行程</label></div>
         <div class="nt-row"><label><input type="checkbox" id="notify-rental-on"> 📤 傳密碼提醒</label><span style="white-space:nowrap;">開始前 <input type="number" id="notify-rental-min" class="form-control" style="display:inline-block; width:64px; padding:5px; margin:0 2px;" min="1" max="180"> 分鐘</span></div>
-        <div class="nt-row"><label><input type="checkbox" id="notify-todo-on"> 📝 待辦（照每件待辦設定的提醒時間）</label></div>
+        <div class="nt-row"><label><input type="checkbox" id="notify-todo-on"> 📝 工作的待辦（照每件待辦設定的提醒時間）</label></div>
+        <div class="nt-row"><label><input type="checkbox" id="notify-personal-on"> 🏠 個人行程、個人的待辦（照各自設定的時間）</label></div>
         <div class="nt-row"><label><input type="checkbox" id="notify-night-on"> 📋 晚上點名提醒</label><div class="time-bar" style="display:inline-flex; width:96px; padding:0 4px;"><div class="time24" id="notify-night-time" style="flex:1;"><input class="time24-seg" data-unit="hour" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="時"><span class="time24-colon">:</span><input class="time24-seg" data-unit="minute" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="分"></div></div></div>
         <div class="nt-sub">今天還沒點名的課，和單堂學生忘了勾「已收費」的</div>
         <button class="small-btn" style="width:100%; margin:10px 0 0 0; padding:9px; background-color:var(--c-primary); color:white;" onclick="saveReminderSettingsFromModal()">💾 儲存提醒設定</button>
@@ -2148,6 +2211,7 @@
   <div id="edit-todo-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 9999; align-items: center; justify-content: center;">
     <div class="modal-content" style="text-align: left;">
       <h3 id="edit-todo-title" style="margin-top: 0; font-size: 18px; color: var(--c-text); text-align:center;">✏️ 編輯待辦事項</h3>
+      <div class="form-group"><div class="usage-seg todo-scope-seg" id="edit-todo-scope-seg"><button type="button" data-scope="work" class="active" onclick="setTodoFormScope('edit-todo', 'work')">工作</button><button type="button" data-scope="personal" onclick="setTodoFormScope('edit-todo', 'personal')">🏠 個人</button></div></div>
       <div class="form-group"><input type="text" id="edit-todo-text" class="form-control" placeholder="待辦內容"></div>
       <div class="form-group searchable-select" id="edit-todo-student-picker">
         <label>綁定學生／團體課（選填）</label>
@@ -2157,6 +2221,7 @@
         <button type="button" class="small-btn" style="margin-top:6px; background:transparent; color:var(--c-muted); text-decoration:underline; padding:2px 6px;" onclick="resetStudentPicker('edit-todo-student')">清除綁定</button>
       </div>
       <div class="form-group"><label>日期／提醒時間（選填）</label><div class="todo-when-row"><input type="date" id="edit-todo-due" class="form-control"><div class="time-bar todo-remind-bar"><span class="todo-remind-icon">🔔</span><div class="time24" id="edit-todo-remind" style="flex:1;"><input class="time24-seg" data-unit="hour" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="時"><span class="time24-colon">:</span><input class="time24-seg" data-unit="minute" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="--" aria-label="分"></div></div></div><div class="todo-when-hint">有填提醒時間，到時候會跳通知；只填日期就不會通知</div></div>
+      <div class="form-group"><label>🔁 重複</label><select id="edit-todo-repeat" class="form-control"><option value="none">不重複</option><option value="daily">每天</option><option value="weekly">每週</option><option value="monthly">每月（同一天）</option><option value="yearly">每年（同一天）</option></select><div class="todo-when-hint">重複的打勾完成後，會自動出現下一次（沒填日期就從今天開始）</div></div>
       <div class="form-group"><label>類別（選填）</label><select id="edit-todo-category" class="form-control todo-category-select"></select></div>
       <div class="form-group"><label>輕重緩急</label><div class="radio-group">
         <label><input type="radio" name="edit-todo-priority" value="q1"> 🔥 重要緊急</label>
@@ -2538,6 +2603,7 @@
     let extraIncome = JSON.parse(lsGet('jess_extra_income_v1')) || []; // 額外收入（教學以外的收入，目前來源：學生退班未退款）
     let badDebt = JSON.parse(lsGet('jess_bad_debt_v1')) || []; // 呆帳（學生退班時確定收不到的欠費），月結算時作為負數扣除
     let todos = JSON.parse(lsGet('jess_todos_v1')) || []; // 待辦事項：可綁學生也可以不綁，可以設日期也可以不設
+    let personalEvents = JSON.parse(lsGet('sm_personal_v1')) || []; // 個人行程（生活的事）：跟工作分開，不算學費、不算堂數
     let lessonNotes = JSON.parse(lsGet('jess_lessonnotes_v1')) || []; // 課堂記錄：一定綁學生，記某一天上課的狀況（自由書寫）
     let progressNotes = JSON.parse(lsGet('jess_progressnotes_v1')) || []; // 學習進度：一定綁學生，記某個里程碑（自由書寫），不綁定特定一堂課
     let achievements = JSON.parse(lsGet('jess_achievements_v1')) || []; // 成就記錄：一定綁學生，記比賽/檢定/表演，有類型、項目名稱、日期、結果
@@ -3173,6 +3239,7 @@
       extraIncome = JSON.parse(lsGet('jess_extra_income_v1')) || [];
       badDebt = JSON.parse(lsGet('jess_bad_debt_v1')) || [];
       todos = JSON.parse(lsGet('jess_todos_v1')) || [];
+      personalEvents = JSON.parse(lsGet('sm_personal_v1')) || [];
       lessonNotes = JSON.parse(lsGet('jess_lessonnotes_v1')) || [];
       progressNotes = JSON.parse(lsGet('jess_progressnotes_v1')) || [];
       achievements = JSON.parse(lsGet('jess_achievements_v1')) || [];
@@ -3322,6 +3389,8 @@
       extraIncome = data.extraIncome ? JSON.parse(data.extraIncome) : [];
       badDebt = data.badDebt ? JSON.parse(data.badDebt) : [];
       todos = data.todos ? JSON.parse(data.todos) : [];
+      let personalMissing = typeof data.personal !== 'string'; // 別台還是舊版 App 上傳的：那一份裡沒有個人行程這一欄
+      if (!personalMissing) personalEvents = JSON.parse(data.personal || '[]');
       lessonNotes = data.lessonNotes ? JSON.parse(data.lessonNotes) : [];
       progressNotes = data.progressNotes ? JSON.parse(data.progressNotes) : [];
       achievements = data.achievements ? JSON.parse(data.achievements) : [];
@@ -3340,12 +3409,14 @@
       lsSet('jess_extra_income_v1', JSON.stringify(extraIncome));
       lsSet('jess_bad_debt_v1', JSON.stringify(badDebt));
       lsSet('jess_todos_v1', JSON.stringify(todos));
+      lsSet('sm_personal_v1', JSON.stringify(personalEvents));
       lsSet('jess_lessonnotes_v1', JSON.stringify(lessonNotes));
       lsSet('jess_progressnotes_v1', JSON.stringify(progressNotes));
       lsSet('jess_achievements_v1', JSON.stringify(achievements));
       lsSet('jess_material_purchases_v1', JSON.stringify(materialPurchases));
       lsSet('jess_material_sales_v1', JSON.stringify(materialSales));
       lsSet('jess_expenses_v1', JSON.stringify(expenses));
+      if (personalMissing && personalEvents.length) setTimeout(pushToCloud, 0); // 把這台的個人行程補回雲端，不然別台會以為沒有
       refreshCurrentView();
       onCloudDataReadyForReminders();
       scheduleSharePublish(5000); // 別台改的、或過了一天行程範圍要往後推，也跟著更新
@@ -3392,6 +3463,7 @@
         extraIncome: JSON.stringify(extraIncome),
         badDebt: JSON.stringify(badDebt),
         todos: JSON.stringify(todos),
+        personal: JSON.stringify(personalEvents),
         lessonNotes: JSON.stringify(lessonNotes),
         progressNotes: JSON.stringify(progressNotes),
         achievements: JSON.stringify(achievements),
@@ -3610,6 +3682,14 @@
           else if (pr.type === 'group') kind = pr.kind === 'makeup' ? '團體補課' : '團體課';
           items.push({ d: d, s: it.time, e: computeEndTime(it.time, getDurationForProps(pr)), n: it.name || '', l: getLocationAbbrByName(getItemLocation(it)) || '', k: kind, r: pr.type === 'rental' ? 1 : 0 });
         });
+        // 個人行程：p＝個人；a＝整天；x＝跨天行程的前後段（接著前一天或延到隔天，網頁不用為它把時間表撐大）
+        personalSegmentsOn(d).forEach(g => {
+          let multi = g.occ !== g.occEnd;
+          let it = { d: d, s: g.allDay ? '' : peHM(g.s), e: g.allDay ? '' : peHM(g.e), n: g.ev.title + (multi ? '（' + reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + '）' : ''), l: g.ev.location || '', k: '個人行程', r: 0, p: 1 };
+          if (g.allDay) it.a = 1;
+          else if (multi && (g.s === 0 || g.e >= 1440)) it.x = 1;
+          items.push(it);
+        });
       }
       return { from, to, items };
     }
@@ -3755,6 +3835,13 @@
         else if (!!c.done !== !!t.done) out.push(['待辦', t.text + '：這一份是「' + (t.done ? '已完成' : '未完成') + '」，現在是「' + (c.done ? '已完成' : '未完成') + '」']);
         else if (c.text !== t.text) out.push(['待辦', '「' + t.text + '」現在改成「' + c.text + '」']);
       });
+      // 個人行程
+      const peWhat = x => (x.title || '') + ' ' + md(x.startDate) + (x.allDay ? '' : ' ' + (x.time || ''));
+      P('personal').forEach(x => {
+        let c = personalEvents.find(y => y.id === x.id);
+        if (!c) out.push(['個人行程', peWhat(x) + '：現在沒有']);
+        else if (peWhat(c) !== peWhat(x)) out.push(['個人行程', peWhat(x) + '：現在改成 ' + peWhat(c)]);
+      });
       // 課堂記錄、學習進度、成就、支出、銷售、進貨、額外收入：這一份有、現在沒有的
       [['lessonNotes', '課堂記錄', lessonNotes, x => (x.studentName || '') + ' ' + md(x.date) + '：' + (x.text || '')],
        ['progressNotes', '學習進度', progressNotes, x => (x.studentName || '') + ' ' + md(x.date) + '：' + (x.text || '')],
@@ -3788,6 +3875,7 @@
         extraIncome = data.extraIncome ? JSON.parse(data.extraIncome) : [];
         badDebt = data.badDebt ? JSON.parse(data.badDebt) : [];
         todos = data.todos ? JSON.parse(data.todos) : [];
+        if (typeof data.personal === 'string') personalEvents = JSON.parse(data.personal || '[]'); // 比個人行程功能還舊的版本：保留現在的個人行程
         lessonNotes = data.lessonNotes ? JSON.parse(data.lessonNotes) : [];
         progressNotes = data.progressNotes ? JSON.parse(data.progressNotes) : [];
         achievements = data.achievements ? JSON.parse(data.achievements) : [];
@@ -3803,6 +3891,7 @@
         saveExtraIncomeToMemory();
         saveBadDebtToMemory();
         saveTodosToMemory();
+        savePersonalToMemory();
         saveLessonNotesToMemory();
         saveProgressNotesToMemory();
         saveAchievementsToMemory();
@@ -4043,7 +4132,405 @@
       return items;
     }
 
+
+    // ============ 個人行程（生活的事）============
+    // 跟工作分開存（雲端那一份的 personal 欄位）：不算學費、不算堂數、不會進結算。月曆可以切換「全部／工作／個人」。
+    // 一筆：{ id, title, startDate, endDate, allDay, time, endTime, location, note, remind, repeat: { freq, days, until }, skip, createdAt }
+    //   跨好幾天（例如出國）：startDate～endDate；有時間的話，time 是第一天幾點開始、endTime 是最後一天幾點結束
+    //   repeat.freq：none／daily／weekly／biweekly／monthly／yearly；每週、每兩週用 days（0＝日…6＝六）；until 重複到哪天（空白＝一直重複）
+    //   skip：重複的行程裡「只有這一次不用」的那幾次（記那一次開始的日期）
+    //   remind：none／0／15／30／60（幾分鐘前）／1d（前一天同一時間）；整天的行程：0＝當天早上 9 點、1d＝前一天早上 9 點
+    function savePersonalToMemory() { lsSet('sm_personal_v1', JSON.stringify(personalEvents)); pushToCloud(); }
+    const PE_CHECK_WEEKS = 8; // 重複的行程：檢查接下來幾週有沒有撞到課
+    const PE_REPEAT_LABEL = { none: '不重複', daily: '每天', weekly: '每週', biweekly: '每兩週', monthly: '每月', yearly: '每年' };
+    function peMin(t) { let p = String(t || '').split(':'); return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0); }
+    function peHM(m) { return m >= 1440 ? '24:00' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+    function peDayDiff(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+    function peSpan(ev) { return Math.max(0, peDayDiff(ev.startDate, ev.endDate || ev.startDate)); }
+    function peIsRepeat(ev) { return !!(ev && ev.repeat && ev.repeat.freq && ev.repeat.freq !== 'none'); }
+    function peRepeatDays(ev) { let r = ev.repeat || {}; return (r.days && r.days.length) ? r.days.map(Number) : [new Date(ev.startDate + 'T00:00:00').getDay()]; }
+    // 這個行程在 d 這天有沒有「開始一次」
+    function peStartsOn(ev, d) {
+      if (!ev || !ev.startDate || d < ev.startDate) return false;
+      let r = ev.repeat || {}, f = r.freq || 'none';
+      if (f === 'none') return d === ev.startDate;
+      if (r.until && d > r.until) return false;
+      if ((ev.skip || []).includes(d)) return false;
+      if (f === 'daily') return true;
+      let dt = new Date(d + 'T00:00:00'), st = new Date(ev.startDate + 'T00:00:00');
+      if (f === 'weekly' || f === 'biweekly') {
+        if (!peRepeatDays(ev).includes(dt.getDay())) return false;
+        return f === 'weekly' || Math.floor(peDayDiff(weekStartOf(ev.startDate), weekStartOf(d)) / 7) % 2 === 0;
+      }
+      if (f === 'monthly') return dt.getDate() === st.getDate(); // 沒有那一天的月份（例如 31 號）就跳過，跟手機行事曆一樣
+      if (f === 'yearly') return dt.getDate() === st.getDate() && dt.getMonth() === st.getMonth();
+      return false;
+    }
+    // d 這天被個人行程佔掉的時段：跨天的行程每一天各算一段。s、e 是當天的分鐘數（0～1440）
+    function personalSegmentsOn(d, list) {
+      let out = [];
+      (list || personalEvents).forEach(ev => {
+        let span = peSpan(ev);
+        for (let k = 0; k <= span; k++) {
+          let occ = addDaysStr(d, -k);
+          if (!peStartsOn(ev, occ)) continue;
+          let occEnd = addDaysStr(occ, span), a = 0, b = 1440;
+          if (!ev.allDay) {
+            if (d === occ) a = peMin(ev.time);
+            if (d === occEnd) b = peMin(ev.endTime);
+            if (span === 0 && b <= a) b = Math.min(1440, a + 60);
+            if (b <= a) continue; // 跨天的行程最後一天 00:00 就結束：這天其實沒佔到
+          }
+          out.push({ ev: ev, occ: occ, occEnd: occEnd, date: d, s: a, e: b, allDay: !!ev.allDay || (a === 0 && b === 1440) });
+        }
+      });
+      return out.sort((x, y) => x.allDay === y.allDay ? x.s - y.s : (x.allDay ? -1 : 1));
+    }
+    // 這天真的會上的課（延期、轉補課、已調走的不算；琴房出租不用你在場，也不算）
+    function lessonBlocksFrom(items) {
+      return items.filter(it => it.props && it.props.type !== 'rental' && it.props.type !== 'personal' && !isInactiveEventItem(it) && !it.allDay && it.time)
+        .map(it => { let a = peMin(it.time); return { it: it, s: a, e: it.endTime ? Math.max(peMin(it.endTime), a + 1) : a + 60 }; });
+    }
+    function peOverlap(g, b) { return g.s < b.e && b.s < g.e; }
+    function personalItem(g) {
+      let ev = g.ev, multi = g.occ !== g.occEnd;
+      let title = '🏠 ' + ev.title + (multi ? '（' + reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + '）' : '') + (ev.location ? '・' + ev.location : '');
+      return { title: title, shortTitle: title, className: 'event-personal', time: g.allDay ? '' : peHM(g.s), endTime: g.allDay ? '' : peHM(g.e), allDay: g.allDay,
+        name: ev.title, locationAbbr: '', props: { type: 'personal', eventId: ev.id, occ: g.occ, dateStr: g.date }, seg: g };
+    }
+
+    // ---- 月曆要顯示哪些：全部／只看工作／只看個人（每台裝置自己記） ----
+    function getCalView() { let v = lsGet('sm_cal_view'); return (v === 'work' || v === 'personal') ? v : 'all'; }
+    function setCalView(v) {
+      lsSet('sm_cal_view', v);
+      updateCalViewButtons();
+      if (calendar) calendar.refetchEvents();
+      refreshDayPanelIfNeeded();
+    }
+    function updateCalViewButtons() {
+      let v = getCalView();
+      document.querySelectorAll('.cal-view-seg button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    }
+    // 月曆和當天清單用的：課程＋個人行程（照切換篩選），撞到課的個人行程前面掛 ⚠️
+    function getCalendarItemsForDate(d) {
+      let view = getCalView(), work = getDisplayItemsForDate(d), segs = personalSegmentsOn(d);
+      let blocks = segs.length ? lessonBlocksFrom(work) : [];
+      let mine = segs.map(g => {
+        let it = personalItem(g);
+        if (blocks.some(b => peOverlap(g, b))) { it.clash = true; it.title = '⚠️ ' + it.title; it.shortTitle = it.title; }
+        return it;
+      });
+      let items = (view === 'personal' ? [] : work).concat(view === 'work' ? [] : mine);
+      items.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+      items.hidden = { work: view === 'personal' ? work.length : 0, personal: view === 'work' ? mine.length : 0 };
+      return items;
+    }
+
+    // ---- 衝突檢查 ----
+    // 個人行程撞到哪些課：沒有重複的看整個行程；有重複的從今天（或開始那天）起看 8 週
+    function personalEventClashes(ev) {
+      let today = formatDate(new Date()), from, to;
+      if (!peIsRepeat(ev)) { from = ev.startDate; to = ev.endDate || ev.startDate; }
+      else {
+        from = ev.startDate > today ? ev.startDate : today;
+        to = addDaysStr(from, PE_CHECK_WEEKS * 7 - 1);
+        if (ev.repeat.until && ev.repeat.until < to) to = ev.repeat.until;
+        to = addDaysStr(to, peSpan(ev));
+      }
+      if (peDayDiff(from, to) > 400) to = addDaysStr(from, 400);
+      let out = [];
+      for (let d = from; d <= to; d = addDaysStr(d, 1)) {
+        let segs = personalSegmentsOn(d, [ev]);
+        if (!segs.length) continue;
+        lessonBlocksFrom(getDisplayItemsForDate(d)).forEach(b => { if (segs.some(g => peOverlap(g, b))) out.push({ date: d, block: b }); });
+      }
+      return out;
+    }
+    function peLessonLine(c) { let it = c.block.it; return formatReportDate(c.date) + ' ' + it.time + '–' + it.endTime + ' ' + (it.name || '') + (it.locationAbbr ? '・' + it.locationAbbr : ''); }
+    function peSegLine(g) {
+      let ev = g.ev, when = g.allDay ? (g.occ !== g.occEnd ? reminderMD(g.occ) + '–' + reminderMD(g.occEnd) : '整天') : peHM(g.s) + '–' + peHM(g.e);
+      return formatReportDate(g.date) + ' ' + when + ' ' + ev.title + (ev.location ? '・' + ev.location : '');
+    }
+    // 排課的時候（單一天）：這個時間有沒有撞到個人行程
+    function personalClashesAt(dateStr, timeStr, duration) {
+      if (!dateStr || !timeStr || !personalEvents.length) return [];
+      let a = peMin(timeStr), b = { s: a, e: a + (Number(duration) || 60) };
+      return personalSegmentsOn(dateStr).filter(g => peOverlap(g, b));
+    }
+    async function confirmPersonalClash(dateStr, timeStr, duration) {
+      let hits = personalClashesAt(dateStr, timeStr, duration);
+      if (!hits.length) return true;
+      return await smConfirm('🏠 這個時間你有個人行程：\n' + hits.map(g => '• ' + peSegLine(g)).join('\n') + '\n\n確定還是要排在這裡嗎？', { danger: false });
+    }
+    // 排一堂課（補課、臨時課、調課…）：先看個人行程，再看琴房有沒有租出去
+    async function confirmSlotClash(dateStr, timeStr, duration, location) {
+      if (!await confirmPersonalClash(dateStr, timeStr, duration)) return false;
+      return await confirmRentalClash(dateStr, timeStr, duration, location);
+    }
+    // 固定上課時段（新增學生、改上課時間、課程方案異動）：接下來 8 週有沒有撞到個人行程
+    function findRecurringPersonalClashes(freq, dayIndex, timeVal, duration, anchorDate, startDate, studentId) {
+      if (freq === 'appointment' || !timeVal || dayIndex === '' || dayIndex == null || !personalEvents.length) return [];
+      let from = formatDate(new Date());
+      if (startDate && startDate > from) from = startDate;
+      let st = studentId ? students.find(x => x.id === studentId) : null;
+      let skip = st ? [].concat(st.canceledDates || [], st.makeupConvertedDates || [], st.rescheduledDates || []) : [];
+      let out = [];
+      for (let i = 0; i < PE_CHECK_WEEKS * 7; i++) {
+        let d = addDaysStr(from, i);
+        if (new Date(d + 'T00:00:00').getDay().toString() !== String(dayIndex)) continue;
+        if (freq === 'biweekly' && !isBiweeklyOnWeek(anchorDate, d)) continue;
+        if (st && st.endDate && d > st.endDate) break;
+        if (skip.includes(d)) continue;
+        personalClashesAt(d, timeVal, duration).forEach(g => out.push(g));
+      }
+      return out;
+    }
+    async function confirmRecurringSlotClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, studentId) {
+      // 編輯學生但上課時段沒改（例如只改電話）：不用每次都提醒個人行程
+      let st = studentId ? students.find(x => x.id === studentId) : null;
+      let same = st && st.freq === freq && String(st.dayIndex) === String(dayIndex) && st.timeVal === timeVal && Number(st.duration) === Number(duration) && (st.anchorDate || '') === (anchorDate || '');
+      if (!same) {
+        let hits = findRecurringPersonalClashes(freq, dayIndex, timeVal, duration, anchorDate, startDate, studentId);
+        if (hits.length) {
+          let lines = hits.slice(0, 8).map(g => '• ' + peSegLine(g));
+          if (hits.length > 8) lines.push('…還有 ' + (hits.length - 8) + ' 次');
+          if (!await smConfirm('🏠 這個固定時段（' + getDayName(String(dayIndex)) + ' ' + timeVal + '）接下來 ' + PE_CHECK_WEEKS + ' 週會撞到你的個人行程：\n' + lines.join('\n') + '\n\n確定還是要用這個時段嗎？', { danger: false })) return false;
+        }
+      }
+      return await confirmRecurringRentalClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, studentId);
+    }
+
+    // ---- 新增／編輯個人行程的視窗 ----
+    let peEditing = null;   // { id, occ }：正在看哪一筆、重複的話是哪一次；新增時是 null
+    let peDays = [];        // 每週、每兩週：勾了哪幾天
+    let peLastStart = null; // 上一次的開始日期／時間：改開始時，結束跟著一起移（長度不變）
+    let pePreviewTimer = null;
+    function openPersonalEventModal(id, occ, presetDate) {
+      let ev = id ? personalEvents.find(x => x.id === id) : null;
+      if (id && !ev) { alert('找不到這個行程，可能已經被刪掉了。'); return; }
+      peEditing = ev ? { id: ev.id, occ: occ || ev.startDate } : null;
+      let start = ev ? (occ || ev.startDate) : (presetDate || formatDate(new Date()));
+      document.getElementById('personal-modal-title').innerText = ev ? '🏠 個人行程' : '🏠 新增個人行程';
+      document.getElementById('pe-title').value = ev ? ev.title : '';
+      document.getElementById('pe-allday').checked = !!(ev && ev.allDay);
+      document.getElementById('pe-start-date').value = start;
+      document.getElementById('pe-end-date').value = addDaysStr(start, ev ? peSpan(ev) : 0);
+      if (ev && !ev.allDay) { setTimeValue('pe-start-time', ev.time); setTimeValue('pe-end-time', ev.endTime); }
+      else { resetTimeValue('pe-start-time'); resetTimeValue('pe-end-time'); }
+      document.getElementById('pe-repeat').value = ev && ev.repeat ? (ev.repeat.freq || 'none') : 'none';
+      peDays = ev ? peRepeatDays(ev) : [new Date(start + 'T00:00:00').getDay()];
+      document.getElementById('pe-until').value = ev && ev.repeat ? (ev.repeat.until || '') : '';
+      peFillRemind(!!(ev && ev.allDay), ev ? String(ev.remind == null ? '1d' : ev.remind) : '1d');
+      document.getElementById('pe-location').value = ev ? (ev.location || '') : '';
+      document.getElementById('pe-note').value = ev ? (ev.note || '') : '';
+      document.getElementById('pe-delete-btn').style.display = ev ? '' : 'none';
+      document.getElementById('pe-series-note').innerText = (ev && peIsRepeat(ev)) ? '🔁 這是重複的行程（' + peRepeatText(ev) + '），現在看的是 ' + formatReportDate(peEditing.occ) + ' 這一次。' : '';
+      document.getElementById('pe-series-note').style.display = (ev && peIsRepeat(ev)) ? 'block' : 'none';
+      peLastStart = { date: start, time: ev && !ev.allDay ? ev.time : '' };
+      peSyncForm();
+      document.getElementById('personal-modal').style.display = 'flex';
+      if (!ev) setTimeout(() => { let t = document.getElementById('pe-title'); if (t && document.getElementById('personal-modal').style.display === 'flex') t.focus(); }, 60);
+    }
+    function closePersonalModal() { document.getElementById('personal-modal').style.display = 'none'; peEditing = null; clearTimeout(pePreviewTimer); }
+    function peRepeatText(ev) {
+      let r = ev.repeat || {}, f = r.freq || 'none', t = PE_REPEAT_LABEL[f] || '';
+      if (f === 'weekly' || f === 'biweekly') t += ' ' + [1, 2, 3, 4, 5, 6, 0].filter(i => peRepeatDays(ev).includes(i)).map(i => '日一二三四五六'[i]).join('、');
+      if (f === 'monthly') t += ' ' + Number(ev.startDate.slice(8, 10)) + ' 號';
+      if (f === 'yearly') t += ' ' + reminderMD(ev.startDate);
+      return t + (r.until ? '，到 ' + reminderMD(r.until) : '');
+    }
+    function peFillRemind(allDay, value) {
+      let opts = allDay
+        ? [['none', '不提醒'], ['0', '當天早上 9 點'], ['1d', '前一天早上 9 點']]
+        : [['none', '不提醒'], ['0', '準時'], ['15', '前 15 分鐘'], ['30', '前 30 分鐘'], ['60', '前 1 小時'], ['1d', '前一天（同一時間）']];
+      let sel = document.getElementById('pe-remind');
+      sel.innerHTML = opts.map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join('');
+      sel.value = opts.some(o => o[0] === value) ? value : (value === 'none' ? 'none' : (allDay ? '0' : '1d'));
+    }
+    // 依照「整天」「重複」顯示需要的欄位
+    function peSyncForm() {
+      let allDay = document.getElementById('pe-allday').checked;
+      document.querySelectorAll('#personal-modal .pe-time').forEach(el => { el.style.display = allDay ? 'none' : ''; });
+      let f = document.getElementById('pe-repeat').value;
+      document.getElementById('pe-days').style.display = (f === 'weekly' || f === 'biweekly') ? 'flex' : 'none';
+      document.getElementById('pe-until-row').style.display = f === 'none' ? 'none' : 'block';
+      document.getElementById('pe-days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => '<button type="button" class="' + (peDays.includes(i) ? 'on' : '') + '" onclick="peToggleDay(' + i + ')">' + '日一二三四五六'[i] + '</button>').join('');
+      pePreview();
+    }
+    function peToggleAllDay() {
+      let sel = document.getElementById('pe-remind');
+      peFillRemind(document.getElementById('pe-allday').checked, sel.value);
+      peSyncForm();
+    }
+    function peToggleDay(i) {
+      if (peDays.includes(i)) { if (peDays.length > 1) peDays = peDays.filter(x => x !== i); }
+      else peDays.push(i);
+      peSyncForm();
+    }
+    // 改開始的日期或時間：結束跟著移，長度不變
+    function peStartChanged() {
+      let sd = document.getElementById('pe-start-date').value, st = getTimeValue('pe-start-time');
+      let ed = document.getElementById('pe-end-date').value, et = getTimeValue('pe-end-time');
+      let last = peLastStart || { date: sd, time: st };
+      if (sd && last.date && sd !== last.date) {
+        let span = (ed && ed >= last.date) ? peDayDiff(last.date, ed) : 0;
+        document.getElementById('pe-end-date').value = addDaysStr(sd, span);
+        ed = addDaysStr(sd, span);
+        let oldWd = new Date(last.date + 'T00:00:00').getDay(), newWd = new Date(sd + 'T00:00:00').getDay();
+        if (peDays.length === 1 && peDays[0] === oldWd) peDays = [newWd]; // 每週重複只勾一天、而且就是原本那天：跟著換
+      }
+      if (st && (!last.time || st !== last.time)) {
+        if (!et) et = peHM(Math.min(1439, peMin(st) + 60));
+        else if (last.time && ed === sd) et = peHM(Math.min(1439, Math.max(peMin(st) + 1, peMin(et) + peMin(st) - peMin(last.time))));
+        if (ed === sd && peMin(et) <= peMin(st)) et = peHM(Math.min(1439, peMin(st) + 60));
+        setTimeValue('pe-end-time', et);
+      }
+      peLastStart = { date: sd, time: st || last.time };
+      peSyncForm();
+    }
+    function peReadForm() {
+      let allDay = document.getElementById('pe-allday').checked, f = document.getElementById('pe-repeat').value;
+      let sd = document.getElementById('pe-start-date').value;
+      return {
+        title: document.getElementById('pe-title').value.trim(),
+        startDate: sd, endDate: document.getElementById('pe-end-date').value || sd, allDay: allDay,
+        time: allDay ? '' : getTimeValue('pe-start-time'), endTime: allDay ? '' : getTimeValue('pe-end-time'),
+        location: document.getElementById('pe-location').value.trim(), note: document.getElementById('pe-note').value.trim(),
+        remind: document.getElementById('pe-remind').value,
+        repeat: { freq: f, days: (f === 'weekly' || f === 'biweekly') ? peDays.slice().sort((a, b) => a - b) : [], until: f === 'none' ? '' : (document.getElementById('pe-until').value || '') }
+      };
+    }
+    function peValidate(d) {
+      if (!d.title) return '請輸入行程名稱！';
+      if (!d.startDate) return '請選擇開始日期！';
+      if (d.endDate < d.startDate) return '結束日期不能比開始日期早！';
+      if (!d.allDay) {
+        if (!d.time || !d.endTime) return '請填開始和結束的時間（24 小時制）；沒有時間的話請勾「整天」。';
+        if (d.endDate === d.startDate && peMin(d.endTime) <= peMin(d.time)) return '結束時間要比開始時間晚！';
+      }
+      let f = d.repeat.freq, span = peDayDiff(d.startDate, d.endDate);
+      if (f !== 'none') {
+        if (d.repeat.until && d.repeat.until < d.startDate) return '「重複到」不能比開始日期早！';
+        if (span > 0 && (f === 'daily' || ((f === 'weekly' || f === 'biweekly') && d.repeat.days.length > 1) || (f === 'weekly' && span > 6))) return '跨好幾天的行程，重複只能選：每週（只勾一天）、每兩週、每月或每年。';
+      }
+      return '';
+    }
+    // 一邊填、一邊檢查有沒有撞到課
+    function pePreview() {
+      clearTimeout(pePreviewTimer);
+      pePreviewTimer = setTimeout(() => {
+        let box = document.getElementById('pe-clash');
+        if (!box || document.getElementById('personal-modal').style.display === 'none') return;
+        let d = peReadForm();
+        if (!d.startDate || d.endDate < d.startDate || (!d.allDay && (!d.time || !d.endTime))) { box.innerHTML = ''; return; }
+        let list = personalEventClashes(Object.assign({ skip: [] }, d)), rep = d.repeat.freq !== 'none';
+        let range = rep ? '（接下來 ' + PE_CHECK_WEEKS + ' 週）' : '';
+        if (!list.length) { box.innerHTML = '<div class="pe-clash ok">✅ 沒有撞到任何課' + range + '</div>'; return; }
+        let lines = list.slice(0, 10).map(c => '<li>' + escHTML(peLessonLine(c)) + '</li>').join('') + (list.length > 10 ? '<li>…還有 ' + (list.length - 10) + ' 堂</li>' : '');
+        box.innerHTML = '<div class="pe-clash warn"><b>⚠️ 會撞到 ' + list.length + ' 堂課' + range + '</b><ul>' + lines + '</ul></div>';
+      }, 150);
+    }
+    async function submitPersonalEvent() {
+      let d = peReadForm(), err = peValidate(d);
+      if (err) { alert(err); return; }
+      let ev = peEditing ? personalEvents.find(x => x.id === peEditing.id) : null;
+      let mode = 'new', occ = peEditing ? peEditing.occ : null;
+      if (ev) mode = 'all';
+      if (ev && peIsRepeat(ev)) {
+        // 重複的行程：問要改哪幾次（重複的規則改了，就不能「只改這一次」）
+        const ruleKey = r => { let f = r.freq || 'none'; return JSON.stringify([f, (f === 'weekly' || f === 'biweekly') ? (r.days || []).map(Number).sort() : [], r.until || '']); };
+        let ruleChanged = ruleKey(Object.assign({}, ev.repeat, { days: peRepeatDays(ev) })) !== ruleKey(d.repeat);
+        let btns = [{ label: '取消', value: null, kind: 'cancel' }];
+        if (!ruleChanged) btns.push({ label: '只改這一次', value: 'one', kind: 'primary' });
+        btns.push({ label: occ === ev.startDate ? '全部都改' : '這次和之後全部', value: 'future', kind: 'primary' });
+        mode = await smDialog({ title: '🔁 這是重複的行程', msg: '要改哪幾次？' + (ruleChanged ? '\n（重複的方式改了，所以要從這次開始全部一起改）' : ''), buttons: btns });
+        if (!mode) return;
+      }
+      let target = mode === 'one' ? Object.assign({}, d, { repeat: { freq: 'none', days: [], until: '' } }) : d;
+      let clashes = personalEventClashes(Object.assign({ skip: mode === 'future' && ev ? (ev.skip || []).filter(x => x > occ) : [] }, target));
+      if (clashes.length) {
+        let lines = clashes.slice(0, 8).map(c => '• ' + peLessonLine(c));
+        if (clashes.length > 8) lines.push('…還有 ' + (clashes.length - 8) + ' 堂');
+        if (!await smConfirm('⚠️ 這個行程會撞到 ' + clashes.length + ' 堂課' + (peIsRepeat(target) ? '（接下來 ' + PE_CHECK_WEEKS + ' 週）' : '') + '：\n' + lines.join('\n') + '\n\n還是要存嗎？（只是提醒，課不會被改動）', { danger: false, ok: '照樣儲存' })) return;
+      }
+      let now = new Date().toISOString();
+      if (mode === 'new') personalEvents.push(Object.assign({ id: generateId(), skip: [], createdAt: now }, d));
+      else if (mode === 'all') { Object.assign(ev, d); if (!peIsRepeat(ev)) ev.skip = []; }
+      else if (mode === 'one') {
+        ev.skip = (ev.skip || []).concat(occ);
+        personalEvents.push(Object.assign({ id: generateId(), skip: [], createdAt: now, fromId: ev.id }, target));
+      } else if (occ === ev.startDate) {
+        let keep = (ev.skip || []).filter(x => x > d.startDate);
+        Object.assign(ev, d); ev.skip = keep;
+      } else {
+        let later = (ev.skip || []).filter(x => x > occ);
+        ev.repeat = Object.assign({}, ev.repeat, { until: addDaysStr(occ, -1) });
+        ev.skip = (ev.skip || []).filter(x => x < occ);
+        personalEvents.push(Object.assign({ id: generateId(), skip: later, createdAt: now, fromId: ev.id }, d));
+      }
+      savePersonalToMemory();
+      closePersonalModal();
+      afterPersonalChange();
+    }
+    async function deletePersonalEvent() {
+      let ev = peEditing && personalEvents.find(x => x.id === peEditing.id);
+      if (!ev) return;
+      let occ = peEditing.occ;
+      if (!peIsRepeat(ev)) {
+        if (!await smConfirm('確定要刪除「' + ev.title + '」嗎？')) return;
+        personalEvents = personalEvents.filter(x => x !== ev);
+      } else {
+        let choice = await smDialog({ title: '🗑️ 刪除重複的行程', msg: '「' + ev.title + '」要刪哪幾次？', buttons: [
+          { label: '取消', value: null, kind: 'cancel' },
+          { label: '只刪 ' + reminderMD(occ) + ' 這一次', value: 'one', kind: 'danger' },
+          { label: occ === ev.startDate ? '全部刪除' : '這次和之後全部', value: 'future', kind: 'danger' }] });
+        if (!choice) return;
+        if (choice === 'one') ev.skip = (ev.skip || []).concat(occ);
+        else if (occ === ev.startDate) personalEvents = personalEvents.filter(x => x !== ev);
+        else { ev.repeat = Object.assign({}, ev.repeat, { until: addDaysStr(occ, -1) }); ev.skip = (ev.skip || []).filter(x => x < occ); }
+      }
+      savePersonalToMemory();
+      closePersonalModal();
+      afterPersonalChange();
+    }
+    function afterPersonalChange() {
+      if (calendar) calendar.refetchEvents();
+      refreshDayPanelIfNeeded();
+    }
+
+    // ---- 個人行程的提醒 ----
+    function personalRemindAt(ev, occ) {
+      let r = ev.remind == null ? '1d' : String(ev.remind);
+      if (r === 'none' || r === '') return null;
+      if (ev.allDay) return reminderAtMs(r === '1d' ? addDaysStr(occ, -1) : occ, '09:00');
+      let start = reminderAtMs(occ, ev.time);
+      return r === '1d' ? start - 86400000 : start - (Number(r) || 0) * 60000;
+    }
+    function personalReminderItems(now, today, lastDay) {
+      let out = [], endAt = reminderAtMs(addDaysStr(lastDay, 1), '00:00'), tomorrow = addDaysStr(today, 1);
+      personalEvents.forEach(ev => {
+        for (let d = today; d <= addDaysStr(lastDay, 1); d = addDaysStr(d, 1)) {
+          if (!peStartsOn(ev, d)) continue;
+          let at = personalRemindAt(ev, d);
+          if (at === null || at <= now || at >= endAt) continue;
+          let span = peSpan(ev), dayWord = d === today ? '今天' : d === tomorrow ? '明天' : reminderMD(d) + '（' + '日一二三四五六'[new Date(d + 'T00:00:00').getDay()] + '）';
+          let atDay = formatDate(new Date(at)); if (d === atDay) dayWord = '今天';
+          else if (addDaysStr(atDay, 1) === d) dayWord = '明天';
+          let when = ev.allDay ? (span ? '到 ' + reminderMD(addDaysStr(d, span)) : '整天') : ev.time + '–' + (span ? reminderMD(addDaysStr(d, span)) + ' ' : '') + ev.endTime;
+          let body = dayWord + ' ' + when + (ev.location ? '・' + ev.location : '') + (ev.note ? '\n' + ev.note : '');
+          out.push({ id: 'pe-' + ev.id + '-' + d, at: at, ttl: PUSH_TTL.todo, t: '🏠 ' + ev.title, b: body, u: 'studio-mate.html?open=personal&id=' + encodeURIComponent(ev.id + '@' + d), g: 'personal-' + ev.id + '-' + d });
+        }
+      });
+      return out;
+    }
+    function openPersonalFromNotify(id) {
+      let p = String(id || '').split('@'), ev = personalEvents.find(x => x.id === p[0]);
+      showPage('calendar-page');
+      if (ev) setTimeout(() => openPersonalEventModal(ev.id, p[1] || ev.startDate), 300);
+    }
+
     function renderCalendar() {
+      updateCalViewButtons();
       if (!calendar) {
         isMobileCalendarMode = window.innerWidth <= 700; // 只在第一次畫月曆時判斷一次；手機版才套用精簡樣式跟下方清單，桌面版完全不變
         let calendarEl = document.getElementById('calendar');
@@ -4062,7 +4549,7 @@
 
             while (d < info.end) {
               let dateStr = formatDate(d);
-              getDisplayItemsForDate(dateStr).forEach(it => {
+              getCalendarItemsForDate(dateStr).forEach(it => {
                 events.push({
                   title: it.title,
                   className: it.className,
@@ -4091,6 +4578,7 @@
               return;
             }
             selectCalendarDay(info.event.extendedProps.dateStr, { noModal: true }); // 電腦版：右邊同時換成這一天，點名完回來就看得到最新狀態
+            if (info.event.extendedProps.type === 'personal') { openPersonalEventModal(info.event.extendedProps.eventId, info.event.extendedProps.occ); return; }
             let timeStr = info.event.start.toLocaleTimeString('zh-TW', {hour: '2-digit', minute:'2-digit', hour12: false});
             openModalForCalendarEvent(info.event.extendedProps, info.event.title, info.event.extendedProps.dateStr, timeStr, info.event.allDay);
           }
@@ -4132,7 +4620,7 @@
     // opts.noModal：只更新選取的日期跟右邊欄位，不跳出當天視窗（例如剛進月曆頁、點月曆上的課去點名時）
     function selectCalendarDay(dateStr, opts) {
       selectedCalendarDate = dateStr;
-      let items = getDisplayItemsForDate(dateStr);
+      let items = getCalendarItemsForDate(dateStr);
       currentDayPanelItems = items;
 
       document.querySelectorAll('#calendar .calendar-day-selected').forEach(el => el.classList.remove('calendar-day-selected'));
@@ -4145,14 +4633,18 @@
       // 平板直放：右邊欄位放不下（畫面上藏起來），點日期一樣跳出視窗；轉成橫放時右邊欄位會直接出現，內容已經是同一天
       let useModal = isMobileCalendarMode || (isStackedCalendar() && !(opts && opts.noModal));
       let html;
+      let view = getCalView();
       if (items.length === 0) {
-        html = '<p style="color:var(--c-faint); font-size:13px;">這天沒有排課。</p>';
+        html = '<p style="color:var(--c-faint); font-size:13px;">' + (view === 'personal' ? '這天沒有個人行程。' : view === 'work' ? '這天沒有排課。' : '這天沒有排課，也沒有個人行程。') + '</p>';
       } else {
         html = buildActiveInactiveHTML(items, (it, idx) => {
           let timeCol = it.allDay ? '' : `<div class="day-panel-time"><div>${it.time}</div><div class="day-panel-time-end">${it.endTime}</div></div>`;
           return `<div class="day-panel-item ${it.className}" onclick="openDayPanelItem(${idx})">${timeCol}<div class="day-panel-title">${it.shortTitle || it.title}</div></div>`;
         }, '這天沒有要上的課。');
       }
+      // 切到「只看工作／只看個人」的時候，提醒另一邊藏了幾個
+      if (items.hidden && items.hidden.personal) html += '<p class="cal-hidden-note">🏠 另外有 ' + items.hidden.personal + ' 個個人行程（目前只看工作）</p>';
+      if (items.hidden && items.hidden.work) html += '<p class="cal-hidden-note">另外有 ' + items.hidden.work + ' 個課程／租借（目前只看個人）</p>';
       if (!isMobileCalendarMode) {
         document.getElementById('calendar-day-panel-title').innerText = titleText;
         document.getElementById('calendar-day-panel-list').innerHTML = html;
@@ -4173,7 +4665,8 @@
     let qpPresetDate = null;
     function dayAdd(kind) {
       let d = selectedCalendarDate || formatDate(new Date());
-      if (kind === 'temp') { openTempLessonModal(); document.getElementById('temp-date').value = d; }
+      if (kind === 'personal') openPersonalEventModal(null, null, d);
+      else if (kind === 'temp') { openTempLessonModal(); document.getElementById('temp-date').value = d; }
       else if (kind === 'makeup') { openNewMakeupModal(); document.getElementById('newmakeup-date').value = d; }
       else if (kind === 'rental') openRentalModal(undefined, d);
       else if (kind === 'pay') { qpPresetDate = d; openQuickPay(); }
@@ -4218,6 +4711,7 @@
     function openDayPanelItem(idx) {
       let it = currentDayPanelItems[idx];
       if (!it) return;
+      if (it.props.type === 'personal') { openPersonalEventModal(it.props.eventId, it.props.occ); return; }
       openModalForCalendarEvent(it.props, it.title, it.props.dateStr, it.time, it.allDay);
     }
 
@@ -4998,7 +5492,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + newDate + ' ' + newTime + '）已經有 ' + conflictName + ' 排課了，確定還要改到這裡嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(newDate, newTime, newDuration, (document.getElementById('edit-temp-location').value.trim() || getTempLessonLocation(t).location))) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(newDate, newTime, newDuration, (document.getElementById('edit-temp-location').value.trim() || getTempLessonLocation(t).location))) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
 
       t.date = newDate;
       t.time = newTime;
@@ -5894,7 +6388,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + date + ' ' + timeInput + '）已經有 ' + conflictName + ' 排課了，確定還要排在這裡嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(date, timeInput, duration, s.location)) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(date, timeInput, duration, s.location)) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
 
       scheduleAgainstActiveMakeupRecords(studentId, amt, date, timeInput, duration);
       closeNewMakeupModal();
@@ -5920,7 +6414,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + date + ' ' + timeInput + '）已經有 ' + conflictName + ' 排課了，確定還要排在這裡嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(date, timeInput, duration, members[0].location)) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(date, timeInput, duration, members[0].location)) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
       let ids = members.map(s => s.id);
       u.records.forEach(rec => {
         if (rec.status !== 'active' || !(rec.remaining > 0) || !ids.includes(rec.studentId)) return;
@@ -6033,7 +6527,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + dateStr + ' ' + timeStr + '）已經有 ' + conflictName + ' 排課了，確定還要新增嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(dateStr, timeStr, duration, location)) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(dateStr, timeStr, duration, location)) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
 
       if (mode === 'existing') {
         let studentId = document.getElementById('temp-student-value').value;
@@ -6540,7 +7034,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + dateStr + ' ' + timeStr + '）已經有 ' + conflictName + ' 排課了，確定還要排在這裡嗎？');
         if (!ok) return false;
       }
-      if (!await confirmRentalClash(dateStr, timeStr, duration || 60, getStudentLocationById(record.studentId))) return false; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(dateStr, timeStr, duration || 60, getStudentLocationById(record.studentId))) return false; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
       record.schedules.push({ date: dateStr, time: timeStr, amount: amt, duration: duration || 60, attended: false });
       record.remaining = Number((record.remaining - amt).toFixed(2));
       saveMakeupToMemory();
@@ -6576,7 +7070,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + date + ' ' + timeInput + '）已經有 ' + conflictName + ' 排課了，確定還要排在這裡嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(date, timeInput, duration, s.location)) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(date, timeInput, duration, s.location)) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
       scheduleAgainstActiveMakeupRecords(s.id, amt, date, timeInput, duration);
       renderStudentDetailMakeup();
       if (calendar) calendar.refetchEvents();
@@ -6673,7 +7167,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + newDate + ' ' + newTime + '）已經有 ' + conflictName + ' 排課了，確定還要改到這裡嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(newDate, newTime, newDuration, getStudentLocationById(record.studentId))) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(newDate, newTime, newDuration, getStudentLocationById(record.studentId))) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
 
       record.remaining = Number((maxAllowed - newAmt).toFixed(2));
       sch.amount = newAmt;
@@ -7569,7 +8063,7 @@
       if (newDate === ctx.dateStr && newTime === ctx.time) { alert('新的日期和時間跟原本一樣喔！'); return; }
       let conflictName = findScheduleConflict(newDate, newTime, duration, null, null, null, { groupId: ctx.groupId, date: ctx.dateStr });
       if (conflictName && !await smConfirm('⚠️ 這個時段（' + newDate + ' ' + newTime + '）已經有 ' + conflictName + ' 排課了，確定還要調課到這裡嗎？')) return;
-      if (!await confirmRentalClash(newDate, newTime, duration, ms[0].s.location)) return;
+      if (!await confirmSlotClash(newDate, newTime, duration, ms[0].s.location)) return;
       let amountNote = amount !== 1 ? '（' + duration + ' 分鐘，算 ' + amount + ' 堂）' : '';
       if (!await smConfirm('確定要把「👥 ' + g.name + '」這堂課（' + ms.map(m => m.s.name).join('、') + '）整團調到 ' + newDate + ' ' + newTime + amountNote + ' 嗎？')) return;
       for (const m of ms) {
@@ -8455,7 +8949,7 @@
         return;
       }
       let shown = pending.slice(0, 5);
-      let html = shown.map(t => `<div class="dashboard-todo-row"><span title="${TODO_QUADRANTS[getTodoQuadrant(t)].label}">${TODO_QUADRANTS[getTodoQuadrant(t)].short}</span> ${t.dueDate ? '<span class="dashboard-todo-date">' + todoWhenText(t) + '</span> ' : ''}${t.text}${todoTargetLabel(t) ? ' <span style="color:var(--c-faint);">(' + escHTML(todoTargetLabel(t)) + ')</span>' : ''}</div>`).join('');
+      let html = shown.map(t => `<div class="dashboard-todo-row"><span title="${TODO_QUADRANTS[getTodoQuadrant(t)].label}">${TODO_QUADRANTS[getTodoQuadrant(t)].short}</span> ${isPersonalTodo(t) ? '🏠 ' : ''}${t.dueDate ? '<span class="dashboard-todo-date">' + todoWhenText(t) + '</span> ' : ''}${t.text}${todoTargetLabel(t) ? ' <span style="color:var(--c-faint);">(' + escHTML(todoTargetLabel(t)) + ')</span>' : ''}</div>`).join('');
       if (pending.length > shown.length) { html += `<p style="font-size:12px; color:var(--c-primary-text); margin-top:6px;">還有 ${pending.length - shown.length} 筆，點下方查看全部</p>`; }
       content.innerHTML = html;
     }
@@ -8742,7 +9236,7 @@
 
       if (!await checkDuplicateNameWarning(name, instrument, null)) return;
       if (!await checkScheduleConflictWarning(freq, dayIndex, timeVal, anchorDate, duration, null)) return;
-      if (!await confirmRecurringRentalClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, null)) return; // 固定時段撞到已經租出去的琴房，先提醒
+      if (!await confirmRecurringSlotClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, null)) return; // 固定時段撞到個人行程、已經租出去的琴房，先提醒
 
       let newId = generateId();
       students.push({ id: newId, name: name, instrument: instrument, freq: freq, startDate: startDate, duration: duration, singleLessonPay: singleLessonPay, payMode: payForm.mode || undefined, payPackage: isPackageMode(payForm.mode) ? payForm.pkg : undefined, location: location, locationAbbr: locationAbbr, dayIndex: dayIndex, timeVal: timeVal, fee: fee, phone: phone, anchorDate: anchorDate, attendedDates: [], canceledDates: [], makeupConvertedDates: [] });
@@ -9015,7 +9509,7 @@
 
       if (!await checkDuplicateNameWarning(oldS.name, instrument, oldS.id)) return;
       if (!await checkScheduleConflictWarning(freq, dayIndex, timeVal, anchorDate, duration, oldS.id, oldS.groupId)) return;
-      if (!await confirmRecurringRentalClash(freq, dayIndex, timeVal, duration, anchorDate, effectiveDate, location, null)) return; // 新方案的固定時段撞到已經租出去的琴房，先提醒
+      if (!await confirmRecurringSlotClash(freq, dayIndex, timeVal, duration, anchorDate, effectiveDate, location, null)) return; // 新方案的固定時段撞到個人行程、已經租出去的琴房，先提醒
 
       if (!await smConfirm('確定要幫「' + oldS.name + '」異動課程方案嗎？' + effectiveDate + ' 開始會套用新設定，' + effectiveDate + ' 以前的紀錄完全不會變動。')) return;
 
@@ -9135,7 +9629,7 @@
         let ok = await smConfirm('⚠️ 這個時段（' + newDate + ' ' + newTime + '）已經有 ' + conflictName + ' 排課了，確定還要調課到這裡嗎？');
         if (!ok) return;
       }
-      if (!await confirmRentalClash(newDate, newTime, duration, s.location)) return; // 這個時段這間工作室已經租給別人的話，先提醒
+      if (!await confirmSlotClash(newDate, newTime, duration, s.location)) return; // 這個時段有個人行程、或這間工作室已經租給別人的話，先提醒
 
       let amountNote = amount !== 1 ? '（' + duration + ' 分鐘，算 ' + amount + ' 堂）' : '';
       if (!await smConfirm('確定要把「' + s.name + '」這堂課調到 ' + newDate + ' ' + newTime + amountNote + ' 嗎？原本的時段會標記為調課。')) return;
@@ -9168,7 +9662,9 @@
         let target = opts.hideTarget ? '' : todoTargetLabel(t);
         let studentTag = target ? `<span style="font-size:11px; background:${t.groupId ? 'var(--c-group-soft)' : 'var(--c-tint)'}; color:${t.groupId ? 'var(--c-group-text)' : 'var(--c-primary-text)'}; padding:2px 6px; border-radius:4px; margin-right:6px;">${escHTML(target)}</span>` : '';
         let dueTag = t.dueDate ? `<span style="font-size:11px; color:var(--c-accent-text);">⏰ ${todoWhenText(t)}</span>` : '';
-        let tagRow = `<div style="margin-bottom:3px;">${priorityTag}${studentTag}${dueTag}</div>`;
+        let scopeTag = (isPersonalTodo(t) && !opts.hideScope) ? `<span class="todo-personal-tag">🏠 個人</span>` : '';
+        let repeatTag = t.repeat ? `<span style="font-size:11px; color:var(--c-muted2); margin-left:6px;">🔁 ${TODO_REPEAT_LABEL[t.repeat] || ''}</span>` : '';
+        let tagRow = `<div style="margin-bottom:3px;">${scopeTag}${priorityTag}${studentTag}${dueTag}${repeatTag}</div>`;
         let textStyle = t.done ? 'text-decoration:line-through; color:var(--c-faint);' : '';
         let restoreBtn = t.done ? `<button class="small-btn" style="padding:2px 8px; font-size:11px; margin-left:8px; background-color:var(--c-blue); color:white; flex-shrink:0;" onclick="toggleTodoDone('${t.id}')">↩️ 恢復未完成</button>` : '';
         let grip = opts.draggable && !t.done ? `<span class="todo-grip" title="按住拖曳" onpointerdown="startTodoDrag(event, '${t.id}')">⋮⋮</span>` : '';
@@ -9246,10 +9742,68 @@
       openAddTodoModal({ groupId: g.id, groupName: g.name, date: ctx.dateStr, fromLesson: ctx.dateStr });
     }
 
+
+    // ---- 待辦分「工作」和「🏠 個人」：個人的不綁學生、提醒跟著個人那個開關；scope: 'personal'，沒寫就是工作 ----
+    function isPersonalTodo(t) { return !!(t && t.scope === 'personal'); }
+    const TODO_REPEAT_LABEL = { daily: '每天', weekly: '每週', monthly: '每月', yearly: '每年' };
+    let todoFormScope = { 'todo': 'work', 'edit-todo': 'work' };
+    function setTodoFormScope(prefix, sc) {
+      todoFormScope[prefix] = sc;
+      document.querySelectorAll('#' + prefix + '-scope-seg button').forEach(b => b.classList.toggle('active', b.dataset.scope === sc));
+      let picker = document.getElementById(prefix + '-student-picker');
+      if (picker) picker.style.display = sc === 'personal' ? 'none' : '';
+      if (sc === 'personal') resetStudentPicker(prefix + '-student');
+    }
+    // 待辦頁上方：全部／工作／個人（每台裝置自己記）
+    function getTodoScopeView() { try { let v = localStorage.getItem('sm_todo_scope'); return (v === 'work' || v === 'personal') ? v : 'all'; } catch (e) { return 'all'; } }
+    function setTodoScopeView(v) {
+      try { localStorage.setItem('sm_todo_scope', v); } catch (e) {}
+      if (v !== 'all') setTodoFormScope('todo', v); // 新增的時候預設跟著現在看的那一邊
+      renderTodoPage();
+    }
+    function passTodoScope(t) { let v = getTodoScopeView(); return v === 'all' || (v === 'personal') === isPersonalTodo(t); }
+    // 重複的待辦：下一次是哪天（每月、每年照原本那一天，碰到小月份就用那個月最後一天）
+    function nextTodoDate(d, rep, day) {
+      let dt = new Date(d + 'T00:00:00'), want = Number(day) || dt.getDate();
+      const fitDay = x => { let last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(want, last)); return x; };
+      if (rep === 'daily') dt.setDate(dt.getDate() + 1);
+      else if (rep === 'weekly') dt.setDate(dt.getDate() + 7);
+      else if (rep === 'monthly') { dt.setDate(1); dt.setMonth(dt.getMonth() + 1); fitDay(dt); }
+      else if (rep === 'yearly') { dt.setDate(1); dt.setFullYear(dt.getFullYear() + 1); fitDay(dt); }
+      return formatDate(dt);
+    }
+    function readTodoRepeat(prefix, when) {
+      let rep = document.getElementById(prefix + '-repeat').value;
+      if (rep === 'none') return null;
+      if (!when.dueDate) when.dueDate = formatDate(new Date());
+      return rep;
+    }
+    function applyTodoScopeRepeat(t, scope, rep) {
+      if (scope === 'personal') { t.scope = 'personal'; applyTodoTarget(t, { studentId: null, studentName: null }); delete t.fromLesson; }
+      else delete t.scope;
+      if (rep) { if (t.repeat !== rep || !t.repeatDay) t.repeatDay = Number(t.dueDate.slice(8, 10)); t.repeat = rep; }
+      else { delete t.repeat; delete t.repeatDay; }
+    }
+
     function toggleTodoDone(id) {
       let t = todos.find(x => x.id === id);
       if (!t) return;
       t.done = !t.done;
+      if (t.done && t.repeat && t.dueDate) {
+        // 重複的：這次打勾完成，自動排下一次（已經過期很久的，直接跳到今天以後）
+        let today = formatDate(new Date()), nd = nextTodoDate(t.dueDate, t.repeat, t.repeatDay);
+        while (nd < today) nd = nextTodoDate(nd, t.repeat, t.repeatDay);
+        let next = Object.assign({}, t, { id: generateId(), dueDate: nd, done: false, createdAt: new Date().toISOString() });
+        delete next.order; delete next.fromLesson; delete next.spawnedId; delete next.repeatDone;
+        todos.push(next);
+        t.spawnedId = next.id; t.repeatDone = t.repeat; delete t.repeat; // 這一筆變成「完成的那一次」，重複交給下一筆
+        smToast('🔁 已排好下一次：' + formatReportDate(nd));
+      } else if (!t.done && t.spawnedId) {
+        // 打勾打錯、恢復未完成：剛剛自動排的下一次（還沒動過的話）收回來
+        let nx = todos.find(x => x.id === t.spawnedId);
+        if (nx && !nx.done) { todos = todos.filter(x => x !== nx); if (t.repeatDone) t.repeat = t.repeatDone; }
+        delete t.spawnedId; delete t.repeatDone;
+      }
       saveTodosToMemory();
       refreshTodoViews();
     }
@@ -9366,7 +9920,7 @@
     function applyTodoMove(id, quad, prevId, nextId) {
       let t = todos.find(x => x.id === id);
       if (!t || !TODO_QUADRANTS[quad]) return;
-      let full = todos.filter(x => !x.done && x.id !== id && getTodoQuadrant(x) === quad).sort(compareTodos);
+      let full = todos.filter(x => !x.done && x.id !== id && getTodoQuadrant(x) === quad && passTodoScope(x)).sort(compareTodos);
       let idx = nextId ? full.findIndex(x => x.id === nextId) : (prevId ? full.findIndex(x => x.id === prevId) + 1 : full.length);
       if (idx < 0) idx = full.length;
       t.quadrant = quad;
@@ -9390,7 +9944,10 @@
     }
 
     function renderTodoPage() {
-      let sorted = [...todos].sort(compareTodos);
+      let scopeView = getTodoScopeView();
+      document.querySelectorAll('#todo-scope-view button').forEach(b => b.classList.toggle('active', b.dataset.v === scopeView));
+      let sorted = todos.filter(passTodoScope).sort(compareTodos);
+      let itemOpts = scopeView === 'personal' ? { hideScope: true } : {};
       // 類別篩選列：全部、每個類別、未分類（有未分類的待辦才顯示）
       let cats = getTodoCategories();
       let pendingAll = sorted.filter(t => !t.done);
@@ -9417,12 +9974,12 @@
           let list = pending.filter(t => getTodoQuadrant(t) === q);
           return '<div class="todo-quad" data-quad="' + q + '" style="border-top-color:' + meta.color + '; background:' + meta.bg + ';">' +
             '<div class="todo-quad-head" style="color:' + meta.color + ';">' + meta.label + ' <span style="font-weight:normal; color:var(--c-muted2);">' + list.length + '</span></div>' +
-            '<div class="todo-quad-list">' + (list.length === 0 ? '<p class="todo-quad-empty" style="color:var(--c-faint); font-size:12px; margin:6px 0;">沒有（可以把待辦拖到這裡）</p>' : renderTodoItems(list, { hideQuadrant: true, draggable: true })) + '</div></div>';
+            '<div class="todo-quad-list">' + (list.length === 0 ? '<p class="todo-quad-empty" style="color:var(--c-faint); font-size:12px; margin:6px 0;">沒有（可以把待辦拖到這裡）</p>' : renderTodoItems(list, Object.assign({ hideQuadrant: true, draggable: true }, itemOpts))) + '</div></div>';
         }).join('') + '</div>';
       } else {
-        box.innerHTML = '<div style="width:90%; margin:0 auto;">' + renderTodoItems(pending) + '</div>';
+        box.innerHTML = '<div style="width:90%; margin:0 auto;">' + renderTodoItems(pending, itemOpts) + '</div>';
       }
-      document.getElementById('todo-done-list').innerHTML = renderTodoItems(sorted.filter(t => t.done).filter(passCat));
+      document.getElementById('todo-done-list').innerHTML = renderTodoItems(sorted.filter(t => t.done).filter(passCat), itemOpts);
     }
 
     // 待辦的日期＋提醒時間：有填時間卻沒填日期，就當成今天
@@ -9442,14 +9999,18 @@
       let target = readTodoTarget('todo-student');
       let when = readTodoWhen('todo-due', 'todo-remind');
       let quadrant = document.querySelector('input[name="todo-priority"]:checked').value;
+      let rep = readTodoRepeat('todo', when);
       todos.push({ id: generateId(), text: text, studentId: target.studentId, studentName: target.studentName, groupId: target.groupId, groupName: target.groupName, dueDate: when.dueDate, remindTime: when.remindTime, quadrant: quadrant, category: document.getElementById('todo-category').value, done: false, createdAt: new Date().toISOString() });
       let added = todos[todos.length - 1]; if (!added.groupId) { delete added.groupId; delete added.groupName; }
+      applyTodoScopeRepeat(added, todoFormScope['todo'], rep);
       saveTodosToMemory();
       document.getElementById('todo-text').value = '';
       resetStudentPicker('todo-student');
       document.getElementById('todo-due').value = '';
       resetTimeValue('todo-remind');
+      document.getElementById('todo-repeat').value = 'none';
       document.getElementById('todo-category').value = '';
+      if (getTodoScopeView() !== 'all' && getTodoScopeView() !== todoFormScope['todo']) setTodoScopeView('all'); // 新增到另一邊：切回「全部」才看得到
       renderTodoPage();
     }
 
@@ -9515,6 +10076,8 @@
       document.querySelector('input[name="edit-todo-priority"][value="q2"]').checked = true;
       renderTodoCategorySelects();
       document.getElementById('edit-todo-category').value = '';
+      document.getElementById('edit-todo-repeat').value = 'none';
+      setTodoFormScope('edit-todo', 'work'); // 從點名、團體視窗記的：工作
       fillTodoTargetPicker('edit-todo-student', o); // 從團體視窗打開的，先帶入那一團
       document.getElementById('edit-todo-modal').style.display = 'flex';
     }
@@ -9532,6 +10095,8 @@
       let catSel = document.getElementById('edit-todo-category');
       if (t.category && !getTodoCategories().includes(t.category)) catSel.insertAdjacentHTML('beforeend', '<option value="' + escHTML(t.category) + '">' + escHTML(t.category) + '</option>'); // 類別後來被刪掉也還能保留
       catSel.value = t.category || '';
+      document.getElementById('edit-todo-repeat').value = t.repeat || 'none';
+      setTodoFormScope('edit-todo', isPersonalTodo(t) ? 'personal' : 'work');
       fillTodoTargetPicker('edit-todo-student', t);
       document.getElementById('edit-todo-modal').style.display = 'flex';
     }
@@ -9554,6 +10119,8 @@
       t.quadrant = newQuadrant;
       delete t.priority;
       t.category = document.getElementById('edit-todo-category').value;
+      applyTodoScopeRepeat(t, todoFormScope['edit-todo'], readTodoRepeat('edit-todo', when));
+      if (when.dueDate) t.dueDate = when.dueDate;
 
       saveTodosToMemory();
       closeEditTodoModal();
@@ -9569,6 +10136,8 @@
       if (when.remindTime) t.remindTime = when.remindTime;
       if (target.groupId) { t.groupId = target.groupId; t.groupName = target.groupName; }
       if (addingTodoCtx.fromLesson) t.fromLesson = addingTodoCtx.fromLesson; // 記住是哪一堂課記的，點名視窗的按鈕才數得到
+      let rep = readTodoRepeat('edit-todo', when); t.dueDate = when.dueDate;
+      applyTodoScopeRepeat(t, todoFormScope['edit-todo'], rep);
       todos.push(t);
       saveTodosToMemory();
       closeEditTodoModal();
@@ -10040,7 +10609,7 @@
       let editGroupId = readGroupSelect('edit');
       if (!await checkDuplicateNameWarning(name, instrument, editId)) return;
       if (!await checkScheduleConflictWarning(freq, dayIndex, timeVal, anchorDate, duration, editId, editGroupId)) return;
-      if (!await confirmRecurringRentalClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, editId)) return; // 改過的固定時段撞到已經租出去的琴房，先提醒
+      if (!await confirmRecurringSlotClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, editId)) return; // 改過的固定時段撞到個人行程、已經租出去的琴房，先提醒
 
       let s = students[editingIndex];
       s.name = name; s.instrument = instrument; s.freq = freq; s.startDate = startDate; s.duration = duration; s.singleLessonPay = singleLessonPay; s.location = location; s.locationAbbr = locationAbbr; s.dayIndex = dayIndex; s.timeVal = timeVal; s.fee = fee; s.phone = phone; s.anchorDate = anchorDate;
@@ -10095,7 +10664,7 @@
       let addGroupId = readGroupSelect('add');
       if (!await checkDuplicateNameWarning(name, instrument, null)) return;
       if (!await checkScheduleConflictWarning(freq, dayIndex, timeVal, anchorDate, duration, null, addGroupId)) return;
-      if (!await confirmRecurringRentalClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, null)) return; // 固定時段撞到已經租出去的琴房，先提醒
+      if (!await confirmRecurringSlotClash(freq, dayIndex, timeVal, duration, anchorDate, startDate, location, null)) return; // 固定時段撞到個人行程、已經租出去的琴房，先提醒
 
       let newStu = { id: generateId(), name: name, instrument: instrument, freq: freq, startDate: startDate, duration: duration, singleLessonPay: singleLessonPay, location: location, locationAbbr: locationAbbr, dayIndex: dayIndex, timeVal: timeVal, fee: fee, phone: phone, anchorDate: anchorDate, attendedDates: [], canceledDates: [], makeupConvertedDates: [] };
       if (addGroupId) newStu.groupId = addGroupId;
@@ -10167,6 +10736,7 @@
         extraIncome: extraIncome,
         badDebt: badDebt,
         todos: todos,
+        personalEvents: personalEvents,
         lessonNotes: lessonNotes,
         progressNotes: progressNotes,
         achievements: achievements,
@@ -10216,6 +10786,7 @@
         extraIncome = Array.isArray(data.extraIncome) ? data.extraIncome : [];
         badDebt = Array.isArray(data.badDebt) ? data.badDebt : [];
         todos = Array.isArray(data.todos) ? data.todos : [];
+        if (Array.isArray(data.personalEvents)) personalEvents = data.personalEvents; // 舊的備份檔沒有個人行程：保留現在的
         lessonNotes = Array.isArray(data.lessonNotes) ? data.lessonNotes : [];
         progressNotes = Array.isArray(data.progressNotes) ? data.progressNotes : [];
         achievements = Array.isArray(data.achievements) ? data.achievements : [];
@@ -10236,6 +10807,7 @@
         saveExtraIncomeToMemory();
         saveBadDebtToMemory();
         saveTodosToMemory();
+        savePersonalToMemory();
         saveLessonNotesToMemory();
         saveProgressNotesToMemory();
         saveAchievementsToMemory();
@@ -10871,15 +11443,22 @@
     }
     // 一天裡佔用時間的東西。scope：'' 全部（上課＋租借）、'teacher' 只算你的課、'loc:地點' 那一間（上課＋租借）
     // idx 是在「這天全部有時間、沒取消的項目」裡的位置，點色塊開點名視窗時才對得上（跟日的使用表一樣）
-    function usageItemsFor(dateStr, scope) {
-      return getDisplayItemsForDate(dateStr).filter(it => !it.allDay && !isInactiveEventItem(it)).map((it, idx) => {
+    function usageItemsFor(dateStr, scope, withPersonal) {
+      let list = getDisplayItemsForDate(dateStr).filter(it => !it.allDay && !isInactiveEventItem(it)).map((it, idx) => {
         let s0 = timeToMinutes(it.time);
         return { it, idx, s0, e0: s0 + getDurationForProps(it.props), isRental: it.props.type === 'rental' };
       }).filter(c => {
         if (scope === 'teacher') return !c.isRental;
         if (scope && scope.startsWith('loc:')) return getItemLocation(c.it) === scope.slice(4);
         return true;
-      }).sort((a, b) => a.s0 - b.s0);
+      });
+      // 「我的時間」：個人行程也算佔用（整天的是 0～24 點，畫的時候再切到表的範圍）
+      if (withPersonal) personalSegmentsOn(dateStr).forEach(g => list.push({ it: { time: peHM(g.s), name: g.ev.title, props: { type: 'personal' } }, idx: -1, s0: g.s, e0: g.e, isRental: false, isPersonal: true, seg: g }));
+      return list.sort((a, b) => a.s0 - b.s0);
+    }
+    // 個人行程很長（例如整天）：只取表上看得到的那一段，表的範圍也不要因為它被撐到 0～24 點
+    function clipPersonalToRange(col, startMin, endMin) {
+      return col.map(c => c.isPersonal ? Object.assign(c, { s0: Math.max(c.s0, startMin), e0: Math.min(c.e0, endMin) }) : c).filter(c => c.e0 > c.s0);
     }
     // 時間重疊的並排：每個項目分到第幾條（lane）、這一串總共幾條（lanes）
     function layoutUsageLanes(col) {
@@ -10897,7 +11476,7 @@
     function fillUsageScopeSelect() {
       let sel = document.getElementById('usage-scope');
       let cur = sel.value;
-      sel.innerHTML = '<option value="">全部（上課＋琴房出租）</option><option value="teacher">只看我的課</option>' +
+      sel.innerHTML = '<option value="">全部（上課＋琴房出租）</option><option value="teacher">我的時間（課＋個人行程）</option>' +
         usageLocationNames().map(n => '<option value="loc:' + escHTML(n) + '">' + escHTML(n) + '</option>').join('');
       if (Array.from(sel.options).some(o => o.value === cur)) sel.value = cur;
     }
@@ -10908,9 +11487,10 @@
       let scope = document.getElementById('usage-scope').value;
       let label = document.getElementById('usage-week-label');
       label.innerText = weekRangeLabel(ws); label.style.display = 'block';
-      let per = days.map(d => layoutUsageLanes(usageItemsFor(d, scope)));
+      let raw = days.map(d => usageItemsFor(d, scope, scope === 'teacher'));
       let hrs = getUsageHours(), startMin = hrs.start * 60, endMin = hrs.end * 60;
-      per.forEach(col => col.forEach(c => { startMin = Math.min(startMin, Math.floor(c.s0 / 60) * 60); endMin = Math.max(endMin, Math.ceil(c.e0 / 60) * 60); }));
+      raw.forEach(col => col.forEach(c => { if (c.isPersonal) return; startMin = Math.min(startMin, Math.floor(c.s0 / 60) * 60); endMin = Math.max(endMin, Math.ceil(c.e0 / 60) * 60); }));
+      let per = raw.map(col => layoutUsageLanes(clipPersonalToRange(col, startMin, endMin)));
       const PX = 0.9;
       let height = (endMin - startMin) * PX, lines = '', labels = '';
       for (let m = startMin; m <= endMin; m += 60) {
@@ -10927,13 +11507,19 @@
           let h = Math.max(16, (c.e0 - c.s0) * PX - 2);
           // 起訖時間上下排（16:30 ／ 17:20）；很短的課高度不夠放三行，只放開始時間
           let range = '<div>' + c.it.time + '</div>' + (h < 35 ? '' : '<div>' + computeEndTime(c.it.time, c.e0 - c.s0) + '</div>');
+          if (c.isPersonal) {
+            let g = c.seg; // 寫真正的起訖時間（不是切過的）
+            range = g.allDay ? '<div>整天</div>' : '<div>' + peHM(g.s) + '</div>' + (h < 35 ? '' : '<div>' + peHM(g.e) + '</div>');
+            return '<div class="usage-block usage-personal" style="top:' + ((c.s0 - startMin) * PX) + 'px; height:' + h + 'px; left:calc(' + (w * c.lane) + '% + 2px); right:auto; width:calc(' + w + '% - 4px);" onclick="openPersonalEventModal(\'' + g.ev.id + '\', \'' + g.occ + '\')">' +
+              '<div class="ub-t">' + range + '</div><div class="ub-n">' + escHTML(name) + '</div></div>';
+          }
           return '<div class="usage-block" style="top:' + ((c.s0 - startMin) * PX) + 'px; height:' + h + 'px; left:calc(' + (w * c.lane) + '% + 2px); right:auto; width:calc(' + w + '% - 4px); background:' + (c.isRental ? 'var(--c-gold)' : 'var(--c-primary)') + ';" onclick="openUsageItem(\'' + d + '\',' + c.idx + ')">' +
             '<div class="ub-t">' + range + '</div><div class="ub-n">' + escHTML(name) + '</div></div>';
         }).join('');
         html += '<div class="usage-col"><div class="usage-head' + (d === today ? ' is-today' : '') + '">' + (dt.getMonth() + 1) + '/' + dt.getDate() + '<br>' + '日一二三四五六'[dt.getDay()] + '</div><div style="position:relative; height:' + height + 'px;">' + lines + blocks + '</div></div>';
       });
       box_set(html);
-      document.getElementById('usage-note').innerHTML = '<span style="display:inline-block; width:10px; height:10px; background:var(--c-primary); border-radius:2px;"></span> 你的課　<span style="display:inline-block; width:10px; height:10px; background:var(--c-gold); border-radius:2px;"></span> 租借　點色塊可以開那堂課';
+      document.getElementById('usage-note').innerHTML = '<span style="display:inline-block; width:10px; height:10px; background:var(--c-primary); border-radius:2px;"></span> 你的課　' + (scope === 'teacher' ? '<span style="display:inline-block; width:10px; height:10px; background:var(--ev-personal-line); border-radius:2px;"></span> 個人行程　' : '<span style="display:inline-block; width:10px; height:10px; background:var(--c-gold); border-radius:2px;"></span> 租借　') + '點色塊可以打開';
     }
     function box_set(html) { document.getElementById('usage-table').innerHTML = html; }
 
@@ -10980,7 +11566,8 @@
       cv.toBlob(b => { availBlob = b; }, 'image/png'); // 先準備好，按分享時馬上就能分享
     }
     // 空堂表要畫的東西：「我的時間」也要算琴房出租——那間租出去的時候，你也沒辦法在那裡上課
-    function availItemsFor(dateStr, scope) { return usageItemsFor(dateStr, scope === 'teacher' ? '' : scope); }
+    // 「我的時間」：課、租借、還有個人行程（圖片上只寫「不開放」，不寫內容）；「某間工作室」不受個人行程影響
+    function availItemsFor(dateStr, scope) { return usageItemsFor(dateStr, scope === 'teacher' ? '' : scope, scope === 'teacher'); }
     function buildAvailCanvas() {
       let days = weekDates(availWeekStart);
       let scope = document.getElementById('avail-scope').value || 'teacher';
@@ -11006,9 +11593,13 @@
         c.fillStyle = fill; c.fillRect(lx, ly - 20, 26, 26); if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.strokeRect(lx, ly - 20, 26, 26); }
         c.fillStyle = INK; c.font = '22px ' + FONT; c.fillText(text, lx + 34, ly); lx += 34 + c.measureText(text).width + 30;
       };
+      const CLOSED = '#A39E95';
+      let clipS = st * 60, clipE = en * 60;
+      let hasClosed = !locName && days.some(d => availItemsFor(d, scope).some(o => o.isPersonal && o.e0 > clipS && o.s0 < clipE));
       legend('#FFFFFF', '#C9C2B4', '空白＝可以安排');
       legend(LESSON, null, '已有課程');
-      legend(RENT, null, locName ? '琴房出租' : '琴房出租（那個地點不能上課）');
+      legend(RENT, null, locName ? '琴房出租' : (hasClosed ? '琴房出租' : '琴房出租（那個地點不能上課）'));
+      if (hasClosed) legend(CLOSED, null, '不開放');
       let x0 = M + TCOL, y0 = TOP + DAYH, gridH = (en - st) * HH;
       // 星期
       days.forEach((d, i) => {
@@ -11027,17 +11618,17 @@
       }
       for (let i = 0; i <= 7; i++) { let x = x0 + i * DCOL; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + gridH); c.stroke(); }
       // 佔用的時段
-      let clipS = st * 60, clipE = en * 60;
       let fit = (text, maxW) => { if (c.measureText(text).width <= maxW) return text; while (text.length > 1 && c.measureText(text + '…').width > maxW) text = text.slice(0, -1); return text + '…'; };
       days.forEach((d, i) => {
         let col = layoutUsageLanes(availItemsFor(d, scope).filter(o => o.e0 > clipS && o.s0 < clipE));
         col.forEach(o => {
           let s0 = Math.max(o.s0, clipS), e0 = Math.min(o.e0, clipE);
           let w = (DCOL - 8) / o.lanes, x = x0 + i * DCOL + 4 + w * o.lane, y = y0 + (s0 - clipS) / 60 * HH + 2, h = Math.max(18, (e0 - s0) / 60 * HH - 4);
-          c.fillStyle = o.isRental ? RENT : LESSON;
+          c.fillStyle = o.isPersonal ? CLOSED : o.isRental ? RENT : LESSON;
           c.beginPath(); if (c.roundRect) c.roundRect(x, y, w - 4, h, 8); else c.rect(x, y, w - 4, h); c.fill();
           c.save(); c.beginPath(); c.rect(x, y, w - 4, h); c.clip();
           c.fillStyle = '#FFFFFF'; c.textAlign = 'left';
+          if (o.isPersonal) { c.font = 'bold 19px ' + FONT; c.fillText(fit('不開放', w - 14), x + 7, y + 24); c.restore(); return; } // 個人行程：不寫時間、不寫內容
           let tw = w - 14, lines = [];
           let range = o.it.time + '–' + computeEndTime(o.it.time, o.e0 - o.s0), tf = null;
           for (const px of [19, 17, 15]) { c.font = 'bold ' + px + 'px ' + FONT; if (c.measureText(range).width <= tw) { tf = 'bold ' + px + 'px '; break; } }
@@ -11145,7 +11736,7 @@
     // 流程：App 先算好「接下來 7 天要發的提醒」→ 用每台開啟通知的裝置自己的公鑰加密 → 存到雲端 pushQueue/{你的帳號}
     //   → Cloudflare 上的提醒小幫手每分鐘檢查一次，時間到了把加密好的那包轉寄出去（它自己打不開，看不到內容）。
     // 開啟通知的裝置清單（含加密用的公鑰）存在 users/{你的帳號}/data/push，只有你自己讀得到。
-    const REMINDER_DEFAULTS = { morningOn: true, morningTime: '08:00', morningPay: true, morningPw: true, rentalSendOn: true, rentalSendMin: 10, todoOn: true, nightOn: true, nightTime: '22:00' };
+    const REMINDER_DEFAULTS = { morningOn: true, morningTime: '08:00', morningPay: true, morningPw: true, morningPersonal: true, rentalSendOn: true, rentalSendMin: 10, todoOn: true, nightOn: true, nightTime: '22:00', personalOn: true };
     const PUSH_HORIZON_DAYS = 7;
     const POSTPAY_FLEX_THRESHOLD = 4; // 彈性堂數・後繳：累積到 4 堂就開始在上課日提醒收費
     const PUSH_NEVER = 9000000000000000;
@@ -11240,13 +11831,17 @@
             let rentals = all.filter(it => it.props.type === 'rental');
             let pays = payMap[d] || [];
             let pws = cfg.morningPw ? rentalData.rentals.filter(r => !r.pwChanged && r.date >= d && r.date <= addDaysStr(d, 7)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)) : [];
-            if (lessons.length || rentals.length || pays.length || pws.length) {
+            let mine = cfg.morningPersonal ? personalSegmentsOn(d) : []; // 今天的個人行程（跟課一起列）
+            if (lessons.length || rentals.length || pays.length || pws.length || mine.length) {
               let head = [];
               if (lessons.length) head.push(lessons.length + ' 堂課');
+              if (mine.length) head.push(mine.length + ' 個個人行程');
               if (rentals.length) head.push(rentals.length + ' 個租借');
               if (pays.length) head.push(pays.length + ' 位要收費');
               if (pws.length) head.push(pws.length + ' 個租借還沒改密碼');
-              let lines = lessons.map(reminderLessonLine)
+              let lines = lessons.map(it => ({ m: it.allDay ? -1 : peMin(it.time), t: reminderLessonLine(it) }))
+                .concat(mine.map(g => ({ m: g.allDay ? -1 : g.s, t: '🏠 ' + (g.allDay ? (g.occ !== g.occEnd ? reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + ' ' : '整天 ') : peHM(g.s) + '–' + peHM(g.e) + ' ') + g.ev.title + (g.ev.location ? '・' + g.ev.location : '') })))
+                .sort((a, b) => a.m - b.m).map(x => x.t)
                 .concat(rentals.map(it => { let r = rentalData.rentals.find(x => x.id === it.props.rentalId) || {}; return '🔑 ' + (r.time || '') + (it.endTime ? '–' + it.endTime : '') + ' ' + (r.renterName || '租借') + (it.locationAbbr ? '・' + it.locationAbbr : ''); }))
                 .concat(pays.map(t => '💰 ' + t))
                 .concat(pws.map(r => '🔧 ' + (r.date === d ? '今天' : reminderMD(r.date)) + ' ' + (r.renterName || '租借') + '・' + (getLocationAbbrByName(r.location) || r.location || '') + ' 還沒改密碼'));
@@ -11279,14 +11874,18 @@
         });
       }
       // 📝 待辦：照每件待辦自己的提醒時間
-      if (cfg.todoOn) {
+      if (cfg.todoOn || cfg.personalOn) {
         todos.forEach(t => {
+          let mine = isPersonalTodo(t);
+          if (mine ? !cfg.personalOn : !cfg.todoOn) return;
           if (t.done || !t.dueDate || !t.remindTime || t.dueDate < today || t.dueDate > lastDay) return;
           let at = reminderAtMs(t.dueDate, t.remindTime);
           if (at <= now) return;
-          items.push({ id: 'td-' + t.id, at, ttl: PUSH_TTL.todo, t: '📝 待辦提醒', b: t.text + (todoTargetLabel(t) ? '（' + todoTargetLabel(t) + '）' : ''), u: 'studio-mate.html?open=todo&id=' + encodeURIComponent(t.id), g: 'todo-' + t.id });
+          items.push({ id: 'td-' + t.id, at, ttl: PUSH_TTL.todo, t: mine ? '🏠 提醒事項' : '📝 待辦提醒', b: t.text + (todoTargetLabel(t) ? '（' + todoTargetLabel(t) + '）' : ''), u: 'studio-mate.html?open=todo&id=' + encodeURIComponent(t.id), g: 'todo-' + t.id });
         });
       }
+      // 🏠 個人行程：照每個行程自己設的提醒時間
+      if (cfg.personalOn) items = items.concat(personalReminderItems(now, today, lastDay));
       // 🔔 測試通知：按下去之後 10 分鐘內都放在清單裡（雲端送過一次就不會再送）
       if (pushTestAt && pushTestAt > now - 10 * 60000) items.push({ id: 'test-' + pushTestAt, at: pushTestAt, ttl: PUSH_TTL.test, t: '🔔 測試通知', b: '收到這則，代表 Studio Mate 的通知設定成功了！', u: 'studio-mate.html?open=notify', g: 'test' });
       items.sort((a, b) => a.at - b.at);
@@ -11528,6 +12127,7 @@
       else if (o.open === 'todo') showPage('todo-page');
       else if (o.open === 'night') openUnmarkedPage();
       else if (o.open === 'notify') openNotifyModal();
+      else if (o.open === 'personal') openPersonalFromNotify(o.id);
       else goHome();
     }
     if ('serviceWorker' in navigator) {
@@ -11544,6 +12144,8 @@
       setTimeValue('notify-morning-time', cfg.morningTime);
       document.getElementById('notify-morning-pay').checked = cfg.morningPay;
       document.getElementById('notify-morning-pw').checked = cfg.morningPw;
+      document.getElementById('notify-morning-personal').checked = cfg.morningPersonal;
+      document.getElementById('notify-personal-on').checked = cfg.personalOn;
       document.getElementById('notify-rental-on').checked = cfg.rentalSendOn;
       document.getElementById('notify-rental-min').value = cfg.rentalSendMin;
       document.getElementById('notify-todo-on').checked = cfg.todoOn;
@@ -11562,6 +12164,7 @@
       appSettings.reminders = {
         morningOn: document.getElementById('notify-morning-on').checked, morningTime: morningTime,
         morningPay: document.getElementById('notify-morning-pay').checked, morningPw: document.getElementById('notify-morning-pw').checked,
+        morningPersonal: document.getElementById('notify-morning-personal').checked, personalOn: document.getElementById('notify-personal-on').checked,
         rentalSendOn: document.getElementById('notify-rental-on').checked, rentalSendMin: Math.round(min),
         todoOn: document.getElementById('notify-todo-on').checked,
         nightOn: document.getElementById('notify-night-on').checked, nightTime: nightTime
@@ -11709,7 +12312,7 @@
 
     // ============ 版本更新檢查 ============
     // 每次修改程式、上傳新檔案時，要把這個版本號改掉（任何不一樣的字都可以），手機才會知道有新版本。
-    const APP_VERSION = 'sm-2026.11.11-2';
+    const APP_VERSION = 'sm-2026.12.16-2';
 
     // 加入主畫面的 App 常常直接拿手機裡存的舊檔案，而且沒有重新整理按鈕。
     // 做法：去網路上抓一份「現在的這個網頁」（網址加上時間，強迫不能用舊的），比對裡面寫的版本號，不一樣就提示更新。
