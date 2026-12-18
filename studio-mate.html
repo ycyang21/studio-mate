@@ -539,6 +539,10 @@
     .pe-clash.warn { background: var(--c-danger-soft); color: var(--c-danger-text); border: 1px solid var(--c-danger-line); }
     .pe-clash.ok { background: var(--c-primary-soft); color: var(--c-primary-text); }
     .pe-clash ul { margin: 4px 0 0; padding-left: 18px; }
+    .pe-loc-row { display: flex; gap: 6px; }
+    .pe-loc-row input { flex: 1; min-width: 0; }
+    .pe-map-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; border-radius: 10px; background: var(--ev-personal-bg); color: var(--ev-personal-fg); border: 1px solid var(--ev-personal-line); text-decoration: none; font-size: 14px; font-weight: bold; white-space: nowrap; }
+    .dp-map-link { flex: 0 0 auto; margin-left: 8px; padding: 5px 9px; border-radius: 8px; background: var(--c-surface); color: var(--ev-personal-fg); border: 1px solid var(--ev-personal-line); font-size: 12px; text-decoration: none; white-space: nowrap; }
     .pe-series-note { font-size: 13px; line-height: 1.6; color: var(--c-text2); background: var(--ev-personal-bg); border-radius: 10px; padding: 8px 10px; margin-bottom: 12px; }
     /* ===================== 外觀主題 ===================== */
     /* 所有顏色都用「顏色角色」（--c-xxx），每個主題在上面替這些角色配一組值；換主題 = 換 <html data-theme="..."> */
@@ -2073,7 +2077,7 @@
         <div id="pe-until-row" style="display:none; margin-top:8px;"><label style="font-weight:normal; font-size:13px;">重複到（選填，不填就一直重複）</label><input type="date" id="pe-until" class="form-control" onchange="pePreview()"></div>
       </div>
       <div class="form-group"><label>⏰ 提醒</label><select id="pe-remind" class="form-control"></select></div>
-      <div class="form-group"><label>📍 地點（選填）</label><input type="text" id="pe-location" class="form-control"></div>
+      <div class="form-group"><label>📍 地點（選填）</label><div class="pe-loc-row"><input type="text" id="pe-location" class="form-control" placeholder="例如：台中榮總、逢甲夜市" oninput="peUpdateMapBtn()"><a id="pe-map-btn" class="pe-map-btn" target="_blank" rel="noopener" style="display:none;">📍 地圖</a></div><div class="todo-when-hint">填好地點，按「地圖」就會用 Google 地圖打開；也可以直接貼 Google 地圖分享的連結</div></div>
       <div class="form-group"><label>備註（選填）</label><input type="text" id="pe-note" class="form-control"></div>
       <div id="pe-clash"></div>
       <button class="button" style="width:100%; margin:12px 0 0 0;" onclick="submitPersonalEvent()">💾 儲存</button>
@@ -3685,7 +3689,7 @@
         // 個人行程：p＝個人；a＝整天；x＝跨天行程的前後段（接著前一天或延到隔天，網頁不用為它把時間表撐大）
         personalSegmentsOn(d).forEach(g => {
           let multi = g.occ !== g.occEnd;
-          let it = { d: d, s: g.allDay ? '' : peHM(g.s), e: g.allDay ? '' : peHM(g.e), n: g.ev.title + (multi ? '（' + reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + '）' : ''), l: g.ev.location || '', k: '個人行程', r: 0, p: 1 };
+          let it = { d: d, s: g.allDay ? '' : peHM(g.s), e: g.allDay ? '' : peHM(g.e), n: g.ev.title + (multi ? '（' + reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + '）' : ''), l: peLocText(g.ev), k: '個人行程', r: 0, p: 1 };
           if (g.allDay) it.a = 1;
           else if (multi && (g.s === 0 || g.e >= 1440)) it.x = 1;
           items.push(it);
@@ -4194,9 +4198,9 @@
     function peOverlap(g, b) { return g.s < b.e && b.s < g.e; }
     function personalItem(g) {
       let ev = g.ev, multi = g.occ !== g.occEnd;
-      let title = '🏠 ' + ev.title + (multi ? '（' + reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + '）' : '') + (ev.location ? '・' + ev.location : '');
+      let title = '🏠 ' + ev.title + (multi ? '（' + reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + '）' : '') + (peLocText(ev) ? '・' + peLocText(ev) : '');
       return { title: title, shortTitle: title, className: 'event-personal', time: g.allDay ? '' : peHM(g.s), endTime: g.allDay ? '' : peHM(g.e), allDay: g.allDay,
-        name: ev.title, locationAbbr: '', props: { type: 'personal', eventId: ev.id, occ: g.occ, dateStr: g.date }, seg: g };
+        name: ev.title, locationAbbr: '', mapQ: ev.location || '', props: { type: 'personal', eventId: ev.id, occ: g.occ, dateStr: g.date }, seg: g };
     }
 
     // ---- 月曆要顯示哪些：全部／只看工作／只看個人（每台裝置自己記） ----
@@ -4249,7 +4253,7 @@
     function peLessonLine(c) { let it = c.block.it; return formatReportDate(c.date) + ' ' + it.time + '–' + it.endTime + ' ' + (it.name || '') + (it.locationAbbr ? '・' + it.locationAbbr : ''); }
     function peSegLine(g) {
       let ev = g.ev, when = g.allDay ? (g.occ !== g.occEnd ? reminderMD(g.occ) + '–' + reminderMD(g.occEnd) : '整天') : peHM(g.s) + '–' + peHM(g.e);
-      return formatReportDate(g.date) + ' ' + when + ' ' + ev.title + (ev.location ? '・' + ev.location : '');
+      return formatReportDate(g.date) + ' ' + when + ' ' + ev.title + (peLocText(ev) ? '・' + peLocText(ev) : '');
     }
     // 排課的時候（單一天）：這個時間有沒有撞到個人行程
     function personalClashesAt(dateStr, timeStr, duration) {
@@ -4322,6 +4326,7 @@
       document.getElementById('pe-until').value = ev && ev.repeat ? (ev.repeat.until || '') : '';
       peFillRemind(!!(ev && ev.allDay), ev ? String(ev.remind == null ? '1d' : ev.remind) : '1d');
       document.getElementById('pe-location').value = ev ? (ev.location || '') : '';
+      peUpdateMapBtn();
       document.getElementById('pe-note').value = ev ? (ev.note || '') : '';
       document.getElementById('pe-delete-btn').style.display = ev ? '' : 'none';
       document.getElementById('pe-series-note').innerText = (ev && peIsRepeat(ev)) ? '🔁 這是重複的行程（' + peRepeatText(ev) + '），現在看的是 ' + formatReportDate(peEditing.occ) + ' 這一次。' : '';
@@ -4330,6 +4335,25 @@
       peSyncForm();
       document.getElementById('personal-modal').style.display = 'flex';
       if (!ev) setTimeout(() => { let t = document.getElementById('pe-title'); if (t && document.getElementById('personal-modal').style.display === 'flex') t.focus(); }, 60);
+    }
+    // 地點 → Google 地圖：一般文字用搜尋；裡面有網址（例如從 Google 地圖「分享」貼過來的「店名＋連結」）就直接打開那個連結
+    function mapsUrl(q) {
+      q = String(q || '').trim();
+      if (!q) return '';
+      let m = q.match(/https?:\/\/\S+/i);
+      if (m) return m[0];
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+    }
+    // 顯示用的地點：把貼進來的連結拿掉，只留地名（只有連結的話就寫「地圖連結」）
+    function peLocText(ev) {
+      let raw = String((ev && ev.location) || '').trim();
+      if (!raw) return '';
+      return raw.replace(/https?:\/\/\S+/ig, ' ').replace(/\s+/g, ' ').trim() || '地圖連結';
+    }
+    function peUpdateMapBtn() {
+      let q = document.getElementById('pe-location').value, btn = document.getElementById('pe-map-btn');
+      btn.style.display = q.trim() ? '' : 'none';
+      btn.href = mapsUrl(q) || '#';
     }
     function closePersonalModal() { document.getElementById('personal-modal').style.display = 'none'; peEditing = null; clearTimeout(pePreviewTimer); }
     function peRepeatText(ev) {
@@ -4517,7 +4541,7 @@
           let atDay = formatDate(new Date(at)); if (d === atDay) dayWord = '今天';
           else if (addDaysStr(atDay, 1) === d) dayWord = '明天';
           let when = ev.allDay ? (span ? '到 ' + reminderMD(addDaysStr(d, span)) : '整天') : ev.time + '–' + (span ? reminderMD(addDaysStr(d, span)) + ' ' : '') + ev.endTime;
-          let body = dayWord + ' ' + when + (ev.location ? '・' + ev.location : '') + (ev.note ? '\n' + ev.note : '');
+          let body = dayWord + ' ' + when + (peLocText(ev) ? '・' + peLocText(ev) : '') + (ev.note ? '\n' + ev.note : '');
           out.push({ id: 'pe-' + ev.id + '-' + d, at: at, ttl: PUSH_TTL.todo, t: '🏠 ' + ev.title, b: body, u: 'studio-mate.html?open=personal&id=' + encodeURIComponent(ev.id + '@' + d), g: 'personal-' + ev.id + '-' + d });
         }
       });
@@ -4639,7 +4663,8 @@
       } else {
         html = buildActiveInactiveHTML(items, (it, idx) => {
           let timeCol = it.allDay ? '' : `<div class="day-panel-time"><div>${it.time}</div><div class="day-panel-time-end">${it.endTime}</div></div>`;
-          return `<div class="day-panel-item ${it.className}" onclick="openDayPanelItem(${idx})">${timeCol}<div class="day-panel-title">${it.shortTitle || it.title}</div></div>`;
+          let mapLink = it.mapQ ? `<a class="dp-map-link" href="${escHTML(mapsUrl(it.mapQ))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 地圖</a>` : '';
+          return `<div class="day-panel-item ${it.className}" onclick="openDayPanelItem(${idx})">${timeCol}<div class="day-panel-title">${it.shortTitle || it.title}</div>${mapLink}</div>`;
         }, '這天沒有要上的課。');
       }
       // 切到「只看工作／只看個人」的時候，提醒另一邊藏了幾個
@@ -11840,7 +11865,7 @@
               if (pays.length) head.push(pays.length + ' 位要收費');
               if (pws.length) head.push(pws.length + ' 個租借還沒改密碼');
               let lines = lessons.map(it => ({ m: it.allDay ? -1 : peMin(it.time), t: reminderLessonLine(it) }))
-                .concat(mine.map(g => ({ m: g.allDay ? -1 : g.s, t: '🏠 ' + (g.allDay ? (g.occ !== g.occEnd ? reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + ' ' : '整天 ') : peHM(g.s) + '–' + peHM(g.e) + ' ') + g.ev.title + (g.ev.location ? '・' + g.ev.location : '') })))
+                .concat(mine.map(g => ({ m: g.allDay ? -1 : g.s, t: '🏠 ' + (g.allDay ? (g.occ !== g.occEnd ? reminderMD(g.occ) + '–' + reminderMD(g.occEnd) + ' ' : '整天 ') : peHM(g.s) + '–' + peHM(g.e) + ' ') + g.ev.title + (peLocText(g.ev) ? '・' + peLocText(g.ev) : '') })))
                 .sort((a, b) => a.m - b.m).map(x => x.t)
                 .concat(rentals.map(it => { let r = rentalData.rentals.find(x => x.id === it.props.rentalId) || {}; return '🔑 ' + (r.time || '') + (it.endTime ? '–' + it.endTime : '') + ' ' + (r.renterName || '租借') + (it.locationAbbr ? '・' + it.locationAbbr : ''); }))
                 .concat(pays.map(t => '💰 ' + t))
@@ -12312,7 +12337,7 @@
 
     // ============ 版本更新檢查 ============
     // 每次修改程式、上傳新檔案時，要把這個版本號改掉（任何不一樣的字都可以），手機才會知道有新版本。
-    const APP_VERSION = 'sm-2026.12.16-2';
+    const APP_VERSION = 'sm-2026.12.18-1';
 
     // 加入主畫面的 App 常常直接拿手機裡存的舊檔案，而且沒有重新整理按鈕。
     // 做法：去網路上抓一份「現在的這個網頁」（網址加上時間，強迫不能用舊的），比對裡面寫的版本號，不一樣就提示更新。
