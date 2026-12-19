@@ -221,6 +221,58 @@
     .bt-cost input.form-control { width: 86px; padding: 6px; margin: 0; }
     .bt-row > input.form-control { margin-top: 0; }
     .bt-cap { font-size: 12px; color: var(--c-muted); margin: 8px 0 2px; }
+    .bt-item-line { display: flex; gap: 6px; }
+    .bt-item-line input.form-control { flex: 1; min-width: 0; margin: 0; }
+    .bt-scan { flex: 0 0 auto; border: none; background: var(--c-primary); color: #FFFFFF; border-radius: 8px; padding: 0 12px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .sb-paid-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .sb-state { margin-left: auto; margin-right: 8px; font-size: 12px; font-weight: bold; }
+    .sb-state.u { color: var(--c-accent-text); }
+    .sb-state.p { color: var(--c-primary-text); }
+    .sbt-buyer-hint { font-size: 12px; margin-top: 6px; line-height: 1.5; }
+    .sbt-buyer-hint.ok { color: var(--c-primary-text); }
+    .sbt-buyer-hint.warn { color: var(--c-accent-text); background: var(--c-accent-soft); border-radius: 6px; padding: 6px 8px; }
+    .es-paid-line { display: flex; align-items: center; gap: 8px; font-weight: bold; cursor: pointer; }
+    #es-paid-date-wrap { margin-top: 8px; }
+    .sm-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100001; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+    .scan-box { background: var(--c-surface); color: var(--c-text); border-radius: var(--c-r-modal); width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; padding: 14px; box-sizing: border-box; text-align: left; }
+    .scan-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 16px; }
+    .scan-x { border: none; background: var(--c-fill2); color: var(--c-text2); width: 32px; height: 32px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+    .scan-view { position: relative; background: #000000; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; }
+    .scan-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scan-frame { position: absolute; left: 10%; right: 10%; top: 28%; bottom: 28%; border: 2px solid rgba(255,255,255,.9); border-radius: 8px; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
+    .scan-msg { font-size: 13px; color: var(--c-text3); margin: 10px 0; line-height: 1.5; }
+    .scan-msg.err { color: var(--c-danger-text); }
+    .scan-manual { display: flex; gap: 6px; }
+    .scan-manual input.form-control { flex: 1; min-width: 0; margin: 0; }
+    .scan-manual button { border: none; background: var(--c-primary); color: #FFFFFF; border-radius: 8px; padding: 0 14px; font-weight: bold; cursor: pointer; }
+    .bind-code { font-size: 13px; color: var(--c-text2); margin-bottom: 10px; line-height: 1.5; word-break: break-all; }
+    .bind-box > label { font-size: 13px; color: var(--c-text3); }
+    .bind-box #bind-name { margin: 4px 0 0; }
+    .bind-new-note { font-size: 12px; color: var(--c-text3); margin: 10px 0 6px; }
+    .bind-prices { display: flex; gap: 8px; }
+    .bind-prices label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--c-text3); }
+    .bind-prices input.form-control { margin: 0; }
+    .bind-exist { font-size: 12px; color: var(--c-primary-text); margin-top: 8px; }
+    .bind-btns { display: flex; gap: 8px; margin-top: 14px; }
+    .bind-btns .button { flex: 1; margin: 0; }
+    .inv-head { display: flex; align-items: center; justify-content: space-between; width: 90%; margin: 10px auto 6px; }
+    .inv-head h3 { font-size: 16px; margin: 0; }
+    .inv-head .small-btn { margin: 0; padding: 6px 12px; background: var(--c-sand); color: var(--c-text); }
+    .inv-stock-row { cursor: pointer; }
+    .mi-note { font-size: 12px; color: var(--c-text3); line-height: 1.6; }
+    .mi-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--c-divider); padding: 10px 2px; cursor: pointer; }
+    .mi-l { flex: 1; min-width: 0; }
+    .mi-l small { display: block; font-size: 12px; color: var(--c-faint); margin-top: 2px; }
+    .mi-r { font-size: 12px; text-align: right; color: var(--c-text2); line-height: 1.6; white-space: nowrap; }
+    .mi-fb { color: var(--c-faint); }
+    .ie-codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+    .ie-code { display: inline-flex; align-items: center; gap: 6px; background: var(--c-fill2); border-radius: 14px; padding: 4px 6px 4px 10px; font-size: 13px; }
+    .ie-code button { border: none; background: var(--c-divider); color: var(--c-muted); width: 20px; height: 20px; border-radius: 50%; font-size: 11px; cursor: pointer; padding: 0; }
+    .ie-code-add { display: flex; gap: 6px; }
+    .ie-code-add input.form-control { flex: 1; min-width: 0; margin: 0; }
+    .ie-add { flex: 0 0 auto; border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); border-radius: 8px; padding: 0 12px; cursor: pointer; }
+    .ie-prices { display: flex; gap: 10px; }
+    .ie-prices .form-group { flex: 1; }
     .bt-total { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 10px 2px; border-top: 2px solid var(--c-border); margin-top: 4px; }
     .bt-total b { font-size: 17px; }
     .bt-add { width: 100%; margin: 0 0 6px 0; padding: 9px; background: var(--c-fill2); color: var(--c-text2); border: 1px dashed var(--c-line2); }
@@ -244,19 +296,40 @@
     .qp-recent.warn { color: var(--c-accent-text); }
     .qp-sec { font-size: 13px; font-weight: bold; color: var(--c-text2); margin: 2px 0 6px; }
     .qp-sec span { font-weight: normal; color: var(--c-faint); font-size: 12px; }
-    .qp-sec-link { float: right; border: none; background: none; color: var(--c-muted2); font-size: 12px; font-weight: normal; text-decoration: underline; cursor: pointer; padding: 0; }
     .qp-box { border: 1px solid var(--c-line); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
     .qp-fee-box { background: var(--c-group-soft); border-color: var(--c-primary-line); }
-    .qp-add-fee { width: 100%; border: 1px dashed var(--c-group); background: transparent; color: var(--c-group-text); border-radius: 8px; padding: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .qp-toggle { display: flex; align-items: center; gap: 10px; border: 1px solid var(--c-primary); border-radius: 10px; padding: 10px 12px; margin: 0 0 8px; font-size: 15px; font-weight: bold; color: var(--c-text); background: var(--c-surface); cursor: pointer; }
+    .qp-toggle small { margin-left: auto; font-size: 12px; font-weight: normal; color: var(--c-faint); }
+    .qp-toggle .qp-off-note { display: none; }
+    .qp-toggle.off { border-color: var(--c-line); background: var(--c-fill2); color: var(--c-faint); }
+    .qp-toggle.off .qp-off-note { display: inline; }
+    .qp-cb { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--c-primary); cursor: pointer; }
+    .qp-fee-hint { font-size: 12px; color: var(--c-text3); margin: 0 0 8px; }
+    .qp-pend-row { display: flex; align-items: center; gap: 10px; background: var(--c-surface); border-radius: 8px; padding: 9px 10px; margin-bottom: 6px; font-size: 14px; cursor: pointer; }
+    .qp-pend-mid { flex: 1; min-width: 0; }
+    .qp-pend-mid small { display: block; color: var(--c-faint); font-size: 12px; }
+    .qp-pend-r { text-align: right; white-space: nowrap; font-weight: bold; }
+    .qp-st { display: block; font-size: 11px; font-weight: bold; }
+    .qp-st.u, .qf-state.u { color: var(--c-accent-text); }
+    .qp-st.p, .qf-state.p { color: var(--c-primary-text); }
+    .qp-fee-btns { display: flex; gap: 8px; }
+    .qp-fee-btns button { flex: 1; border: 1px dashed var(--c-group); background: transparent; color: var(--c-group-text); border-radius: 8px; padding: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .qp-notice-btn { width: 100%; border: 1px solid var(--c-primary); background: var(--c-surface); color: var(--c-primary-text); border-radius: var(--c-r-btn); padding: 10px; font-size: 15px; font-weight: bold; margin: 0 0 8px; cursor: pointer; }
+    #qp-submit.is-disabled { opacity: .45; cursor: default; }
+    .qf-state { margin-left: auto; font-size: 12px; font-weight: bold; white-space: nowrap; }
+    .pd-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--c-text3); margin-top: 6px; }
+    .pd-seg { display: flex; background: var(--c-fill2); border-radius: 8px; padding: 2px; }
+    .pd-seg button { border: none; background: transparent; color: var(--c-text3); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    .pd-seg button.on { background: var(--c-surface); color: var(--c-text); font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
     .qf-row { background: var(--c-surface); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
-    .qf-top { display: flex; gap: 6px; }
-    .qf-top input { flex: 1; min-width: 0; margin: 0; padding: 6px 8px; }
+    .qf-top { display: flex; align-items: center; gap: 8px; }
+    .qf-top .qf-item { flex: 1; min-width: 0; margin: 0; padding: 6px 8px; }
     .qf-del { flex: 0 0 auto; border: none; background: var(--c-fill2); color: var(--c-muted); border-radius: 8px; width: 32px; cursor: pointer; }
-    .qf-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--c-text3); }
+    .qf-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0 28px; font-size: 12px; color: var(--c-text3); }
+    .qf-nums input.form-control { margin: 0; padding: 6px; }
     .qf-nums span { white-space: nowrap; }
-    .qf-nums input { width: 52px; margin: 0; padding: 6px; }
-    .qf-nums .qf-price { width: 80px; }
-    .qf-sub { margin-left: auto; font-weight: bold; font-size: 13px; color: var(--c-text); }
+    .qf-nums .qf-qty { width: 46px; }
+    .qf-nums .qf-price { width: 70px; }
     .qp-total { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--c-primary-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; color: var(--c-text); }
     .qp-total b { font-size: 20px; color: var(--c-primary-text); white-space: nowrap; }
     /* 收款紀錄 */
@@ -298,6 +371,22 @@
     .inc-tag.neg { background: var(--c-danger-soft); color: var(--c-danger-text); }
     .inc-tag.dup { background: var(--c-accent-soft); color: var(--c-accent-text); font-weight: bold; }
     .inc-empty { color: var(--c-faint); font-size: 13px; text-align: center; margin: 24px 0; }
+    .pend-block { background: var(--c-surface); border: 1px solid var(--c-accent); border-radius: var(--c-r-card); margin: 0 0 12px; overflow: hidden; text-align: left; }
+    .pend-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; background: var(--c-accent-soft); color: var(--c-accent-text); font-size: 14px; }
+    .pend-head span { font-weight: bold; }
+    .pend-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--c-divider); cursor: pointer; }
+    .pend-l { flex: 1; min-width: 0; }
+    .pend-l b { font-size: 15px; }
+    .pend-l div { font-size: 12px; color: var(--c-faint); margin-top: 2px; }
+    .pend-r { text-align: right; font-weight: bold; white-space: nowrap; }
+    .pend-r span { display: block; font-size: 12px; font-weight: normal; color: var(--c-accent-text); }
+    .pend-line { color: var(--c-accent-text); font-size: 13px; font-weight: bold; margin-top: 4px; }
+    .hist-unpaid { color: var(--c-accent-text); font-size: 12px; }
+    .env-pending { border: 1px solid var(--c-accent); border-radius: 8px; margin: 0 0 10px; overflow: hidden; }
+    .env-pending-head { background: var(--c-accent-soft); color: var(--c-accent-text); font-size: 13px; font-weight: bold; padding: 6px 10px; }
+    .env-pend-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--c-divider); font-size: 13px; cursor: pointer; }
+    .env-pend-row small { color: var(--c-faint); margin-left: 6px; }
+    .cl-info { font-size: 15px; line-height: 1.7; background: var(--c-fill2); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
     .pm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .pm-label { font-size: 13px; color: var(--c-text3); white-space: nowrap; }
     .pm-select { flex: 1; min-width: 150px; padding: 6px; margin: 0; font-size: 14px; }
@@ -1135,6 +1224,7 @@
     <div class="modal-content" style="text-align: left;">
       <h3 style="margin-top: 0; font-size: 18px; color: var(--c-text); text-align:center;">⚙️ 工作室設定</h3>
       <div class="form-group"><label>工作室名稱（顯示在首頁、收支總表上）</label><input type="text" id="settings-studio-name" class="form-control" placeholder="例如：Jess Music Studio"></div>
+      <div class="form-group"><label>繳費通知結尾（複製繳費通知時放在最後一行）</label><input type="text" id="settings-pay-notice-end" class="form-control" placeholder="再麻煩您了，謝謝！"></div>
       <label style="font-weight:bold; font-size:14px;">常用上課地點</label>
       <p style="font-size:12px; color:var(--c-muted); margin:4px 0 8px 0; line-height:1.5;">新增學生、臨時課時可以直接點選。簡稱最多 2 個字，會顯示在手機月曆上。<br>勾選「可出租」的地點，就會出現 🔑 琴房租借功能（空檔可以租給別人）。</p>
       <div id="settings-locations-list"></div>
@@ -1498,7 +1588,7 @@
       <div class="modal-quick-add">
         <button type="button" class="small-btn qa-btn" onclick="openModalQuickAdd('todo')">✏️ 待辦<span class="qa-count" id="qa-count-todo"></span></button>
         <button type="button" class="small-btn qa-btn" onclick="openModalQuickAdd('note')">📔 課堂記錄<span class="qa-count" id="qa-count-note"></span></button>
-        <button type="button" class="small-btn qa-btn" onclick="openModalQuickAdd('sale')">💰 銷售<span class="qa-count" id="qa-count-sale"></span></button>
+        <button type="button" class="small-btn qa-btn" onclick="openModalQuickAdd('pay')">💰 登記繳費<span class="qa-count" id="qa-count-pay"></span></button>
       </div>
 
       <div id="modal-normal-actions">
@@ -1881,7 +1971,7 @@
   <div id="inventory-page" style="display: none;">
     <h2 style="font-weight: 300;">📦 進銷存管理</h2>
 
-    <h3 style="font-size: 16px; text-align: left; padding-left: 20px; margin-top: 10px;">📊 目前庫存</h3>
+    <div class="inv-head"><h3>📊 目前庫存</h3><button type="button" class="small-btn" onclick="openItemSettings()">📋 品項設定</button></div>
     <div id="inventory-stock-overview" style="width:90%; margin:0 auto;"></div>
 
     <div style="display:flex; gap:6px; width:90%; margin:20px auto 12px auto;">
@@ -1898,6 +1988,7 @@
 
     <div id="inventory-subtab-sale" style="width:90%; margin:0 auto;">
       <button class="small-btn inv-add-btn" style="background-color:var(--c-accent);" onclick="openSaleBatchModal({})">➕ 新增銷售</button>
+      <div id="inv-pending"></div>
       <h4 style="font-size: 14px; text-align: left; padding-left: 5px; color:var(--c-muted);">銷售紀錄</h4>
       <div id="sale-list"></div>
     </div>
@@ -1906,6 +1997,7 @@
   <div id="income-page" style="display: none;">
     <h2 style="font-weight: 300;">💰 收款紀錄</h2>
     <div class="inc-wrap">
+      <div id="inc-pending"></div>
       <div class="inc-nav" id="inc-nav"><button type="button" onclick="shiftIncomeMonth(-1)" aria-label="上個月">‹</button><div id="inc-month"></div><button type="button" onclick="shiftIncomeMonth(1)" aria-label="下個月">›</button></div>
       <div id="inc-summary" class="inc-summary"></div>
       <div class="inc-tools">
@@ -2062,7 +2154,7 @@
       <div class="bt-total"><span id="sb-count"></span><b id="sb-total"></b></div>
       <div class="form-group" style="margin-bottom:8px;"><input type="text" id="sb-note" class="form-control" placeholder="備註（選填，每一項都會記上）"></div>
       <button class="button" id="sb-submit" style="width:100%; margin:6px 0 0 0; background-color:var(--c-accent);" onclick="submitSaleBatch()">確定新增</button>
-      <p style="font-size:12px; color:var(--c-muted); margin:10px 0 0 0; line-height:1.6;">💡 選到庫存裡的品項，成本會自動從最早一批還有剩的進貨抓；利潤（售價－成本）會自動記到額外收入。</p>
+      <p style="font-size:12px; color:var(--c-muted); margin:10px 0 0 0; line-height:1.6;">💡 選到庫存裡的品項，成本會自動從最早一批還有剩的進貨抓；利潤（售價－成本）在收款時算進收入。</p>
       <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeSaleBatchModal()">取消</button>
     </div>
   </div>
@@ -2108,6 +2200,7 @@
         <div id="es-buyer-who" class="who-box" style="display:none;"></div>
       </div>
       <div class="form-group"><label>日期</label><input type="date" id="es-date" class="form-control"></div>
+      <div class="form-group es-paid-box"><label class="es-paid-line"><input type="checkbox" id="es-paid" class="qp-cb" onchange="onEsPaidChange()"><span>已收款</span></label><div id="es-paid-date-wrap"><label>收款日期</label><input type="date" id="es-paid-date" class="form-control"></div></div>
       <div class="form-group"><label>數量</label><input type="number" id="es-quantity" class="form-control" min="1" step="1" oninput="updateEditSalePreview()"></div>
       <p id="es-preview" style="font-size:13px; margin:-8px 0 12px 0;"></p>
       <div class="form-group" id="es-cost-wrap"><label>成本（元）</label><input type="number" id="es-cost" class="form-control" min="0" step="1"></div>
@@ -2115,6 +2208,46 @@
       <div class="form-group"><label>備註（選填）</label><input type="text" id="es-note" class="form-control"></div>
       <button class="button" style="width:100%; margin:10px 0 0 0; background-color:var(--c-accent);" onclick="submitEditSale()">💾 儲存</button>
       <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeEditSaleModal()">取消</button>
+    </div>
+  </div>
+
+  <div id="collect-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 10002; align-items: center; justify-content: center;">
+    <div class="modal-content" style="text-align: left;">
+      <h3>📌 收款</h3>
+      <div id="cl-info" class="cl-info"></div>
+      <div class="form-group"><label>收款日期</label><input type="date" id="cl-date" class="form-control"></div>
+      <button class="button" style="width:100%; margin:6px 0 0 0;" onclick="submitCollect()">確定收款</button>
+      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="editFromCollect()">✏️ 編輯這筆</button>
+      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeCollectModal()">取消</button>
+    </div>
+  </div>
+
+  <div id="item-settings-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 9998; align-items: center; justify-content: center;">
+    <div class="modal-content" style="text-align: left;">
+      <h3>📋 品項設定</h3>
+      <p class="mi-note" style="margin-top:0;">設定條碼和預設價格後，掃條碼就會自動帶入品名和價格。沒有設定預設價的，會帶入上次的價格。</p>
+      <button class="small-btn inv-add-btn" style="background-color:var(--c-primary);" onclick="openItemEdit(null)">＋ 新增品項</button>
+      <div id="item-settings-list"></div>
+      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeItemSettings()">關閉</button>
+    </div>
+  </div>
+
+  <div id="item-edit-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 9999; align-items: center; justify-content: center;">
+    <div class="modal-content" style="text-align: left;">
+      <h3>✏️ <span id="ie-title-text">編輯品項</span></h3>
+      <div class="form-group"><label>品名</label><input type="text" id="ie-name" class="form-control"></div>
+      <div class="form-group"><label>條碼</label>
+        <div id="ie-codes" class="ie-codes"></div>
+        <div class="ie-code-add"><input type="text" id="ie-code-input" class="form-control" inputmode="numeric" placeholder="輸入條碼" onkeydown="if (event.key === 'Enter') addIeCode()"><button type="button" class="ie-add" onclick="addIeCode()">加入</button><button type="button" class="bt-scan" onclick="scanIeCode()">📷 掃描</button></div>
+      </div>
+      <div class="ie-prices">
+        <div class="form-group"><label>預設進價（元）</label><input type="number" id="ie-cost" class="form-control" min="0" step="1" inputmode="numeric"></div>
+        <div class="form-group"><label>預設售價（元）</label><input type="number" id="ie-price" class="form-control" min="0" step="1" inputmode="numeric"></div>
+      </div>
+      <p class="mi-note">沒填的話，帶入上次的價格。</p>
+      <button class="button" style="width:100%; margin:6px 0 0 0;" onclick="submitItemEdit()">💾 儲存</button>
+      <button class="button btn-secondary" id="ie-delete" style="width:100%; margin:10px 0 0 0; color:var(--c-danger-text);" onclick="deleteItemSetting()">刪除這個品項</button>
+      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeItemEdit()">取消</button>
     </div>
   </div>
 
@@ -2183,26 +2316,29 @@
         <div id="qp-status" class="qp-status"></div>
         <div class="qp-sec">📅 繳費日期</div>
         <input type="date" id="qp-date" class="form-control" style="padding:5px; margin-bottom:12px;" onchange="renderQuickPayRecent()">
-        <div class="qp-sec">📖 學費 <button type="button" class="qp-sec-link" onclick="clearQpTuition()">這次沒收學費</button></div>
-        <div class="qp-box">
+        <label class="qp-toggle" id="qp-tuition-toggle"><input type="checkbox" class="qp-cb" id="qp-tuition-on" checked onchange="onQpSectionToggle()"><span>📖 學費</span><small class="qp-off-note">本次不收學費</small></label>
+        <div class="qp-box" id="qp-tuition-box">
           <div id="qp-suggest"></div>
           <input type="number" id="qp-lessons" class="form-control" style="padding:5px; margin-bottom:8px;" placeholder="堂數 (可小數)" step="0.5" oninput="payPairInput('lessons', 'qp-lessons', 'qp-amount', qpStudentId); refreshQpTotal()">
           <input type="number" id="qp-amount" class="form-control" style="padding:5px; margin-bottom:4px;" placeholder="實收金額 NT$（選填）" min="0" oninput="payPairInput('amount', 'qp-lessons', 'qp-amount', qpStudentId); refreshQpTotal()">
           <div id="qp-amount-hint" class="pay-pair-hint"></div>
           <input type="text" id="qp-note" class="form-control" style="padding:5px; margin:0;" placeholder="備註（選填，例如：繳4堂、9月份月費）">
         </div>
-        <div class="qp-sec">📚 教材・其他費用 <span>（選填）</span></div>
-        <div class="qp-box qp-fee-box">
+        <label class="qp-toggle" id="qp-fee-toggle"><input type="checkbox" class="qp-cb" id="qp-fees-on" onchange="onQpSectionToggle()"><span>📚 雜費</span><small id="qp-pend-count"></small></label>
+        <div class="qp-box qp-fee-box" id="qp-fee-box" style="display:none;">
+          <div class="qp-fee-hint">勾選＝本次收款，沒勾＝未收款</div>
+          <div id="qp-pending"></div>
           <div id="qp-fees"></div>
-          <button type="button" class="qp-add-fee" onclick="addQpFeeRow(true)">＋ 加一項（教材、報名費…）</button>
+          <div class="qp-fee-btns"><button type="button" onclick="addQpFeeRow(true)">＋ 加一項</button><button type="button" onclick="startScan('qp')">📷 掃描</button></div>
         </div>
         <div id="qp-total" class="qp-total" style="display:none;"></div>
-        <button class="small-btn" style="background-color:var(--c-primary); color:white; width:100%; padding:10px; font-size:15px; margin:0;" onclick="submitQuickPay()">確定登記</button>
+        <button type="button" id="qp-notice-btn" class="qp-notice-btn" onclick="copyPayNotice()">📋 複製繳費通知</button>
+        <button type="button" id="qp-submit" class="small-btn" style="background-color:var(--c-primary); color:white; width:100%; padding:10px; font-size:15px; margin:0;" onclick="submitQuickPay()">確定登記</button>
       </div>
       <div id="qp-done" style="display:none;">
         <div id="qp-done-text" style="font-size:15px; line-height:1.7; color:var(--c-text); margin:6px 0 12px;"></div>
-        <button class="button" style="width:100%; margin:0;" onclick="copyTuitionMessage(qpDoneStudentId, qpLastPayId)">📋 複製給家長</button>
-        <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="undoQuickPay()">↩️ 登記錯了，刪掉這次</button>
+        <button class="button" id="qp-copy-btn" style="width:100%; margin:0 0 10px 0;" onclick="copyQpReceipt()">📋 複製給家長</button>
+        <button class="button btn-secondary" style="width:100%; margin:0;" onclick="undoQuickPay()">↩️ 登記錯了，刪掉這次</button>
       </div>
       </div>
     </div>
@@ -3413,6 +3549,7 @@
     let settingsDraftLocations = [];
     function openSettingsModal() {
       document.getElementById('settings-studio-name').value = appSettings.studioName || '';
+      document.getElementById('settings-pay-notice-end').value = appSettings.payNoticeEnd || '';
       settingsDraftLocations = (appSettings.locations || []).map(l => ({ name: l.name, abbr: l.abbr || '', rentable: !!l.rentable }));
       renderSettingsLocationRows();
       settingsDraftTodoCategories = getTodoCategories().slice();
@@ -3463,7 +3600,7 @@
         locations.push({ name: l.name, abbr: l.abbr, rentable: !!l.rentable });
       }
       // 只換掉這個視窗管的欄位，其他設定（例如待辦類別）保留
-      appSettings = Object.assign({}, appSettings, { studioName: document.getElementById('settings-studio-name').value.trim(), locations: locations, todoCategories: cats });
+      appSettings = Object.assign({}, appSettings, { studioName: document.getElementById('settings-studio-name').value.trim(), payNoticeEnd: document.getElementById('settings-pay-notice-end').value.trim(), locations: locations, todoCategories: cats });
       saveSettingsToMemory();
       applySettingsToUI();
       closeSettingsModal();
@@ -5266,23 +5403,14 @@
       let el = document.getElementById('modal-balance-info');
       modalBalanceStudentId = studentId || null;
       if (!studentId) { el.style.display = 'none'; return; }
-      let balance = getStudentBalance(studentId);
-      let text;
-      if (balance < 0) {
-        text = '🟢 目前預繳剩餘 ' + Math.abs(balance) + ' 堂，這堂通常已包含在內，不需要再勾選下方的「已收費」';
-        el.style.color = 'var(--c-primary-text)';
-        el.style.backgroundColor = 'var(--c-tint)';
-      } else if (balance > 0) {
-        text = '🟠 目前還欠 ' + balance + ' 堂，如果這堂是現場繳費才需要勾選下方的「已收費」';
-        el.style.color = 'var(--c-accent-text)';
-        el.style.backgroundColor = 'var(--c-accent-soft)';
-      } else {
-        text = '目前已結清，如果這堂是現場繳費才需要勾選下方的「已收費」';
-        el.style.color = 'var(--c-muted)';
-        el.style.backgroundColor = 'var(--c-fill2)';
-      }
-      el.innerHTML = '<div style="display:flex; gap:8px; align-items:center; justify-content:space-between;"><span>' + escHTML(text) + '</span>' +
-        '<button class="small-btn" style="flex-shrink:0; padding:6px 10px; font-size:12px; background-color:var(--c-primary); color:white;" onclick="openQuickPay(modalBalanceStudentId)">💰 登記繳費</button></div>';
+      // 只在要收錢的時候顯示一行（尚欠幾堂、未收款）；預繳還有剩、已結清就不顯示。詳細的在「登記繳費」裡
+      let balance = getStudentBalance(studentId), pend = pendingSalesOf(studentId), parts = [];
+      if (balance > 0) parts.push('尚欠 ' + balance + ' 堂');
+      if (pend.length) parts.push(pendingLineText(pend));
+      if (!parts.length) { el.innerHTML = ''; el.style.display = 'none'; return; }
+      el.innerText = parts.join('｜');
+      el.style.color = 'var(--c-accent-text)';
+      el.style.backgroundColor = 'var(--c-accent-soft)';
       el.style.display = 'block';
     }
 
@@ -5702,6 +5830,7 @@
       let names = new Set();
       materialPurchases.forEach(p => names.add(p.itemName));
       materialSales.forEach(s => { if (s.fromInventory !== false) names.add(s.itemName); }); // 「其他」模式賣的東西不是庫存品項，不該出現在庫存總覽裡
+      matItems().forEach(x => { if (x && x.name) names.add(x.name); }); // 品項設定裡先建好、還沒進過貨的
       return Array.from(names).sort();
     }
 
@@ -5718,7 +5847,7 @@
         : names.map(name => {
             let stock = getItemStock(name);
             let color = stock <= 0 ? 'var(--c-rose-text)' : 'var(--c-primary-text)';
-            return `<div class="pay-history-row"><span>${name}</span><span style="font-weight:bold; color:${color};">${stock}${stock <= 0 ? ' ⚠️缺貨' : ''}</span></div>`;
+            return `<div class="pay-history-row inv-stock-row" onclick="openItemEdit(this.dataset.name)" data-name="${escHTML(name)}"><span>${escHTML(name)}</span><span style="font-weight:bold; color:${color};">${stock}${stock <= 0 ? ' ⚠️缺貨' : ''}</span></div>`;
           }).join('');
       document.getElementById('inventory-stock-overview').innerHTML = html;
     }
@@ -5745,12 +5874,13 @@
         : sorted.map(s => `
           <div class="pay-history-row" style="align-items:flex-start; flex-direction:column; padding:10px 0;">
             <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-              <span style="font-weight:bold;">${s.itemName}</span>
-              <span style="white-space:nowrap;"><button class="small-btn" style="padding:2px 8px; font-size:11px; background-color:var(--c-sand); color:var(--c-text);" onclick="openEditSaleModal('${s.id}')">編輯</button><button class="small-btn del-btn" style="padding:2px 8px; font-size:11px;" onclick="deleteSale('${s.id}')">刪除</button></span>
+              <span style="font-weight:bold;">${escHTML(s.itemName)}${s.unpaid ? ' <span class="hist-unpaid">未收款</span>' : ''}</span>
+              <span style="white-space:nowrap;">${s.unpaid ? `<button class="small-btn" style="padding:2px 8px; font-size:11px; background-color:var(--c-primary); color:white;" onclick="openCollectModal('${s.id}')">收款</button>` : ''}<button class="small-btn" style="padding:2px 8px; font-size:11px; background-color:var(--c-sand); color:var(--c-text);" onclick="openEditSaleModal('${s.id}')">編輯</button><button class="small-btn del-btn" style="padding:2px 8px; font-size:11px;" onclick="deleteSale('${s.id}')">刪除</button></span>
             </div>
-            <div style="font-size:13px; color:var(--c-text3); margin-top:4px; text-align:left;">${s.date} ・ 買家 ${s.buyerName} ・ 數量 ${s.quantity}<br>售價 ${s.salePrice} 元 − 成本 ${s.totalCost} 元 ＝ 利潤 <span style="color:${s.profit >= 0 ? 'var(--c-primary-text)' : 'var(--c-rose-text)'};">${s.profit} 元</span>${s.note ? '<br>備註：' + s.note : ''}</div>
+            <div style="font-size:13px; color:var(--c-text3); margin-top:4px; text-align:left;">${s.date} ・ 買家 ${escHTML(s.buyerName || '')} ・ 數量 ${s.quantity}${s.paidDate && !s.unpaid ? ' ・ ' + reminderMD(s.paidDate) + ' 收款' : ''}<br>售價 ${s.salePrice} 元 − 成本 ${s.totalCost} 元 ＝ 利潤 <span style="color:${s.profit >= 0 ? 'var(--c-primary-text)' : 'var(--c-rose-text)'};">${s.profit} 元</span>${s.note ? '<br>備註：' + s.note : ''}</div>
           </div>`).join('');
       document.getElementById('sale-list').innerHTML = html;
+      document.getElementById('inv-pending').innerHTML = pendingBlockHTML(allPendingSales());
     }
 
     async function deletePurchase(id) {
@@ -5854,32 +5984,33 @@
     function closeSaleBatchModal() {
       document.getElementById('sale-batch-modal').style.display = 'none';
       unlockBodyScroll();
-      let wasAttendance = saleBatchCtx.fromAttendance;
       saleBatchCtx = {};
-      if (wasAttendance) updateModalQuickAddCounts();
     }
     function addSaleBatchRow(focus) {
       let box = document.getElementById('sb-rows');
       let prev = box.querySelector('.bt-row:last-child');
       box.insertAdjacentHTML('beforeend', `<div class="bt-row">
-        <div class="bt-row-head"><span class="bt-row-no"></span><button type="button" class="bt-del" onclick="removeBatchRow(this, 'sale')" aria-label="刪掉這一項">✕</button></div>
-        <input type="text" class="form-control sbt-item" placeholder="品項（打字搜尋庫存，或直接輸入）" autocomplete="off" oninput="onSaleRowItemInput(this)">
+        <div class="bt-row-head"><label class="sb-paid-wrap"><input type="checkbox" class="qp-cb sbt-paid" aria-label="已收款" onchange="refreshSaleBatch()"><span class="bt-row-no"></span></label><span class="sb-state u">未收款</span><button type="button" class="bt-del" onclick="removeBatchRow(this, 'sale')" aria-label="刪掉這一項">✕</button></div>
+        <div class="bt-item-line"><input type="text" class="form-control sbt-item" placeholder="品項（打字搜尋庫存，或直接輸入）" autocomplete="off" oninput="onSaleRowItemInput(this)"><button type="button" class="bt-scan" onclick="startScan('sale', this)">📷 掃描</button></div>
         <div class="name-chips sbt-item-chips"></div>
         <div class="bt-grid"><span>數量</span><span>單價（元）</span><span></span>
           <input type="number" class="form-control sbt-qty" value="1" min="1" step="1" inputmode="numeric" oninput="refreshSaleBatch()">
           <input type="number" class="form-control sbt-price" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshSaleBatch()">
           <span class="bt-sub sbt-sub"></span></div>
+        ${pdLineHTML()}
         <div class="bt-status sbt-status" style="display:none;"></div>
         <div class="bt-cost sbt-cost-wrap" style="display:none;">這一項的成本 <input type="number" class="form-control sbt-cost" min="0" step="1" inputmode="numeric" placeholder="0" oninput="refreshSaleBatch()"> 元</div>
         <div class="bt-cap">買家</div>
         <input type="text" class="form-control bt-buyer sbt-buyer" placeholder="買家（打字搜尋學生，或直接輸入名字）" autocomplete="off" oninput="onSaleRowBuyerInput(this)">
         <input type="hidden" class="sbt-buyer-id">
         <div class="name-chips sbt-buyer-chips"></div>
+        <div class="sbt-buyer-hint" style="display:none;"></div>
       </div>`);
       let row = box.querySelector('.bt-row:last-child');
       if (prev) { // 買家跟上一項一樣（同一個人買好幾樣不用重打；不同人再改）
         row.querySelector('.sbt-buyer').value = prev.querySelector('.sbt-buyer').value;
         row.querySelector('.sbt-buyer-id').value = prev.querySelector('.sbt-buyer-id').value;
+        row.querySelector('.sbt-paid').checked = prev.querySelector('.sbt-paid').checked; // 收款狀態也跟上一項一樣
       }
       refreshSaleBatch();
       if (focus) row.querySelector('.sbt-item').focus();
@@ -5895,6 +6026,7 @@
       return used;
     }
     function onSaleRowItemInput(input) {
+      tryResolveTypedCode(input);
       let row = btRowOf(input);
       let q = input.value.trim().toLowerCase();
       let chips = row.querySelector('.sbt-item-chips');
@@ -5922,7 +6054,7 @@
     function autoFillSaleRowPrice(row) {
       let price = row.querySelector('.sbt-price');
       if (price.dataset.manual === '1') return;
-      let last = lastSaleUnitPrice(row.querySelector('.sbt-item').value.trim());
+      let last = itemDefaultPrice(row.querySelector('.sbt-item').value.trim());
       price.value = last === null ? '' : last;
     }
     function onSaleRowBuyerInput(input) {
@@ -5931,6 +6063,7 @@
       let q = input.value.trim().toLowerCase();
       let list = q ? students.filter(s => !s.endDate && s.name.toLowerCase().includes(q) && s.name.toLowerCase() !== q).slice(0, 8).map(s => ({ v: s.id, label: s.name, fn: 'pickSaleRowBuyer' })) : [];
       btShowChips(row.querySelector('.sbt-buyer-chips'), btChipsHTML(list));
+      refreshSaleBatch();
     }
     function pickSaleRowBuyer(chip) {
       let row = btRowOf(chip);
@@ -5939,6 +6072,17 @@
       row.querySelector('.sbt-buyer').value = s.name;
       row.querySelector('.sbt-buyer-id').value = s.id;
       btShowChips(row.querySelector('.sbt-buyer-chips'), '');
+      refreshSaleBatch();
+    }
+    // 買家對應到哪位學生：點選過的，或打的名字剛好是某位在學學生（同名的不算）
+    function saleRowBuyerStudent(row) {
+      let name = row.querySelector('.sbt-buyer').value.trim();
+      if (!name) return null;
+      let id = row.querySelector('.sbt-buyer-id').value;
+      let st = id && students.find(x => x.id === id);
+      if (st && st.name === name) return st;
+      let exact = students.filter(x => !x.endDate && x.name === name);
+      return exact.length === 1 ? exact[0] : null;
     }
     // 這一項的狀態：庫存品項（夠／不夠）、不在庫存的「其他」；usedBefore＝前面幾項已經要用掉的庫存
     function saleRowState(row, usedBefore, prefix) {
@@ -5956,13 +6100,23 @@
     function refreshSaleBatch() {
       let box = document.getElementById('sb-rows');
       btRenumber(box);
-      let used = {}, total = 0, count = 0;
+      let used = {}, total = 0, count = 0, unpaidCount = 0;
       box.querySelectorAll('.bt-row').forEach(row => {
         let st = saleRowState(row, used);
-        let unit = btNum(row.querySelector('.sbt-price').value);
+        let priceRaw = row.querySelector('.sbt-price').value;
+        let unit = btNum(priceRaw);
         let sub = (st.qty > 0 && unit >= 0) ? Number((st.qty * unit).toFixed(2)) : null;
         row.querySelector('.sbt-sub').innerText = sub === null ? '' : '＝ ' + btMoney(sub);
-        if (st.kind !== 'empty' && sub !== null) { total += sub; count++; }
+        let paid = row.querySelector('.sbt-paid').checked;
+        let stEl = row.querySelector('.sb-state');
+        stEl.innerText = paid ? '已收款' : '未收款'; stEl.className = 'sb-state ' + (paid ? 'p' : 'u');
+        if (st.kind !== 'empty' && sub !== null) { total += sub; count++; if (!paid) unpaidCount++; }
+        updatePdLine(row, '預設售價', st.name ? itemDefaultPrice(st.name) : null, priceRaw, st.kind === 'inv' || st.kind === 'short');
+        // 未收款要對應到學生，點名視窗和登記繳費才看得到
+        let hint = row.querySelector('.sbt-buyer-hint'), buyerStu = saleRowBuyerStudent(row), buyerName = row.querySelector('.sbt-buyer').value.trim();
+        if (buyerStu) { hint.className = 'sbt-buyer-hint ok'; hint.innerText = '✓ 已對應學生：' + buyerStu.name; hint.style.display = 'block'; }
+        else if (buyerName && !paid) { hint.className = 'sbt-buyer-hint warn'; hint.innerText = '⚠️ 未對應到學生，點名視窗不會顯示'; hint.style.display = 'block'; }
+        else hint.style.display = 'none';
         let status = row.querySelector('.sbt-status'), costWrap = row.querySelector('.sbt-cost-wrap');
         if (st.kind === 'empty') { status.style.display = 'none'; costWrap.style.display = 'none'; return; }
         status.style.display = 'block';
@@ -5983,7 +6137,7 @@
       });
       document.getElementById('sb-count').innerText = '共 ' + count + ' 項';
       document.getElementById('sb-total').innerText = '合計 ' + btMoney(total);
-      document.getElementById('sb-submit').innerText = count > 1 ? '確定新增 ' + count + ' 筆' : '確定新增';
+      document.getElementById('sb-submit').innerText = (count > 0 && unpaidCount === count) ? (count > 1 ? '記為未收款 ' + count + ' 筆' : '記為未收款') : (count > 1 ? '確定新增 ' + count + ' 筆' : '確定新增');
     }
     function submitSaleBatch() {
       let date = document.getElementById('sb-date').value || formatDate(new Date());
@@ -6005,21 +6159,24 @@
           manualCost = btNum(row.querySelector('.sbt-cost').value);
           if (!(manualCost >= 0)) problems.push(label + '：' + (st.kind === 'short' ? '庫存不夠，' : '') + '請填成本（沒有成本就填 0）');
         } else used[st.name] = (used[st.name] || 0) + st.qty;
-        plan.push({ st, unit, buyer, buyerId: row.querySelector('.sbt-buyer-id').value || null, manualCost });
+        plan.push({ st, unit, buyer, buyerId: row.querySelector('.sbt-buyer-id').value || null, manualCost, paid: row.querySelector('.sbt-paid').checked, pd: pdMode(row), eff: st.name ? itemDefaultPrice(st.name) : null });
       });
       if (!plan.length && !problems.length) { alert('請至少填一項！'); return; }
       if (problems.length) { alert('還有幾個地方要補：\n\n' + problems.join('\n')); return; }
-      let sum = 0, profitSum = 0;
+      let sum = 0, unpaidN = 0;
       plan.forEach(p => {
         let buyerId = p.buyerId;
         if (buyerId) { let s = students.find(x => x.id === buyerId); if (!s || s.name !== p.buyer) buyerId = null; }
         if (!buyerId) { let exact = students.filter(x => !x.endDate && x.name === p.buyer); if (exact.length === 1) buyerId = exact[0].id; } // 打的名字剛好是某位學生，就算他的（學費袋的書籍雜費才看得到）
-        let rec = createSaleRecord(Object.assign({}, p, { buyerId }), date, note);
-        sum += rec.salePrice; profitSum += rec.profit;
+        let rec = createSaleRecord(Object.assign({}, p, { buyerId }), date, note, p.paid ? {} : { unpaid: true });
+        if (p.st.kind === 'inv' || p.st.kind === 'short') applyDefaultPrice(p.st.name, 'price', p.unit, p.pd, p.eff);
+        sum += rec.salePrice; if (!p.paid) unpaidN++;
       });
+      saveSettingsToMemory();
       afterInventoryChange();
+      refreshAfterPayment();
       closeSaleBatchModal();
-      alert('✅ 已新增 ' + plan.length + ' 筆銷售，合計 ' + btMoney(sum) + '。\n利潤 ' + btMoney(profitSum) + ' 已加進額外收入。');
+      alert('✅ 已新增 ' + plan.length + ' 筆銷售，合計 ' + btMoney(sum) + '。' + (unpaidN ? '\n其中 ' + unpaidN + ' 筆記為未收款，收到錢時再收款。' : ''));
     }
 
     // 記一筆銷售：庫存品項照進貨批次扣成本（舊的先扣），利潤記成一筆額外收入；extra 是要多記的欄位（例如連到哪一筆學費 payId）
@@ -6031,8 +6188,9 @@
         totalCost = d ? d.totalCost : 0; drawnFrom = d ? d.drawnFrom : [];
       } else totalCost = Number(p.manualCost) || 0;
       let profit = Number((salePrice - totalCost).toFixed(2));
-      let extraIncomeId = generateId();
-      extraIncome.push({ id: extraIncomeId, date: date, amount: profit, note: '教材銷售：' + p.st.name + (note ? '（' + note + '）' : ''), studentId: p.buyerId || null, studentName: p.buyerId ? p.buyer : null });
+      let unpaid = !!(extra && extra.unpaid); // 未收款：收到錢那天才記收入
+      let extraIncomeId = unpaid ? null : generateId();
+      if (!unpaid) extraIncome.push({ id: extraIncomeId, date: date, amount: profit, note: '教材銷售：' + p.st.name + (note ? '（' + note + '）' : ''), studentId: p.buyerId || null, studentName: p.buyerId ? p.buyer : null });
       let rec = Object.assign({ id: generateId(), itemName: p.st.name, studentId: p.buyerId || null, buyerName: p.buyer, date: date, quantity: p.st.qty, totalCost: totalCost, salePrice: salePrice, profit: profit, note: note, drawnFrom: drawnFrom, fromInventory: p.st.kind !== 'other', extraIncomeId: extraIncomeId, createdAt: new Date().toISOString() }, extra || {});
       materialSales.push(rec);
       return rec;
@@ -6049,6 +6207,389 @@
       materialSales = materialSales.filter(x => x.id !== id);
     }
 
+    // ============ 未收款（先給教材、之後再收）============
+    // 銷售紀錄有 unpaid: true＝東西給了、錢還沒收：庫存照樣扣，收入（利潤）等收到錢那天才算。
+    // 舊的銷售紀錄沒有這個欄位＝當場收款；沒有 paidDate＝收款日就是銷售日。
+    function saleIsUnpaid(m) { return !!(m && m.unpaid); }
+    function salePaidDate(m) { return m.paidDate || m.date; }
+    const bySaleDate = (a, b) => (a.date + (a.createdAt || '')).localeCompare(b.date + (b.createdAt || ''));
+    function allPendingSales() { return materialSales.filter(m => m.unpaid).sort(bySaleDate); }
+    function pendingSalesOf(studentId) { return studentId ? materialSales.filter(m => m.unpaid && m.studentId === studentId).sort(bySaleDate) : []; }
+    function studentNeedsCollect(s) { return getStudentBalance(s.id) > 0 || materialSales.some(m => m.unpaid && m.studentId === s.id); }
+    function saleItemLabel(m) { return m.itemName + (Number(m.quantity) !== 1 ? ' ×' + m.quantity : ''); }
+    function moneyShort(n) { return '$' + Math.round(Number(n) || 0).toLocaleString(); }
+    // 「1 筆未收款：拜爾鋼琴教本 $350」；三筆以上：「3 筆未收款，共 $1,700」
+    function pendingLineText(list) {
+      if (!list.length) return '';
+      if (list.length <= 2) return list.length + ' 筆未收款：' + list.map(m => saleItemLabel(m) + ' ' + moneyShort(m.salePrice)).join('、');
+      return list.length + ' 筆未收款，共 ' + moneyShort(list.reduce((t, m) => t + (Number(m.salePrice) || 0), 0));
+    }
+    // 收款：記下收款日（和一起收的那筆學費），利潤在收款日算進收入
+    function markSalePaid(m, date, payId) {
+      delete m.unpaid;
+      if (date && date !== m.date) m.paidDate = date; else delete m.paidDate;
+      if (payId) m.payId = payId; else delete m.payId;
+      if (!m.extraIncomeId || !extraIncome.some(e => e.id === m.extraIncomeId)) {
+        m.extraIncomeId = generateId();
+        extraIncome.push({ id: m.extraIncomeId, date: salePaidDate(m), amount: 0, note: '' });
+      }
+      syncSaleExtraIncome(m);
+    }
+    // 改回未收款（例如「登記錯了，刪掉這次」）
+    function markSaleUnpaid(m) {
+      m.unpaid = true; delete m.paidDate; delete m.payId;
+      if (m.extraIncomeId) extraIncome = extraIncome.filter(e => e.id !== m.extraIncomeId);
+      m.extraIncomeId = null;
+    }
+
+    // ============ 品項設定：條碼、預設進價、預設售價 ============
+    // 存在 appSettings.matItems：[{ name, codes: [條碼...], cost, price }]，跟著設定一起同步到雲端、備份。
+    // cost／price 是 null＝還沒設，就照舊用「上次的價格」。
+    function matItems() { return Array.isArray(appSettings.matItems) ? appSettings.matItems : []; }
+    function matItemOf(name) { return matItems().find(x => x.name === name) || null; }
+    function normBarcode(code) { let c = String(code || '').replace(/\s+/g, ''); return /^0\d{12}$/.test(c) ? c.slice(1) : c; } // 開頭是 0 的 EAN-13 就是 UPC-A，統一存 12 碼
+    function matItemByCode(code) { let c = normBarcode(code); return c ? (matItems().find(x => (x.codes || []).includes(c)) || null) : null; }
+    function numOrNull(v) { return (v === null || v === undefined || v === '' || isNaN(Number(v))) ? null : Number(v); }
+    function ensureMatItem(name) {
+      if (!Array.isArray(appSettings.matItems)) appSettings.matItems = [];
+      let it = appSettings.matItems.find(x => x.name === name);
+      if (!it) { it = { name: name, codes: [], cost: null, price: null }; appSettings.matItems.push(it); }
+      if (!Array.isArray(it.codes)) it.codes = [];
+      return it;
+    }
+    function itemDefaultCost(name) { let it = matItemOf(name); return it && numOrNull(it.cost) !== null ? Number(it.cost) : lastPurchaseUnitCost(name); }
+    function itemDefaultPrice(name) { let it = matItemOf(name); return it && numOrNull(it.price) !== null ? Number(it.price) : lastSaleUnitPrice(name); }
+    function bindBarcode(name, code) {
+      let c = normBarcode(code);
+      if (!c || !name) return;
+      matItems().forEach(x => { if (x.name !== name && Array.isArray(x.codes)) x.codes = x.codes.filter(k => k !== c); });
+      let it = ensureMatItem(name);
+      if (!it.codes.includes(c)) it.codes.push(c);
+    }
+    // 存檔時記住預設價：選「更新預設」就換成這次的價格；還沒設過的，把目前的預設固定下來（完全沒有就用這次的價格）
+    function applyDefaultPrice(name, field, value, mode, eff) {
+      if (!name || numOrNull(value) === null) return;
+      let it = ensureMatItem(name);
+      if (mode === 'update') it[field] = Number(value);
+      else if (numOrNull(it[field]) === null) it[field] = (mode === 'once' && numOrNull(eff) !== null) ? Number(eff) : Number(value);
+    }
+    // 品項改名：同名的設定一起改；改成已經有的名字就合併（條碼併在一起，預設價以原本那個為主）
+    function renameMatItem(oldName, newName) {
+      let list = matItems(), from = list.find(x => x.name === oldName);
+      if (!from || oldName === newName) return;
+      let to = list.find(x => x.name === newName);
+      if (to) {
+        (from.codes || []).forEach(c => { if (!to.codes.includes(c)) to.codes.push(c); });
+        if (numOrNull(to.cost) === null) to.cost = from.cost;
+        if (numOrNull(to.price) === null) to.price = from.price;
+        appSettings.matItems = list.filter(x => x !== from);
+      } else from.name = newName;
+    }
+    // 「僅此次｜更新預設」：價格跟預設不一樣時才出現
+    function pdLineHTML() { return '<div class="pd-line" style="display:none;"><span class="pd-txt"></span><div class="pd-seg"><button type="button" class="on" data-v="once" onclick="pdPick(this)">僅此次</button><button type="button" data-v="update" onclick="pdPick(this)">更新預設</button></div></div>'; }
+    function pdPick(btn) { btn.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn)); }
+    function updatePdLine(row, label, def, raw, enabled) {
+      let el = row.querySelector('.pd-line');
+      if (!el) return;
+      let show = !!enabled && numOrNull(def) !== null && raw !== '' && !isNaN(Number(raw)) && Number(raw) !== Number(def);
+      if (show) el.querySelector('.pd-txt').innerText = label + ' $' + Number(def).toLocaleString();
+      else el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === 'once'));
+      el.style.display = show ? 'flex' : 'none';
+    }
+    function pdMode(row) {
+      let el = row.querySelector('.pd-line');
+      if (!el || el.style.display === 'none') return null;
+      let on = el.querySelector('button.on');
+      return on ? on.dataset.v : 'once';
+    }
+
+
+    // ============ 📷 掃條碼 ============
+    // 手機相機掃 ISBN／EAN／UPC。瀏覽器有內建條碼辨識（Android Chrome）就用內建的；
+    // 沒有（iPhone Safari）就從 jsDelivr 載入掃描元件（第一次按 📷 才載，跟月曆元件同一個來源）。
+    const SCAN_FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'];
+    const SCAN_LIB_URL = 'https://cdn.jsdelivr.net/npm/barcode-detector@3/dist/es/ponyfill.min.js';
+    let scanDetectorPromise = null, scanState = null;
+    function getBarcodeDetector() {
+      if (!scanDetectorPromise) scanDetectorPromise = (async () => {
+        if ('BarcodeDetector' in window) {
+          try {
+            let fm = await window.BarcodeDetector.getSupportedFormats();
+            let use = SCAN_FORMATS.filter(f => fm.includes(f));
+            if (use.length) return new window.BarcodeDetector({ formats: use });
+          } catch (e) {}
+        }
+        let mod = await import(SCAN_LIB_URL);
+        return new mod.BarcodeDetector({ formats: SCAN_FORMATS });
+      })().catch(e => { scanDetectorPromise = null; throw e; });
+      return scanDetectorPromise;
+    }
+    function ensureScanOverlay() {
+      let ov = document.getElementById('scan-overlay');
+      if (ov) return ov;
+      document.body.insertAdjacentHTML('beforeend', `<div id="scan-overlay" class="sm-overlay"><div class="scan-box"><div class="scan-head"><b>📷 掃描條碼</b><button type="button" class="scan-x" onclick="stopScan()" aria-label="關閉">✕</button></div><div class="scan-view"><video id="scan-video" playsinline muted autoplay></video><div class="scan-frame"></div></div><div id="scan-msg" class="scan-msg"></div><div class="scan-manual"><input type="text" id="scan-manual-input" class="form-control" inputmode="numeric" placeholder="或手動輸入條碼" onkeydown="if (event.key === 'Enter') submitManualCode()"><button type="button" onclick="submitManualCode()">確定</button></div></div></div>`);
+      return document.getElementById('scan-overlay');
+    }
+    // target：purchase／sale／qp（掃到的品項放進那個視窗）；code（只要條碼，交給 onCode）
+    async function startScan(target, btn, onCode) {
+      let ov = ensureScanOverlay();
+      if (scanState) stopScan();
+      let st = scanState = { target: target, row: btn ? btn.closest('.bt-row') : null, onCode: onCode || null, stream: null, timer: null, done: false };
+      document.getElementById('scan-manual-input').value = '';
+      let msg = document.getElementById('scan-msg');
+      msg.className = 'scan-msg'; msg.innerText = '開啟相機中…';
+      ov.style.display = 'flex';
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('no camera'), { name: 'NoCamera' });
+        let detP = getBarcodeDetector(); // 相機和掃描元件同時準備
+        detP.catch(() => {});
+        let stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        if (st !== scanState || st.done) { stream.getTracks().forEach(t => t.stop()); return; }
+        st.stream = stream;
+        let video = document.getElementById('scan-video');
+        video.srcObject = stream;
+        try { await video.play(); } catch (e) {}
+        msg.innerText = '載入掃描功能中…';
+        let detector = await detP; // 元件載入失敗會跳到下面，相機一起關掉
+        if (st !== scanState || st.done) return;
+        msg.innerText = '把條碼放進框裡';
+        let tick = async () => {
+          if (st !== scanState || st.done) return;
+          try {
+            if (video.readyState >= 2) {
+              let codes = await detector.detect(video);
+              let hit = codes && codes.find(c => c && c.rawValue);
+              if (hit && st === scanState && !st.done) { onScanned(hit.rawValue); return; }
+            }
+          } catch (e) {}
+          st.timer = setTimeout(tick, 200);
+        };
+        tick();
+      } catch (e) {
+        if (st.stream) { st.stream.getTracks().forEach(t => t.stop()); st.stream = null; } // 相機開了但元件載不到：把相機關掉
+        if (st !== scanState) return;
+        let v = document.getElementById('scan-video'); if (v) v.srcObject = null;
+        msg.className = 'scan-msg err';
+        let n = e && e.name;
+        msg.innerText = (n === 'NotAllowedError' || n === 'SecurityError') ? '沒有相機權限：請到手機設定允許使用相機，或在下面手動輸入條碼。'
+          : (n === 'NotFoundError' || n === 'NoCamera' || n === 'OverconstrainedError' || n === 'NotReadableError') ? '找不到可以用的相機，可以在下面手動輸入條碼。'
+          : '掃描功能載入失敗（可能沒有網路），可以在下面手動輸入條碼。';
+      }
+    }
+    function stopScan() {
+      let st = scanState;
+      if (st) { st.done = true; clearTimeout(st.timer); if (st.stream) st.stream.getTracks().forEach(t => t.stop()); }
+      scanState = null;
+      let v = document.getElementById('scan-video'); if (v) v.srcObject = null;
+      let ov = document.getElementById('scan-overlay'); if (ov) ov.style.display = 'none';
+    }
+    function submitManualCode() { let v = document.getElementById('scan-manual-input').value.trim(); if (v) onScanned(v); }
+    function onScanned(raw) {
+      let st = scanState;
+      if (!st) return;
+      stopScan();
+      try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+      let code = normBarcode(raw);
+      if (st.target === 'code') { if (st.onCode) st.onCode(code); return; }
+      resolveScannedItem(code, name => placeScannedItem(st.target, st.row, name));
+    }
+    // 條碼 → 品項：認得就直接用；不認得就問「這是哪個品項？」，記住之後下次就認得
+    function resolveScannedItem(code, cb) {
+      let it = matItemByCode(code);
+      if (it) cb(it.name); else openBindOverlay(code, cb);
+    }
+    // 品名欄直接打（或用掃描槍輸入）認得的條碼，換成品名
+    function tryResolveTypedCode(input) {
+      let v = input.value.trim();
+      if (!/^\d{8,14}$/.test(v)) return false;
+      let it = matItemByCode(v);
+      if (!it) return false;
+      input.value = it.name;
+      return true;
+    }
+    // 掃到的品項放進視窗：同一個品項已經有一列就數量 +1；不然填進空白的那一列，沒有空白列就新增一列
+    function placeScannedItem(target, row, name) {
+      if (target === 'purchase') placeInBatch('#pb-rows', '.pb-item', '.pb-qty', row, () => addPurchaseBatchRow(false), autoFillPurchaseRowCost, refreshPurchaseBatch, name);
+      else if (target === 'sale') placeInBatch('#sb-rows', '.sbt-item', '.sbt-qty', row, () => addSaleBatchRow(false), autoFillSaleRowPrice, refreshSaleBatch, name);
+      else if (target === 'qp') {
+        if (!qpFeesOn()) { document.getElementById('qp-fees-on').checked = true; onQpSectionToggle(); }
+        let rows = Array.from(document.querySelectorAll('#qp-fees .qf-row'));
+        let same = rows.find(r => r.querySelector('.qf-item').value.trim() === name);
+        if (same) { let q = same.querySelector('.qf-qty'); q.value = (Number(q.value) || 0) + 1; refreshQpFees(); smToast('📷 ' + name + ' ×' + q.value); return; }
+        let empty = rows.find(r => !r.querySelector('.qf-item').value.trim()) || addQpFeeRow(false);
+        empty.querySelector('.qf-item').value = name;
+        btShowChips(empty.querySelector('.qf-chips'), '');
+        qfAutoPrice(empty);
+        refreshQpFees();
+        smToast('📷 ' + name);
+      }
+    }
+    function placeInBatch(boxSel, itemSel, qtySel, row, addFn, fillFn, refreshFn, name) {
+      let rows = Array.from(document.querySelectorAll(boxSel + ' .bt-row'));
+      let same = rows.find(r => r.querySelector(itemSel).value.trim() === name);
+      if (same) { let q = same.querySelector(qtySel); q.value = (Number(q.value) || 0) + 1; refreshFn(); smToast('📷 ' + name + ' ×' + q.value); return; }
+      let target = (row && document.contains(row) && !row.querySelector(itemSel).value.trim()) ? row : rows.find(r => !r.querySelector(itemSel).value.trim());
+      if (!target) { addFn(); target = document.querySelector(boxSel + ' .bt-row:last-child'); }
+      target.querySelector(itemSel).value = name;
+      btShowChips(target.querySelector('.name-chips'), '');
+      fillFn(target);
+      refreshFn();
+      smToast('📷 ' + name);
+    }
+
+    // ---------- 新條碼：對應到哪個品項 ----------
+    let bindCtx = null;
+    function openBindOverlay(code, cb) {
+      bindCtx = { code: code, cb: cb };
+      let ov = document.getElementById('bind-overlay');
+      if (!ov) {
+        document.body.insertAdjacentHTML('beforeend', `<div id="bind-overlay" class="sm-overlay"><div class="scan-box bind-box">
+          <div class="scan-head"><b>新條碼</b><button type="button" class="scan-x" onclick="closeBind()" aria-label="關閉">✕</button></div>
+          <div class="bind-code">條碼 <b id="bind-code-text"></b> 尚未對應品項</div>
+          <label for="bind-name">品名</label>
+          <input type="text" id="bind-name" class="form-control" autocomplete="off" placeholder="選現有品項，或輸入新名字" oninput="onBindNameInput()">
+          <div id="bind-chips" class="name-chips"></div>
+          <div id="bind-exist" class="bind-exist" style="display:none;"></div>
+          <div id="bind-new" style="display:none;"><div class="bind-new-note">新品項：可以先設預設價（之後也能在品項設定修改）</div>
+            <div class="bind-prices"><label>預設進價<input type="number" id="bind-cost" class="form-control" min="0" step="1" inputmode="numeric"></label><label>預設售價<input type="number" id="bind-price" class="form-control" min="0" step="1" inputmode="numeric"></label></div></div>
+          <div class="bind-btns"><button type="button" class="button btn-secondary" onclick="closeBind()">取消</button><button type="button" class="button" onclick="submitBind()">確定</button></div>
+        </div></div>`);
+        ov = document.getElementById('bind-overlay');
+      }
+      document.getElementById('bind-code-text').innerText = code;
+      document.getElementById('bind-name').value = '';
+      document.getElementById('bind-cost').value = '';
+      document.getElementById('bind-price').value = '';
+      onBindNameInput();
+      ov.style.display = 'flex';
+    }
+    function onBindNameInput() {
+      let name = document.getElementById('bind-name').value.trim(), q = name.toLowerCase();
+      let names = getAllItemNames();
+      let list = names.filter(n => !q || (n.toLowerCase().includes(q) && n !== name)).slice(0, 12).map(n => ({ v: n, label: n, fn: 'pickBindName' }));
+      btShowChips(document.getElementById('bind-chips'), btChipsHTML(list));
+      let exists = !!name && names.includes(name);
+      let ex = document.getElementById('bind-exist');
+      if (exists) {
+        let p = itemDefaultPrice(name);
+        ex.innerText = '✓ 現有品項：庫存 ' + getItemStock(name) + (p !== null ? '・售價 $' + p.toLocaleString() : '');
+        ex.style.display = 'block';
+      } else ex.style.display = 'none';
+      document.getElementById('bind-new').style.display = (name && !exists) ? 'block' : 'none';
+    }
+    function pickBindName(chip) { document.getElementById('bind-name').value = chip.dataset.v; onBindNameInput(); }
+    function closeBind() { let ov = document.getElementById('bind-overlay'); if (ov) ov.style.display = 'none'; bindCtx = null; }
+    function submitBind() {
+      let b = bindCtx;
+      if (!b) return;
+      let name = document.getElementById('bind-name').value.trim();
+      if (!name) { alert('請選擇或輸入品名！'); return; }
+      let isNew = !getAllItemNames().includes(name);
+      bindBarcode(name, b.code);
+      if (isNew) {
+        let it = ensureMatItem(name);
+        it.cost = numOrNull(document.getElementById('bind-cost').value);
+        it.price = numOrNull(document.getElementById('bind-price').value);
+      }
+      saveSettingsToMemory();
+      closeBind();
+      if (document.getElementById('inventory-page').style.display === 'block') renderInventoryStockOverview();
+      b.cb(name);
+    }
+
+    // ============ 📋 品項設定 ============
+    let itemSettingsNames = [];
+    function openItemSettings() {
+      renderItemSettingsList();
+      document.getElementById('item-settings-modal').style.display = 'flex';
+    }
+    function closeItemSettings() { document.getElementById('item-settings-modal').style.display = 'none'; }
+    function renderItemSettingsList() {
+      itemSettingsNames = getAllItemNames();
+      let money = (v, fallback) => v !== null ? '$' + v.toLocaleString() : (fallback !== null ? '<span class="mi-fb">上次 $' + fallback.toLocaleString() + '</span>' : '<span class="mi-fb">未設定</span>');
+      document.getElementById('item-settings-list').innerHTML = itemSettingsNames.length ? itemSettingsNames.map((n, i) => {
+        let it = matItemOf(n), codes = it && it.codes ? it.codes.length : 0;
+        let cost = it ? numOrNull(it.cost) : null, price = it ? numOrNull(it.price) : null;
+        return `<div class="mi-row" onclick="openItemEdit(itemSettingsNames[${i}])"><div class="mi-l"><b>${escHTML(n)}</b><small>庫存 ${getItemStock(n)}・${codes ? '條碼 ' + codes + ' 個' : '沒有條碼'}</small></div><div class="mi-r">進價 ${money(cost, cost === null ? lastPurchaseUnitCost(n) : null)}<br>售價 ${money(price, price === null ? lastSaleUnitPrice(n) : null)}</div></div>`;
+      }).join('') : '<p class="mi-note">還沒有任何品項。</p>';
+    }
+    let ieCtx = null;
+    function openItemEdit(name) {
+      let it = name ? matItemOf(name) : null;
+      ieCtx = { orig: name || null, codes: it && it.codes ? it.codes.slice() : [] };
+      document.getElementById('ie-title-text').innerText = name ? '編輯品項' : '新增品項';
+      document.getElementById('ie-name').value = name || '';
+      document.getElementById('ie-code-input').value = '';
+      document.getElementById('ie-cost').value = it && numOrNull(it.cost) !== null ? it.cost : '';
+      document.getElementById('ie-price').value = it && numOrNull(it.price) !== null ? it.price : '';
+      let lc = name ? lastPurchaseUnitCost(name) : null, lp = name ? lastSaleUnitPrice(name) : null;
+      document.getElementById('ie-cost').placeholder = lc !== null ? '上次 ' + lc : '';
+      document.getElementById('ie-price').placeholder = lp !== null ? '上次 ' + lp : '';
+      let used = name && (materialPurchases.some(p => p.itemName === name) || materialSales.some(m => m.itemName === name && m.fromInventory !== false));
+      document.getElementById('ie-delete').style.display = name && !used ? 'block' : 'none';
+      renderIeCodes();
+      document.getElementById('item-edit-modal').style.display = 'flex';
+    }
+    function closeItemEdit() { document.getElementById('item-edit-modal').style.display = 'none'; ieCtx = null; }
+    function renderIeCodes() {
+      let box = document.getElementById('ie-codes');
+      box.innerHTML = ieCtx.codes.length ? ieCtx.codes.map((c, i) => `<span class="ie-code">${escHTML(c)}<button type="button" onclick="removeIeCode(${i})" aria-label="移除條碼">✕</button></span>`).join('') : '<span class="mi-note">還沒有條碼</span>';
+    }
+    function removeIeCode(i) { ieCtx.codes.splice(i, 1); renderIeCodes(); }
+    async function addIeCodeValue(raw) {
+      let c = normBarcode(raw);
+      if (!c || !ieCtx) return;
+      if (ieCtx.codes.includes(c)) { smToast('這個條碼已經在清單裡'); return; }
+      let other = matItemByCode(c);
+      if (other && other.name !== ieCtx.orig && !await smConfirm('這個條碼目前對應「' + other.name + '」，要改成這個品項嗎？')) return;
+      ieCtx.codes.push(c);
+      renderIeCodes();
+    }
+    function addIeCode() { let el = document.getElementById('ie-code-input'); addIeCodeValue(el.value.trim()); el.value = ''; }
+    function scanIeCode() { startScan('code', null, code => addIeCodeValue(code)); }
+    // 品項改名：進貨、銷售、品項設定一起改（改成已經有的名字＝合併）
+    function renameInventoryItem(oldName, newName) {
+      materialPurchases.forEach(x => { if (x.itemName === oldName) x.itemName = newName; });
+      materialSales.forEach(m => { if (m.itemName === oldName && m.fromInventory !== false) { m.itemName = newName; syncSaleExtraIncome(m); } });
+      renameMatItem(oldName, newName);
+    }
+    async function submitItemEdit() {
+      if (!ieCtx) return;
+      let name = document.getElementById('ie-name').value.trim(), orig = ieCtx.orig;
+      if (!name) { alert('請輸入品名！'); return; }
+      let names = getAllItemNames(), merged = false;
+      if (!orig && names.includes(name)) { alert('已經有「' + name + '」這個品項了，請從清單點它來修改。'); return; }
+      if (orig && name !== orig) {
+        if (names.includes(name)) {
+          if (!await smConfirm('已經有「' + name + '」這個品項，要把「' + orig + '」合併進去嗎？\n進貨、銷售紀錄都會改成「' + name + '」。')) return;
+          merged = true;
+        }
+        ensureMatItem(orig);
+        renameInventoryItem(orig, name);
+      }
+      let it = ensureMatItem(name);
+      let keep = merged ? it.codes.filter(c => !ieCtx.codes.includes(c)) : [];
+      ieCtx.codes.forEach(c => bindBarcode(name, c));
+      it = matItemOf(name);
+      it.codes = keep.concat(ieCtx.codes.filter(c => !keep.includes(c)));
+      it.cost = numOrNull(document.getElementById('ie-cost').value);
+      it.price = numOrNull(document.getElementById('ie-price').value);
+      saveSettingsToMemory();
+      afterInventoryChange();
+      closeItemEdit();
+      if (document.getElementById('item-settings-modal').style.display === 'flex') renderItemSettingsList();
+      smToast('✅ 已儲存「' + name + '」');
+    }
+    async function deleteItemSetting() {
+      let name = ieCtx && ieCtx.orig;
+      if (!name || !await smConfirm('確定要刪除「' + name + '」這個品項嗎？（它的條碼和預設價都會刪掉）')) return;
+      appSettings.matItems = matItems().filter(x => x.name !== name);
+      saveSettingsToMemory();
+      closeItemEdit();
+      renderInventoryStockOverview();
+      if (document.getElementById('item-settings-modal').style.display === 'flex') renderItemSettingsList();
+    }
+
     // ---------- 進貨 ----------
     function openPurchaseBatchModal() {
       document.getElementById('pb-date').value = formatDate(new Date());
@@ -6063,18 +6604,20 @@
       let box = document.getElementById('pb-rows');
       box.insertAdjacentHTML('beforeend', `<div class="bt-row">
         <div class="bt-row-head"><span class="bt-row-no"></span><button type="button" class="bt-del" onclick="removeBatchRow(this, 'purchase')" aria-label="刪掉這一項">✕</button></div>
-        <input type="text" class="form-control pb-item" placeholder="品項名稱（例如：拜爾鋼琴教本）" autocomplete="off" oninput="onPurchaseRowItemInput(this)">
+        <div class="bt-item-line"><input type="text" class="form-control pb-item" placeholder="品項名稱（例如：拜爾鋼琴教本）" autocomplete="off" oninput="onPurchaseRowItemInput(this)"><button type="button" class="bt-scan" onclick="startScan('purchase', this)">📷 掃描</button></div>
         <div class="name-chips pb-item-chips"></div>
         <div class="bt-grid"><span>數量</span><span>每件成本（元）</span><span></span>
           <input type="number" class="form-control pb-qty" value="1" min="1" step="1" inputmode="numeric" oninput="refreshPurchaseBatch()">
           <input type="number" class="form-control pb-cost" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshPurchaseBatch()">
           <span class="bt-sub pb-sub"></span></div>
+        ${pdLineHTML()}
         <div class="bt-status pb-status" style="display:none;"></div>
       </div>`);
       refreshPurchaseBatch();
       if (focus) box.querySelector('.bt-row:last-child .pb-item').focus();
     }
     function onPurchaseRowItemInput(input) {
+      tryResolveTypedCode(input);
       let row = btRowOf(input);
       let q = input.value.trim().toLowerCase();
       let list = q ? getAllItemNames().filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q).slice(0, 8).map(n => ({ v: n, label: n, fn: 'pickPurchaseRowItem' })) : [];
@@ -6093,7 +6636,7 @@
     function autoFillPurchaseRowCost(row) {
       let cost = row.querySelector('.pb-cost');
       if (cost.dataset.manual === '1') return;
-      let last = lastPurchaseUnitCost(row.querySelector('.pb-item').value.trim());
+      let last = itemDefaultCost(row.querySelector('.pb-item').value.trim());
       cost.value = last === null ? '' : last;
     }
     function refreshPurchaseBatch() {
@@ -6103,9 +6646,11 @@
       box.querySelectorAll('.bt-row').forEach(row => {
         let name = row.querySelector('.pb-item').value.trim();
         let qty = Number(row.querySelector('.pb-qty').value);
-        let unit = btNum(row.querySelector('.pb-cost').value);
+        let costRaw = row.querySelector('.pb-cost').value;
+        let unit = btNum(costRaw);
         let sub = (qty > 0 && unit >= 0) ? Number((qty * unit).toFixed(2)) : null;
         row.querySelector('.pb-sub').innerText = sub === null ? '' : '＝ ' + btMoney(sub);
+        updatePdLine(row, '預設進價', name ? itemDefaultCost(name) : null, costRaw, !!name);
         if (name && sub !== null) { total += sub; count++; }
         let status = row.querySelector('.pb-status');
         if (!name) { status.style.display = 'none'; return; }
@@ -6132,15 +6677,17 @@
         let unit = btNum(costRaw);
         if (!(qty > 0)) problems.push(label + '：數量要大於 0');
         if (!(unit >= 0)) problems.push(label + '：還沒填每件成本');
-        plan.push({ name, qty, unit });
+        plan.push({ name, qty, unit, pd: pdMode(row), eff: itemDefaultCost(name) });
       });
       if (!plan.length && !problems.length) { alert('請至少填一項！'); return; }
       if (problems.length) { alert('還有幾個地方要補：\n\n' + problems.join('\n')); return; }
       let sum = 0;
       plan.forEach(p => {
         materialPurchases.push({ id: generateId(), itemName: p.name, date: date, quantity: p.qty, costPerUnit: p.unit, remaining: p.qty, note: note, createdAt: new Date().toISOString() });
+        applyDefaultPrice(p.name, 'cost', p.unit, p.pd, p.eff); // 僅此次／更新預設
         sum += p.qty * p.unit;
       });
+      saveSettingsToMemory();
       afterInventoryChange();
       closePurchaseBatchModal();
       alert('✅ 已新增 ' + plan.length + ' 筆進貨，合計 ' + btMoney(sum) + '。');
@@ -6170,7 +6717,7 @@
       sale.profit = Number((Number(sale.salePrice) - Number(sale.totalCost)).toFixed(2));
       let e = sale.extraIncomeId ? extraIncome.find(x => x.id === sale.extraIncomeId) : null;
       if (!e) return;
-      e.date = sale.date; e.amount = sale.profit;
+      e.date = salePaidDate(sale); e.amount = sale.profit;
       e.note = '教材銷售：' + sale.itemName + (sale.note ? '（' + sale.note + '）' : '');
       e.studentId = sale.studentId || null; e.studentName = sale.studentId ? sale.buyerName : null;
     }
@@ -6224,6 +6771,8 @@
       if (renameAll) {
         materialPurchases.forEach(x => { if (x.itemName === oldName) x.itemName = itemName; });
         materialSales.forEach(s => { if (s.itemName === oldName && s.fromInventory !== false) { s.itemName = itemName; syncSaleExtraIncome(s); } });
+        renameMatItem(oldName, itemName);
+        saveSettingsToMemory();
       }
       if (costChanged) {
         materialSales.forEach(s => { if ((s.drawnFrom || []).some(d => d.purchaseId === p.id)) { recomputeSaleCostFromBatches(s); syncSaleExtraIncome(s); } });
@@ -6259,11 +6808,15 @@
       document.getElementById('es-quantity').value = s.quantity;
       document.getElementById('es-price').value = s.salePrice;
       document.getElementById('es-note').value = s.note || '';
+      document.getElementById('es-paid').checked = !s.unpaid;
+      document.getElementById('es-paid-date').value = s.unpaid ? formatDate(new Date()) : salePaidDate(s);
+      onEsPaidChange();
       updateEditSaleBuyerWho();
       updateEditSalePreview();
       document.getElementById('edit-sale-modal').style.display = 'flex';
     }
     function closeEditSaleModal() { document.getElementById('edit-sale-modal').style.display = 'none'; editingSaleId = null; }
+    function onEsPaidChange() { document.getElementById('es-paid-date-wrap').style.display = document.getElementById('es-paid').checked ? 'block' : 'none'; }
     // 買家：跟新增臨時課一樣，打字才列出符合的學生；點了就是那位學生，名單沒有的就只記名字
     function onEditSaleBuyerInput() {
       let name = document.getElementById('es-buyer').value.trim();
@@ -6355,10 +6908,16 @@
         s.itemName = item; s.totalCost = cost; s.quantity = qty;
       }
       s.buyerName = buyerName; s.studentId = buyerId; s.date = date; s.salePrice = price; s.note = document.getElementById('es-note').value.trim();
+      // 收款狀態：勾＝已收款（收款日期可以改）；取消勾＝改回未收款
+      let wantPaid = document.getElementById('es-paid').checked, paidOn = document.getElementById('es-paid-date').value || date;
+      if (wantPaid && s.unpaid) markSalePaid(s, paidOn, null);
+      else if (wantPaid) { if (paidOn !== s.date) s.paidDate = paidOn; else delete s.paidDate; }
+      else if (!s.unpaid) markSaleUnpaid(s);
       syncSaleExtraIncome(s);
       closeEditSaleModal();
       afterInventoryChange();
-      alert('✅ 已更新銷售紀錄！這筆利潤 ' + s.profit + ' 元。');
+      refreshAfterPayment();
+      alert('✅ 已更新銷售紀錄！' + (s.unpaid ? '（未收款）' : '這筆利潤 ' + s.profit + ' 元。'));
     }
     // ============ 教材買賣結束 ============
 
@@ -6767,9 +7326,9 @@
         extraRows.push({ date: e.date, item: e.note || '', who: e.studentName || '', refCost: null, amount: Number(e.amount) || 0 });
       });
       materialSales.forEach(s => {
-        if (!inMonth(s.date)) return;
+        if (s.unpaid || !inMonth(salePaidDate(s))) return; // 未收款不算；收到錢那個月才算
         let qty = Number(s.quantity) || 1;
-        extraRows.push({ date: s.date, item: s.itemName + (qty !== 1 ? ' ×' + qty : '') + (s.note ? '（' + s.note + '）' : ''), who: s.buyerName || '', refCost: Number(s.totalCost) || 0, amount: Number(s.salePrice) || 0 });
+        extraRows.push({ date: salePaidDate(s), item: s.itemName + (qty !== 1 ? ' ×' + qty : '') + (s.note ? '（' + s.note + '）' : ''), who: s.buyerName || '', refCost: Number(s.totalCost) || 0, amount: Number(s.salePrice) || 0 });
       });
       extraRows.sort((a, b) => a.date.localeCompare(b.date));
 
@@ -6781,13 +7340,13 @@
         expenseRows.push({ date: p.date, category: '進貨', item: p.itemName + ' ×' + qty + '（每件 ' + cpu + ' 元）', note: p.note || '', amount: qty * cpu, auto: true });
       });
       materialSales.forEach(s => {
-        if (!inMonth(s.date)) return;
+        if (s.unpaid || !inMonth(salePaidDate(s))) return;
         let cost = Number(s.totalCost) || 0;
         if (cost <= 0) return;
         if (s.fromInventory === false) {
-          expenseRows.push({ date: s.date, category: '其他成本', item: s.itemName + '（銷售時填的成本）', note: '', amount: cost, auto: true });
+          expenseRows.push({ date: salePaidDate(s), category: '其他成本', item: s.itemName + '（銷售時填的成本）', note: '', amount: cost, auto: true });
         } else if (!s.drawnFrom || s.drawnFrom.length === 0) {
-          expenseRows.push({ date: s.date, category: '進貨', item: s.itemName + '（賣出時手動填的成本，沒有對應的進貨紀錄）', note: '', amount: cost, auto: true });
+          expenseRows.push({ date: salePaidDate(s), category: '進貨', item: s.itemName + '（賣出時手動填的成本，沒有對應的進貨紀錄）', note: '', amount: cost, auto: true });
         }
       });
       expenses.forEach(e => {
@@ -6846,10 +7405,41 @@
 
     // ============ 支出紀錄頁面 ============
 
-    // ============ 💰 收款紀錄：學費、教材・其他費用、琴房租金，照日期列出來 ============
+
+    // ============ 📌 未收款清單、收款 ============
+    function pendingBlockHTML(list) {
+      if (!list.length) return '';
+      let total = list.reduce((t, m) => t + (Number(m.salePrice) || 0), 0);
+      return `<div class="pend-block"><div class="pend-head"><b>📌 未收款 ${list.length} 筆</b><span>共 ${moneyShort(total)}</span></div>` +
+        list.map(m => `<div class="pend-row" onclick="openCollectModal('${m.id}')"><div class="pend-l"><b>${escHTML(m.buyerName || '')}</b><div>${escHTML(saleItemLabel(m))}・${reminderMD(m.date)} 給${m.studentId ? '' : '・未對應學生'}</div></div><div class="pend-r">${moneyShort(m.salePrice)}<span>收款 ›</span></div></div>`).join('') + '</div>';
+    }
+    let collectSaleId = null;
+    function openCollectModal(id) {
+      let m = materialSales.find(x => x.id === id);
+      if (!m) return;
+      if (!m.unpaid) { openEditSaleModal(id); return; }
+      collectSaleId = id;
+      document.getElementById('cl-info').innerHTML = '<b>' + escHTML(m.buyerName || '') + '</b>・' + escHTML(saleItemLabel(m)) + '<br>' + reminderMD(m.date) + ' 給・<b>NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString() + '</b>';
+      document.getElementById('cl-date').value = formatDate(new Date());
+      document.getElementById('collect-modal').style.display = 'flex';
+    }
+    function closeCollectModal() { document.getElementById('collect-modal').style.display = 'none'; collectSaleId = null; }
+    function submitCollect() {
+      let m = materialSales.find(x => x.id === collectSaleId);
+      if (!m) { closeCollectModal(); return; }
+      let date = document.getElementById('cl-date').value || formatDate(new Date());
+      markSalePaid(m, date, null);
+      closeCollectModal();
+      afterInventoryChange();
+      refreshAfterPayment();
+      smToast('✅ 已收款：' + saleItemLabel(m) + ' ' + moneyShort(m.salePrice));
+    }
+    function editFromCollect() { let id = collectSaleId; closeCollectModal(); if (id) openEditSaleModal(id); }
+
+    // ============ 💰 收款紀錄：學費、雜費、琴房租金，照日期列出來 ============
     // 只是把各處已經存的紀錄集中起來看，不另外存資料；點一筆就打開它原本的修改視窗
     let incomeMonth = null, incomeKind = 'all';
-    const INCOME_KINDS = [['all', '全部'], ['tuition', '學費'], ['material', '教材・其他'], ['rental', '琴房租金']];
+    const INCOME_KINDS = [['all', '全部'], ['tuition', '學費'], ['material', '雜費'], ['rental', '琴房租金']];
     function openIncomePage() { if (!incomeMonth) incomeMonth = getCurrentMonthStr(); showPage('income-page'); }
     function shiftIncomeMonth(n) {
       let p = (incomeMonth || getCurrentMonthStr()).split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1);
@@ -6860,7 +7450,7 @@
     function incomeEntries() {
       let out = [];
       paymentRecords.forEach(p => out.push({ kind: 'tuition', id: p.id, date: p.date, name: p.studentName || '', sid: p.studentId, amount: hasPayAmount(p) ? Number(p.amount) : null, lessons: Number(p.lessons) || 0, note: p.note || '', auto: AUTO_PAY_NOTES.includes(p.note), dupOk: !!p.dupOk, c: p.createdAt || '' }));
-      materialSales.forEach(m => out.push({ kind: 'material', id: m.id, date: m.date, name: m.buyerName || '', amount: Number(m.salePrice) || 0, item: m.itemName || '', qty: m.quantity, other: m.fromInventory === false, c: m.createdAt || '' }));
+      materialSales.forEach(m => { if (!m.unpaid) out.push({ kind: 'material', id: m.id, date: salePaidDate(m), name: m.buyerName || '', amount: Number(m.salePrice) || 0, item: m.itemName || '', qty: m.quantity, other: m.fromInventory === false, given: m.paidDate ? m.date : '', c: m.createdAt || '' }); });
       rentalData.rentals.forEach(r => { if (r.payMode === 'prepaid' || !r.paid) return; out.push({ kind: 'rental', id: r.id, date: r.paidDate || r.date, name: r.renterName || '', amount: Number(r.amount) || 0, sub: reminderMD(r.date) + ' ' + (r.time || '') + ' ' + (getLocationAbbrByName(r.location) || r.location || ''), c: r.createdAt || '' }); });
       (rentalData.purchases || []).forEach(pu => { let rt = rentalData.renters.find(x => x.id === pu.renterId); out.push({ kind: 'rental', prepaid: true, id: pu.id, renterId: pu.renterId, date: pu.date, name: rt ? rt.name : '', amount: Number(pu.amount) || 0, sub: '預繳 ' + pu.hours + ' 小時' + (pu.note ? '（' + pu.note + '）' : ''), c: '' }); });
       // 可能重複：同一位學生、同一天、一樣堂數和金額的學費有兩筆以上（「照樣登記」確認過的就不標）
@@ -6879,7 +7469,7 @@
         right = (e.amount === null ? '<span class="inc-noamt">沒填金額</span>' : '<span' + (e.amount < 0 || e.lessons < 0 ? ' class="neg"' : '') + '>' + incomeMoney(e.amount) + '</span>') + '<div>' + e.lessons + ' 堂</div>';
       } else if (e.kind === 'material') {
         tags = e.other ? '<span class="inc-tag m">其他費用</span>' : '<span class="inc-tag m">教材</span>';
-        sub = e.item + (Number(e.qty) !== 1 ? ' ×' + e.qty : '');
+        sub = e.item + (Number(e.qty) !== 1 ? ' ×' + e.qty : '') + (e.given ? '（' + reminderMD(e.given) + ' 給）' : '');
         right = incomeMoney(e.amount);
       } else {
         tags = '<span class="inc-tag r">琴房租金</span>';
@@ -6899,13 +7489,14 @@
       // 有打字搜尋：不分月份，全部找；沒有：只看這個月
       let base = q ? all.filter(e => (e.name || '').toLowerCase().includes(q) || (e.item || '').toLowerCase().includes(q)) : all.filter(e => e.date.slice(0, 7) === incomeMonth);
       document.getElementById('inc-nav').style.display = q ? 'none' : 'flex';
+      document.getElementById('inc-pending').innerHTML = q ? '' : pendingBlockHTML(allPendingSales());
       const sumOf = k => base.filter(e => e.kind === k && e.amount !== null).reduce((t, e) => t + e.amount, 0);
       let tu = sumOf('tuition'), ma = sumOf('material'), re = sumOf('rental');
       let lessons = Math.round(base.filter(e => e.kind === 'tuition').reduce((t, e) => t + e.lessons, 0) * 100) / 100;
       let noAmt = base.filter(e => e.kind === 'tuition' && e.amount === null).length;
       document.getElementById('inc-summary').innerHTML =
         '<div class="inc-big"><b>' + incomeMoney(tu + ma + re) + '</b><span>' + (q ? '搜尋「' + escHTML(q) + '」（全部月份）' : '這個月收到') + '</span></div>' +
-        '<div class="inc-parts">學費 ' + incomeMoney(tu) + '（' + lessons + ' 堂）<br>教材・其他 ' + incomeMoney(ma) + '<br>琴房租金 ' + incomeMoney(re) + '</div>' +
+        '<div class="inc-parts">學費 ' + incomeMoney(tu) + '（' + lessons + ' 堂）<br>雜費 ' + incomeMoney(ma) + '<br>琴房租金 ' + incomeMoney(re) + '</div>' +
         (noAmt ? '<div class="inc-note">有 ' + noAmt + ' 筆學費沒填金額，沒有算進去（點那一筆可以補上）</div>' : '');
       let count = k => k === 'all' ? base.length : base.filter(e => e.kind === k).length;
       document.getElementById('inc-chips').innerHTML = INCOME_KINDS.map(k => '<button type="button" class="' + (incomeKind === k[0] ? 'on' : '') + '" onclick="setIncomeKind(\'' + k[0] + '\')">' + k[1] + ' ' + count(k[0]) + '</button>').join('');
@@ -7791,12 +8382,13 @@
     }
     function renderQuickPayPicker() {
       let q = document.getElementById('qp-search').value.trim().toLowerCase();
-      let rows = students.filter(s => !s.endDate && (!q || s.name.toLowerCase().includes(q))).map(s => ({ s, b: getStudentBalance(s.id) }));
-      let owed = rows.filter(r => r.b > 0).sort((a, b) => b.b - a.b);
-      let rest = rows.filter(r => !(r.b > 0)).sort((a, b) => a.s.name.localeCompare(b.s.name, 'zh-Hant'));
+      let rows = students.filter(s => !s.endDate && (!q || s.name.toLowerCase().includes(q))).map(s => ({ s, b: getStudentBalance(s.id), pend: pendingSalesOf(s.id) }));
+      let owed = rows.filter(r => r.b > 0 || r.pend.length).sort((a, b) => b.b - a.b);
+      let rest = rows.filter(r => !(r.b > 0 || r.pend.length)).sort((a, b) => a.s.name.localeCompare(b.s.name, 'zh-Hant'));
       let row = r => {
         let g = r.s.groupId ? getGroupById(r.s.groupId) : null;
-        let tag = r.b > 0 ? `<span class="gm-tag gm-owe">欠 ${r.b} 堂</span>` : (r.b < 0 ? `<span class="gm-tag">預繳剩 ${-r.b} 堂</span>` : '<span class="gm-tag" style="color:var(--c-muted); background:var(--c-fill2);">已結清</span>');
+        let tag = r.b > 0 ? `<span class="gm-tag gm-owe">欠 ${r.b} 堂</span>` : (r.b < 0 ? `<span class="gm-tag">預繳剩 ${-r.b} 堂</span>` : (r.pend.length ? '' : '<span class="gm-tag" style="color:var(--c-muted); background:var(--c-fill2);">已結清</span>'));
+        if (r.pend.length) tag += `<span class="gm-tag gm-owe">${r.pend.length} 筆未收款</span>`;
         return `<div class="qp-row" onclick="quickPaySelect('${r.s.id}', true)"><span>${escHTML(r.s.name)}${g ? ' <span style="font-size:11px; color:var(--c-group-text);">👥' + escHTML(g.name) + '</span>' : ''}</span>${tag}</div>`;
       };
       let html = '';
@@ -7817,7 +8409,11 @@
       document.getElementById('qp-fees').innerHTML = '';
       renderPaySuggest('qp-suggest', s.id, 'qp-lessons', 'qp-amount');
       renderQuickPayRecent();
-      refreshQpTotal();
+      // 學費預設勾；雜費：有未收款就預設勾並展開（打開就看得到），沒有就收起來
+      document.getElementById('qp-tuition-on').checked = true;
+      renderQpPending();
+      document.getElementById('qp-fees-on').checked = pendingSalesOf(s.id).length > 0;
+      onQpSectionToggle();
       quickPayShow('form');
     }
     function renderQuickPayStatus(s) {
@@ -7840,43 +8436,57 @@
 
     // ---------- 登記繳費：最近登記過什麼（先看到，比較不會重複記） ----------
     function payRecLine(p) { return reminderMD(p.date) + '・' + p.lessons + ' 堂' + (hasPayAmount(p) ? '・NT$ ' + Number(p.amount).toLocaleString() : '') + (p.note ? '（' + p.note + '）' : ''); }
-    function saleRecLine(m) { return reminderMD(m.date) + ' ' + m.itemName + (Number(m.quantity) !== 1 ? ' ×' + m.quantity : '') + '・NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString(); }
+    function saleRecLine(m) { return reminderMD(m.date) + ' ' + saleItemLabel(m) + '・NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString() + (m.unpaid ? '（未收款）' : ''); }
     function renderQuickPayRecent() {
       let el = document.getElementById('qp-recent'), s = students.find(x => x.id === qpStudentId);
       if (!el || !s) return;
       let date = document.getElementById('qp-date').value || formatDate(new Date());
       let byNew = (a, b) => (b.date + (b.createdAt || '')).localeCompare(a.date + (a.createdAt || ''));
       let last = paymentRecords.filter(p => p.studentId === s.id).sort(byNew)[0];
-      let fees = materialSales.filter(m => m.studentId === s.id && m.date && Math.abs(peDayDiff(m.date, date)) <= 14).sort(byNew).slice(0, 3);
+      let fees = materialSales.filter(m => m.studentId === s.id && m.date && !m.unpaid && Math.abs(peDayDiff(salePaidDate(m), date)) <= 14)
+        .sort((a, b) => (salePaidDate(b) + (b.createdAt || '')).localeCompare(salePaidDate(a) + (a.createdAt || ''))).slice(0, 3);
       let lines = [];
       if (last) lines.push('🕘 最近一次學費：' + escHTML(payRecLine(last)));
-      if (fees.length) lines.push('🕘 最近的教材・其他：' + fees.map(m => escHTML(saleRecLine(m))).join('、'));
-      let sameDay = (last && last.date === date) || fees.some(m => m.date === date);
+      if (fees.length) lines.push('🕘 最近收的雜費：' + fees.map(m => escHTML(reminderMD(salePaidDate(m)) + ' ' + saleItemLabel(m) + ' ' + moneyShort(m.salePrice))).join('、'));
+      let sameDay = (last && last.date === date) || fees.some(m => salePaidDate(m) === date);
       el.className = 'qp-recent' + (sameDay ? ' warn' : '');
       el.innerHTML = lines.join('<br>') + (sameDay ? '<br><b>⚠️ 這一天已經有登記了，確認一下不是重複</b>' : '');
       el.style.display = lines.length ? 'block' : 'none';
     }
 
-    // ---------- 教材・其他費用（跟「進銷存 → 新增銷售」是同一份資料：會扣庫存、利潤算進結算、學費袋的書籍雜費看得到） ----------
+    // ---------- 學費、雜費：兩個大項都用勾選；雜費裡每一項再勾「本次收款」 ----------
+    function qpTuitionOn() { return document.getElementById('qp-tuition-on').checked; }
+    function qpFeesOn() { return document.getElementById('qp-fees-on').checked; }
+    function onQpSectionToggle() {
+      let t = qpTuitionOn(), f = qpFeesOn();
+      document.getElementById('qp-tuition-box').style.display = t ? 'block' : 'none';
+      document.getElementById('qp-tuition-toggle').classList.toggle('off', !t);
+      document.getElementById('qp-fee-box').style.display = f ? 'block' : 'none';
+      document.getElementById('qp-fee-toggle').classList.toggle('off', !f);
+      if (f && !document.querySelector('#qp-pending .qp-pend-row') && !document.querySelector('#qp-fees .qf-row')) addQpFeeRow(false); // 沒有未收款：勾了雜費就直接給一列
+      else refreshQpTotal();
+    }
+    // 這位學生的未收款：勾了＝這次收
+    function renderQpPending() {
+      let list = pendingSalesOf(qpStudentId);
+      document.getElementById('qp-pend-count').innerText = list.length ? list.length + ' 筆未收款' : '';
+      document.getElementById('qp-pending').innerHTML = list.map(m => `<label class="qp-pend-row"><input type="checkbox" class="qp-cb qp-pend-cb" data-id="${m.id}" onchange="refreshQpTotal()"><span class="qp-pend-mid">${escHTML(saleItemLabel(m))}<small>${reminderMD(m.date)} 給</small></span><span class="qp-pend-r">${moneyShort(m.salePrice)}<span class="qp-st u">未收款</span></span></label>`).join('');
+    }
+
+    // ---------- 雜費：新加的項目（跟「進銷存 → 新增銷售」是同一份資料：會扣庫存、收款時利潤算進結算） ----------
     function addQpFeeRow(focus) {
       let box = document.getElementById('qp-fees');
       box.insertAdjacentHTML('beforeend', `<div class="qf-row">
-        <div class="qf-top"><input type="text" class="form-control qf-item" placeholder="品名（打字搜尋庫存，或直接輸入）" autocomplete="off" oninput="onQfItemInput(this)"><button type="button" class="qf-del" onclick="removeQfRow(this)" aria-label="刪掉這一項">✕</button></div>
+        <div class="qf-top"><input type="checkbox" class="qp-cb qf-paid" aria-label="本次收款" onchange="refreshQpFees()"><input type="text" class="form-control qf-item" placeholder="品名（打字搜尋庫存，或直接輸入）" autocomplete="off" oninput="onQfItemInput(this)"><button type="button" class="qf-del" onclick="removeQfRow(this)" aria-label="刪掉這一項">✕</button></div>
         <div class="name-chips qf-chips"></div>
-        <div class="qf-nums"><span>數量</span><input type="number" class="form-control qf-qty" value="1" min="1" step="1" inputmode="numeric" oninput="refreshQpFees()"><span>單價</span><input type="number" class="form-control qf-price" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshQpFees()"><span class="qf-sub"></span></div>
+        <div class="qf-nums"><span>數量</span><input type="number" class="form-control qf-qty" value="1" min="1" step="1" inputmode="numeric" oninput="refreshQpFees()"><span>單價</span><input type="number" class="form-control qf-price" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshQpFees()"><span class="qf-state u"></span></div>
+        ${pdLineHTML()}
         <div class="bt-status qf-status" style="display:none;"></div>
         <div class="bt-cost qf-cost-wrap" style="display:none;">這一項的成本 <input type="number" class="form-control qf-cost" min="0" step="1" inputmode="numeric" placeholder="0" oninput="refreshQpFees()"> 元</div>
       </div>`);
       refreshQpFees();
       if (focus) box.querySelector('.qf-row:last-child .qf-item').focus();
-    }
-    // 堂數會自動帶入建議值；這次只收教材的話，按一下清空
-    function clearQpTuition() {
-      resetPayPair('qp-lessons', 'qp-amount');
-      document.getElementById('qp-lessons').value = '';
-      document.getElementById('qp-amount').value = '';
-      updatePayPairHint('qp-lessons', 'qp-amount', qpStudentId);
-      refreshQpTotal();
+      return box.querySelector('.qf-row:last-child');
     }
     function removeQfRow(btn) { let row = btn.closest('.qf-row'); if (row) row.remove(); refreshQpFees(); }
     function qfUsedAbove(row) {
@@ -7889,6 +8499,7 @@
       return used;
     }
     function onQfItemInput(input) {
+      tryResolveTypedCode(input);
       let row = input.closest('.qf-row'), q = input.value.trim().toLowerCase(), chips = row.querySelector('.qf-chips');
       if (!q) btShowChips(chips, '');
       else {
@@ -7913,24 +8524,21 @@
     function qfAutoPrice(row) {
       let price = row.querySelector('.qf-price');
       if (price.dataset.manual === '1') return;
-      let last = lastSaleUnitPrice(row.querySelector('.qf-item').value.trim());
-      price.value = last === null ? '' : last;
-    }
-    function qpFeesTotal() {
-      let total = 0;
-      document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
-        let qty = Number(row.querySelector('.qf-qty').value), unit = btNum(row.querySelector('.qf-price').value);
-        if (row.querySelector('.qf-item').value.trim() && qty > 0 && unit >= 0) total += qty * unit;
-      });
-      return Number(total.toFixed(2));
+      let def = itemDefaultPrice(row.querySelector('.qf-item').value.trim());
+      price.value = def === null ? '' : def;
     }
     function refreshQpFees() {
       let used = {};
       document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
         let st = saleRowState(row, used, 'qf');
-        let unit = btNum(row.querySelector('.qf-price').value);
-        let sub = (st.qty > 0 && unit >= 0) ? Number((st.qty * unit).toFixed(2)) : null;
-        row.querySelector('.qf-sub').innerText = sub === null ? '' : '＝ ' + btMoney(sub);
+        let priceRaw = row.querySelector('.qf-price').value, unit = btNum(priceRaw);
+        let paid = row.querySelector('.qf-paid').checked;
+        let sub = (st.qty > 1 && unit >= 0) ? Number((st.qty * unit).toFixed(2)) : null;
+        let stEl = row.querySelector('.qf-state');
+        stEl.innerText = (sub !== null ? btMoney(sub) + '・' : '') + (paid ? '已收款' : '未收款');
+        stEl.className = 'qf-state ' + (paid ? 'p' : 'u');
+        row.classList.toggle('on', paid);
+        updatePdLine(row, '預設售價', st.name ? itemDefaultPrice(st.name) : null, priceRaw, st.kind === 'inv' || st.kind === 'short');
         let status = row.querySelector('.qf-status'), costWrap = row.querySelector('.qf-cost-wrap');
         costWrap.style.display = 'none';
         if (st.kind === 'empty') { status.style.display = 'none'; return; }
@@ -7950,19 +8558,50 @@
       });
       refreshQpTotal();
     }
-    // 這次一共收多少（學費＋教材・其他），方便跟家長對
+    // 這次要收多少、記幾筆未收款
+    function qpCollectSummary() {
+      let tuitionOn = qpTuitionOn(), feesOn = qpFeesOn();
+      let amt = parsePayAmount(document.getElementById('qp-amount').value);
+      let tuitionKnown = amt !== undefined && amt !== null;
+      let paidFees = 0, paidCount = 0, unpaidCount = 0;
+      if (feesOn) {
+        document.querySelectorAll('#qp-pending .qp-pend-cb').forEach(cb => {
+          if (!cb.checked) return;
+          let m = materialSales.find(x => x.id === cb.dataset.id);
+          if (m) { paidFees += Number(m.salePrice) || 0; paidCount++; }
+        });
+        document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
+          if (!row.querySelector('.qf-item').value.trim()) return;
+          let qty = Number(row.querySelector('.qf-qty').value), unit = btNum(row.querySelector('.qf-price').value);
+          if (row.querySelector('.qf-paid').checked) { paidCount++; if (qty > 0 && unit >= 0) paidFees += qty * unit; }
+          else unpaidCount++;
+        });
+      }
+      return { tuitionOn, feesOn, tuitionAmt: tuitionOn && tuitionKnown ? amt : 0, tuitionKnown, paidFees: Number(paidFees.toFixed(2)), paidCount, unpaidCount, collecting: tuitionOn || paidCount > 0 };
+    }
+    // 合計、按鈕文字：有收錢＝確定登記；只記未收款＝記為未收款；兩個都沒勾＝不能按
     function refreshQpTotal() {
       let box = document.getElementById('qp-total');
       if (!box) return;
-      let fees = qpFeesTotal(), hasFees = document.querySelectorAll('#qp-fees .qf-row').length > 0;
-      if (!hasFees) { box.style.display = 'none'; return; }
-      let lessonsRaw = document.getElementById('qp-lessons').value, amt = parsePayAmount(document.getElementById('qp-amount').value);
-      let tuition = (amt !== undefined && amt !== null) ? amt : 0;
-      let parts = [];
-      if (lessonsRaw !== '') parts.push('學費 ' + (amt !== undefined && amt !== null ? btMoney(amt) : '（沒填金額）'));
-      parts.push('教材・其他 ' + btMoney(fees));
-      box.innerHTML = '<div><div style="font-size:13px;">這次一共收</div><div style="font-size:12px; color:var(--c-text2);">' + parts.join('＋') + '</div></div><b>' + btMoney(tuition + fees) + '</b>';
-      box.style.display = 'flex';
+      let c = qpCollectSummary();
+      document.querySelectorAll('#qp-pending .qp-pend-row').forEach(r => {
+        let on = r.querySelector('.qp-pend-cb').checked, st = r.querySelector('.qp-st');
+        st.innerText = on ? '已收款' : '未收款'; st.className = 'qp-st ' + (on ? 'p' : 'u');
+        r.classList.toggle('on', on);
+      });
+      if (c.paidCount > 0) {
+        let parts = [];
+        if (c.tuitionOn) parts.push('學費 ' + (c.tuitionKnown ? btMoney(c.tuitionAmt) : '（沒填金額）'));
+        parts.push('雜費 ' + btMoney(c.paidFees));
+        box.innerHTML = '<div><div style="font-size:13px;">這次一共收</div><div style="font-size:12px; color:var(--c-text2);">' + parts.join('＋') + '</div></div><b>' + btMoney(c.tuitionAmt + c.paidFees) + '</b>';
+        box.style.display = 'flex';
+      } else box.style.display = 'none';
+      let btn = document.getElementById('qp-submit');
+      if (c.collecting) { btn.innerText = '確定登記'; btn.disabled = false; }
+      else if (c.unpaidCount > 0) { btn.innerText = '記為未收款'; btn.disabled = false; }
+      else { btn.innerText = '請勾選學費或雜費'; btn.disabled = true; }
+      btn.classList.toggle('is-disabled', btn.disabled);
+      document.getElementById('qp-notice-btn').style.display = c.collecting ? 'block' : 'none';
     }
     function qpReadFees() {
       let used = {}, plan = [], problems = [];
@@ -7970,7 +8609,7 @@
         let st = saleRowState(row, used, 'qf');
         let priceRaw = row.querySelector('.qf-price').value;
         if (st.kind === 'empty' && priceRaw === '') return;
-        let label = '教材・其他第 ' + (i + 1) + ' 項' + (st.name ? '（' + st.name + '）' : '');
+        let label = '雜費第 ' + (i + 1) + ' 項' + (st.name ? '（' + st.name + '）' : '');
         if (st.kind === 'empty') { problems.push(label + '：還沒填品名'); return; }
         if (!(st.qty > 0)) problems.push(label + '：數量要大於 0');
         let unit = btNum(priceRaw);
@@ -7979,11 +8618,11 @@
         if (st.kind === 'short') { manualCost = btNum(row.querySelector('.qf-cost').value); if (!(manualCost >= 0)) problems.push(label + '：庫存不夠，請填成本（沒有成本就填 0）'); }
         else if (st.kind === 'other') manualCost = 0; // 不在庫存裡的其他費用：全部算收入
         else used[st.name] = (used[st.name] || 0) + st.qty;
-        plan.push({ st, unit, manualCost });
+        plan.push({ st, unit, manualCost, paid: row.querySelector('.qf-paid').checked, pd: pdMode(row), eff: itemDefaultPrice(st.name) });
       });
       return { plan, problems };
     }
-    // 可能重複登記：同一位學生同一天已經有學費；或最近 7 天有一樣堂數、一樣金額的學費；教材：同一個品項最近 7 天記過
+    // 可能重複登記：同一位學生同一天已經有學費；或最近 7 天有一樣堂數、一樣金額的學費；雜費：同一個品項最近 7 天記過（含未收款）
     function findPossibleDupPayments(sid, date, lessons, amount, feeNames) {
       const near = x => Math.abs(peDayDiff(x.date, date)) <= 7 || (x.createdAt && Date.now() - new Date(x.createdAt).getTime() <= 7 * 86400000);
       let out = [], st = students.find(x => x.id === sid);
@@ -7997,12 +8636,79 @@
       feeNames.forEach(n => materialSales.forEach(m => { if (m.studentId === sid && m.itemName === n && m.date && near(m)) out.push('• ' + saleRecLine(m)); }));
       return out;
     }
+
+    // ---------- 給家長的文字：本期學費／本期雜費／共 ----------
+    function payNoticeEnd() { return (appSettings.payNoticeEnd || '').trim() || '再麻煩您了，謝謝！'; }
+    function feeText(name, qty, amount) { return name + (Number(qty) > 1 ? ' ×' + qty : '') + ' NT$ ' + Math.round(Number(amount) || 0).toLocaleString(); }
+    // 雜費只列這次要收的；只有一項費用時不寫「共」；學費沒填金額也不寫「共」
+    function payBlockLines(tuition, fees) {
+      let lines = [], parts = 0, known = true, total = 0;
+      if (tuition) {
+        let hasAmt = tuition.amount !== undefined && tuition.amount !== null;
+        lines.push('本期學費：' + tuition.lessons + ' 堂' + (hasAmt ? ' NT$ ' + Math.round(Number(tuition.amount)).toLocaleString() : ''));
+        parts++;
+        if (hasAmt) total += Number(tuition.amount); else known = false;
+      }
+      if (fees.length) {
+        lines.push('本期雜費：' + fees.map(f => feeText(f.name, f.qty, f.amount)).join('、'));
+        parts += fees.length;
+        fees.forEach(f => { total += Number(f.amount) || 0; });
+      }
+      if (parts >= 2 && known) lines.push('共 NT$ ' + Math.round(total).toLocaleString());
+      return lines;
+    }
+    function copyTextToParent(msg) {
+      let done = () => alert('✅ 已複製，可以直接貼到 LINE：\n\n' + msg);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done).catch(() => smCopyBox('複製下面這段訊息：', msg));
+      else smCopyBox('複製下面這段訊息：', msg);
+    }
+    // 收款前：照現在填的學費、勾的雜費，產生繳費通知（不登記）
+    function copyPayNotice() {
+      let s = students.find(x => x.id === qpStudentId);
+      if (!s) return;
+      let c = qpCollectSummary(), tuition = null, fees = [];
+      if (c.tuitionOn) {
+        let raw = document.getElementById('qp-lessons').value, lessons = Number(raw);
+        if (raw === '' || !lessons) { alert('請先填學費的堂數！'); return; }
+        let amt = parsePayAmount(document.getElementById('qp-amount').value);
+        tuition = { lessons: lessons, amount: amt === null ? undefined : amt };
+      }
+      if (c.feesOn) {
+        document.querySelectorAll('#qp-pending .qp-pend-cb').forEach(cb => {
+          let m = cb.checked && materialSales.find(x => x.id === cb.dataset.id);
+          if (m) fees.push({ name: m.itemName, qty: m.quantity, amount: m.salePrice });
+        });
+        document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
+          let name = row.querySelector('.qf-item').value.trim(), qty = Number(row.querySelector('.qf-qty').value), unit = btNum(row.querySelector('.qf-price').value);
+          if (name && row.querySelector('.qf-paid').checked && qty > 0 && unit >= 0) fees.push({ name: name, qty: qty, amount: qty * unit });
+        });
+      }
+      let studio = (appSettings.studioName || '').trim();
+      let lines = [(studio ? '【' + studio + '】' : '') + s.name + ' 繳費通知', ''].concat(payBlockLines(tuition, fees), ['', payNoticeEnd()]);
+      copyTextToParent(lines.join('\n'));
+    }
+    // 收款後：這次收了什麼（有學費就用學費紀錄；只收雜費就列雜費）
+    function copyQpReceipt() {
+      let b = qpLastBatch, s = b && students.find(x => x.id === b.studentId);
+      if (!s) return;
+      if (b.payId) { copyTuitionMessage(s.id, b.payId); return; }
+      let sales = (b.paidSaleIds || []).map(id => materialSales.find(m => m.id === id)).filter(Boolean);
+      let studio = (appSettings.studioName || '').trim();
+      let lines = [(studio ? '【' + studio + '】' : '') + s.name + ' 繳費紀錄', ''].concat(payBlockLines(null, sales.map(m => ({ name: m.itemName, qty: m.quantity, amount: m.salePrice }))));
+      lines.push('', envStatusLine(buildTuitionEnvelope(s)));
+      copyTextToParent(lines.join('\n'));
+    }
+
     async function undoQuickPay() {
       let b = qpLastBatch;
-      if (!b || (!b.payId && !b.saleIds.length)) return;
-      if (!await smConfirm('確定要刪掉剛剛登記的這一次嗎？' + (b.saleIds.length ? '\n（教材・其他費用也會一起刪掉，扣掉的庫存會加回去）' : ''))) return;
+      if (!b) return;
+      let col = b.collectedIds || [];
+      if (!b.payId && !b.saleIds.length && !col.length) return;
+      if (!await smConfirm('確定要刪掉剛剛登記的這一次嗎？' + (b.saleIds.length ? '\n（這次新加的雜費也會刪掉，扣掉的庫存會加回去）' : '') + (col.length ? '\n（這次收款的 ' + col.length + ' 筆會改回未收款）' : ''))) return;
       if (b.payId) { paymentRecords = paymentRecords.filter(p => p.id !== b.payId); savePaymentToMemory(); }
-      if (b.saleIds.length) { b.saleIds.forEach(removeSaleRecord); afterInventoryChange(); }
+      b.saleIds.forEach(removeSaleRecord);
+      col.forEach(id => { let m = materialSales.find(x => x.id === id); if (m) markSaleUnpaid(m); });
+      if (b.saleIds.length || col.length) afterInventoryChange();
       qpLastBatch = null; qpLastPayId = null;
       refreshAfterPayment();
       smToast('↩️ 已刪掉剛剛登記的');
@@ -8011,20 +8717,22 @@
     async function submitQuickPay() {
       let s = students.find(x => x.id === qpStudentId);
       if (!s) return;
+      let c = qpCollectSummary();
+      if (!c.collecting && !c.unpaidCount) return;
       let date = document.getElementById('qp-date').value;
       if (!date) { alert('請選擇繳費日期！'); return; }
-      let lessonsRaw = document.getElementById('qp-lessons').value, amountRaw = document.getElementById('qp-amount').value;
-      let hasTuition = lessonsRaw !== '' || amountRaw !== '';
       let lessons = null, amount;
-      if (hasTuition) {
+      if (c.tuitionOn) {
+        let lessonsRaw = document.getElementById('qp-lessons').value;
         lessons = Number(lessonsRaw);
-        if (lessonsRaw === '' || isNaN(lessons) || lessons === 0) { alert('請輸入學費的堂數（可以是小數，例如 0.5；修正錯誤時也可以輸入負數）！\n這次沒收學費的話，堂數和金額都空著就好。'); return; }
-        amount = parsePayAmount(amountRaw);
+        if (lessonsRaw === '' || isNaN(lessons) || lessons === 0) { alert('請輸入學費的堂數（可以是小數，例如 0.5；修正錯誤時也可以輸入負數）！\n這次沒收學費的話，把「學費」的勾勾取消。'); return; }
+        amount = parsePayAmount(document.getElementById('qp-amount').value);
         if (amount === null) { alert('實收金額請輸入 0 以上的數字，或是留空！'); return; }
       }
-      let fees = qpReadFees();
+      let fees = c.feesOn ? qpReadFees() : { plan: [], problems: [] };
       if (fees.problems.length) { alert('還有幾個地方要補：\n\n' + fees.problems.join('\n')); return; }
-      if (!hasTuition && !fees.plan.length) { alert('請填學費的堂數，或加一項教材・其他費用！'); return; }
+      let collectIds = c.feesOn ? Array.from(document.querySelectorAll('#qp-pending .qp-pend-cb')).filter(cb => cb.checked).map(cb => cb.dataset.id) : [];
+      if (!c.tuitionOn && !fees.plan.length && !collectIds.length) { alert('請勾選學費，或在雜費加一項、勾選要收的未收款！'); return; }
       // 防呆：可能重複登記的，先列出已經記過的，讓你決定
       let dups = findPossibleDupPayments(s.id, date, lessons, amount, fees.plan.map(p => p.st.name));
       let dupOk = false;
@@ -8033,28 +8741,45 @@
         if (!ans) return;
         dupOk = true; // 你確認過不是重複，收款紀錄就不會再把它標成「可能重複」
       }
-      let now = new Date().toISOString(), rec = null, sales = [];
-      if (hasTuition) {
-        rec = { id: generateId(), studentId: s.id, studentName: s.name, date: date, lessons: lessons, note: document.getElementById('qp-note').value.trim(), createdAt: now };
+      let rec = null;
+      if (c.tuitionOn) {
+        rec = { id: generateId(), studentId: s.id, studentName: s.name, date: date, lessons: lessons, note: document.getElementById('qp-note').value.trim(), createdAt: new Date().toISOString() };
         if (amount !== undefined) rec.amount = amount;
         if (dupOk) rec.dupOk = true;
         paymentRecords.push(rec);
         savePaymentToMemory();
       }
-      fees.plan.forEach(p => sales.push(createSaleRecord({ st: p.st, unit: p.unit, manualCost: p.manualCost, buyer: s.name, buyerId: s.id }, date, '', Object.assign(rec ? { payId: rec.id } : {}, dupOk ? { dupOk: true } : {}))));
-      if (sales.length) afterInventoryChange();
-      qpLastBatch = { studentId: s.id, payId: rec ? rec.id : null, saleIds: sales.map(x => x.id) };
+      let collected = [];
+      collectIds.forEach(id => { let m = materialSales.find(x => x.id === id); if (m && m.unpaid) { markSalePaid(m, date, rec ? rec.id : null); collected.push(m); } });
+      let created = [], defaultsChanged = false;
+      fees.plan.forEach(p => {
+        let extra = {};
+        if (p.paid && rec) extra.payId = rec.id;
+        if (!p.paid) extra.unpaid = true;
+        if (dupOk) extra.dupOk = true;
+        created.push(createSaleRecord({ st: p.st, unit: p.unit, manualCost: p.manualCost, buyer: s.name, buyerId: s.id }, date, '', extra));
+        if (p.st.kind === 'inv' || p.st.kind === 'short') { applyDefaultPrice(p.st.name, 'price', p.unit, p.pd, p.eff); defaultsChanged = true; }
+      });
+      if (defaultsChanged) saveSettingsToMemory();
+      if (collected.length || created.length) afterInventoryChange();
+      let paidSales = collected.concat(created.filter(m => !m.unpaid)), newUnpaid = created.filter(m => m.unpaid);
+      qpLastBatch = { studentId: s.id, payId: rec ? rec.id : null, saleIds: created.map(m => m.id), collectedIds: collected.map(m => m.id), paidSaleIds: paidSales.map(m => m.id) };
       qpLastPayId = rec ? rec.id : null;
       qpDoneStudentId = s.id;
       let env = buildTuitionEnvelope(s);
       let after = env.unpaidTotal > ENV_EPS ? '⚠️ 還欠 ' + env.unpaidTotal + ' 堂'
         : env.creditLeft > ENV_EPS ? '目前預繳剩 ' + env.creditLeft + ' 堂' + (env.projectedEnd && env.unscheduled <= ENV_EPS ? '，預計上到 <b>' + envDateLabel(env.projectedEnd) + '</b>' : '')
         : '目前已結清';
-      let lines = ['✅ 已登記「' + escHTML(s.name) + '」'];
+      let rest = pendingSalesOf(s.id);
+      if (rest.length) after += '<br>📌 ' + escHTML(pendingLineText(rest));
+      let got = !!rec || paidSales.length > 0;
+      let lines = [(got ? '✅ 已登記「' : '📌 已記錄「') + escHTML(s.name) + '」'];
       if (rec) lines.push('📖 學費 ' + lessons + ' 堂' + (amount !== undefined ? '・NT$ ' + amount.toLocaleString() : ''));
-      sales.forEach(m => lines.push('📚 ' + escHTML(m.itemName) + (Number(m.quantity) !== 1 ? ' ×' + m.quantity : '') + '・NT$ ' + Math.round(m.salePrice).toLocaleString()));
-      if (sales.length) lines.push('<b>💰 這次一共 NT$ ' + Math.round((amount || 0) + sales.reduce((t, m) => t + Number(m.salePrice), 0)).toLocaleString() + '</b>');
+      paidSales.forEach(m => lines.push('📚 ' + escHTML(saleItemLabel(m)) + '・NT$ ' + Math.round(m.salePrice).toLocaleString() + '（已收款）'));
+      newUnpaid.forEach(m => lines.push('📌 ' + escHTML(saleItemLabel(m)) + '・NT$ ' + Math.round(m.salePrice).toLocaleString() + '（未收款）'));
+      if ((rec ? 1 : 0) + paidSales.length >= 2 && (!rec || amount !== undefined)) lines.push('<b>💰 這次一共收 NT$ ' + Math.round((amount || 0) + paidSales.reduce((t, m) => t + Number(m.salePrice), 0)).toLocaleString() + '</b>');
       document.getElementById('qp-done-text').innerHTML = lines.join('<br>') + '<br>' + after;
+      document.getElementById('qp-copy-btn').style.display = got ? 'block' : 'none';
       quickPayShow('done');
       refreshAfterPayment();
     }
@@ -8063,8 +8788,9 @@
       updateMainMenuBadge();
       if (calendar) calendar.refetchEvents();
       refreshDayPanelIfNeeded();
-      if (document.getElementById('attendance-modal').style.display === 'flex' && modalBalanceStudentId) showBalanceInfo(modalBalanceStudentId);
+      if (document.getElementById('attendance-modal').style.display === 'flex') { if (modalBalanceStudentId) showBalanceInfo(modalBalanceStudentId); updateModalQuickAddCounts(); }
       if (document.getElementById('group-modal').style.display === 'flex') renderGroupModal();
+      if (document.getElementById('dashboard-page') && document.getElementById('dashboard-page').style.display === 'block') renderDashboardCounts();
       if (document.getElementById('student-detail-page').style.display === 'block' && currentDetailStudentId) renderStudentDetailPayment();
       if (document.getElementById('manage-page').style.display === 'block') renderManageList();
     }
@@ -8823,17 +9549,18 @@
       periods.forEach(x => { let first = x.uses[0] || x.projected[0]; x.start = first ? first.item.date : x.pay.date; });
       let byStart = periods.slice().sort((a, b) => a.start.localeCompare(b.start));
       let looseSales = [];
-      materialSales.filter(m => m.studentId === s.id && m.date).sort((a, b) => a.date.localeCompare(b.date)).forEach(m => {
+      materialSales.filter(m => m.studentId === s.id && m.date && !m.unpaid).sort((a, b) => salePaidDate(a).localeCompare(salePaidDate(b))).forEach(m => {
         let linked = m.payId ? periods.find(x => x.pay.id === m.payId) : null; // 登記繳費時一起收的：就放在那一期
         if (linked) { linked.sales.push(m); return; }
         if (!byStart.length) { looseSales.push(m); return; }
         let target = byStart[0];
-        byStart.forEach(x => { if (x.start <= m.date) target = x; });
+        byStart.forEach(x => { if (x.start <= salePaidDate(m)) target = x; });
         target.sales.push(m);
       });
+      let pendingSales = pendingSalesOf(s.id); // 未收款：不算進任何一期
 
       return {
-        periods, unpaid, creditLeft, projectedEnd, looseSales,
+        periods, unpaid, creditLeft, projectedEnd, looseSales, pendingSales,
         unpaidTotal: envRound(unpaid.reduce((t, u) => t + u.amount, 0)),
         unscheduled: envRound(periods.reduce((t, x) => t + x.rest, 0))
       };
@@ -8964,6 +9691,7 @@
         summary += '</span>';
       } else summary = '<span style="color:var(--c-muted);">✅ 已結清</span>';
       html += `<div class="env-summary">${summary}</div>`;
+      if (env.pendingSales.length) html += `<div class="env-pending"><div class="env-pending-head">📌 ${env.pendingSales.length} 筆未收款</div>${env.pendingSales.map(m => `<div class="env-pend-row" onclick="openCollectModal('${m.id}')"><span>${escHTML(saleItemLabel(m))}<small>${envShortDate(m.date)} 給</small></span><b>${moneyShort(m.salePrice)}</b></div>`).join('')}</div>`;
 
       if (env.unpaid.length) {
         html += `<div class="env-period env-unpaid"><div class="env-period-head"><span>⚠️ 還沒有繳費對應的課</span><span class="env-amt" style="color:var(--c-accent-text);">${env.unpaidTotal} 堂</span></div><div class="env-chips">${env.unpaid.map(u => envChipHTML(u, 'unpaid')).join('')}</div></div>`;
@@ -9016,7 +9744,8 @@
       }
       targets.forEach(x => {
         lines.push('');
-        lines.push('💰 ' + envShortDate(x.pay.date) + ' 繳 ' + x.total + ' 堂' + (hasPayAmount(x.pay) ? '（NT$ ' + Number(x.pay.amount).toLocaleString() + '）' : ''));
+        if (payId) payBlockLines({ lessons: x.total, amount: hasPayAmount(x.pay) ? Number(x.pay.amount) : undefined }, x.sales.map(m => ({ name: m.itemName, qty: m.quantity, amount: m.salePrice }))).forEach(l => lines.push(l));
+        else lines.push('💰 ' + envShortDate(x.pay.date) + ' 繳 ' + x.total + ' 堂' + (hasPayAmount(x.pay) ? '（NT$ ' + Number(x.pay.amount).toLocaleString() + '）' : ''));
         let carry = x.uses.filter(u => u.item.kind === 'adjust' && u.item.fromDates && u.item.fromDates.length);
         carry.forEach(u => lines.push('舊方案欠繳：' + u.item.fromDates.map(envShortDate).join('、') + '（' + u.amount + ' 堂）'));
         let done = x.uses.filter(u => u.item.kind !== 'adjust').map(envMsgDate);
@@ -9027,7 +9756,7 @@
         if (overdue.length) next = overdue.concat(next);
         if (next.length) lines.push('接下來：' + next.join('、'));
         if (x.rest > ENV_EPS) lines.push('還有 ' + x.rest + ' 堂之後再排');
-        if (x.sales.length) lines.push('📚 書籍雜費：' + x.sales.map(m => m.itemName + (Number(m.quantity) > 1 ? ' ×' + m.quantity : '') + ' NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString()).join('、'));
+        if (!payId && x.sales.length) lines.push('📚 書籍雜費：' + x.sales.map(m => m.itemName + (Number(m.quantity) > 1 ? ' ×' + m.quantity : '') + ' NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString()).join('、'));
       });
       if (!payId && env.unpaid.length) {
         lines.push('');
@@ -9035,20 +9764,21 @@
         lines.push('共 ' + env.unpaidTotal + ' 堂' + (fee ? '，NT$ ' + Math.round(env.unpaidTotal * fee).toLocaleString() : ''));
       }
       lines.push('');
-      if (env.unpaidTotal > ENV_EPS) lines.push('目前尚欠 ' + env.unpaidTotal + ' 堂，再麻煩您了，謝謝！');
-      else if (env.creditLeft > ENV_EPS) {
-        if (env.projectedEnd && env.unscheduled <= ENV_EPS) lines.push('目前預繳還剩 ' + env.creditLeft + ' 堂，預計上到 ' + envDateLabel(env.projectedEnd) + '。');
-        else lines.push('目前預繳還剩 ' + env.creditLeft + ' 堂。');
-      } else lines.push('目前學費已結清，謝謝！');
+      lines.push(envStatusLine(env));
       return lines.join('\n');
+    }
+    function envStatusLine(env) {
+      if (env.unpaidTotal > ENV_EPS) return '目前尚欠 ' + env.unpaidTotal + ' 堂，再麻煩您了，謝謝！';
+      if (env.creditLeft > ENV_EPS) {
+        if (env.projectedEnd && env.unscheduled <= ENV_EPS) return '目前預繳還剩 ' + env.creditLeft + ' 堂，預計上到 ' + envDateLabel(env.projectedEnd) + '。';
+        return '目前預繳還剩 ' + env.creditLeft + ' 堂。';
+      }
+      return '目前學費已結清，謝謝！';
     }
     function copyTuitionMessage(studentId, payId) {
       let s = students.find(x => x.id === studentId);
       if (!s) return;
-      let msg = buildTuitionMessage(s, buildTuitionEnvelope(s), payId || null);
-      let done = () => alert('✅ 已複製，可以直接貼到 LINE：\n\n' + msg);
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done).catch(() => smCopyBox('複製下面這段訊息：', msg));
-      else smCopyBox('複製下面這段訊息：', msg);
+      copyTextToParent(buildTuitionMessage(s, buildTuitionEnvelope(s), payId || null));
     }
 
     // ---------- 編輯單筆繳費紀錄（補記金額、改日期／堂數／備註） ----------
@@ -9125,10 +9855,15 @@
         statusHTML = `<div style="color:var(--c-muted);">✅ 已結清</div>`;
       }
 
-      // 繳費歷史：學費＋教材・其他費用，照日期排在一起
+      let pend = pendingSalesOf(s.id);
+      if (pend.length) {
+        cardClass = cardClass.replace('payment-settled', 'payment-owed');
+        statusHTML += `<div class="pend-line">📌 ${escHTML(pendingLineText(pend))}</div>`;
+      }
+      // 繳費歷史：學費＋雜費，照日期排在一起
       const histBtns = (edit, del) => `<span style="white-space:nowrap;"><button class="small-btn" style="padding:2px 8px; font-size:11px; margin-left:8px; background-color:var(--c-sand); color:var(--c-text);" onclick="${edit}">編輯</button><button class="small-btn del-btn" style="padding:2px 8px; font-size:11px; margin-left:4px;" onclick="${del}">刪除</button></span>`;
       let historyRows = paymentRecords.filter(p => p.studentId === s.id).map(p => ({ d: p.date, c: p.createdAt || '', html: `<div class="pay-history-row"><span>${p.date} ・ ${p.lessons} 堂${hasPayAmount(p) ? ' ・ NT$ ' + Number(p.amount).toLocaleString() : ''}${p.note ? '（' + escHTML(p.note) + '）' : ''}</span>${histBtns(`openPayEditModal('${p.id}')`, `deletePaymentRecord('${p.id}', '${idPrefix}')`)}</div>` }))
-        .concat(materialSales.filter(m => m.studentId === s.id && m.date).map(m => ({ d: m.date, c: m.createdAt || '', html: `<div class="pay-history-row"><span>${m.date} ・ 📚 ${escHTML(m.itemName)}${Number(m.quantity) !== 1 ? ' ×' + m.quantity : ''} ・ NT$ ${Math.round(Number(m.salePrice) || 0).toLocaleString()}</span>${histBtns(`openEditSaleModal('${m.id}')`, `deleteSale('${m.id}')`)}</div>` })))
+        .concat(materialSales.filter(m => m.studentId === s.id && m.date).map(m => ({ d: m.date, c: m.createdAt || '', html: `<div class="pay-history-row"><span>${m.date} ・ 📚 ${escHTML(m.itemName)}${Number(m.quantity) !== 1 ? ' ×' + m.quantity : ''} ・ NT$ ${Math.round(Number(m.salePrice) || 0).toLocaleString()}${m.unpaid ? ' <b class="hist-unpaid">未收款</b>' : (m.paidDate ? '（' + reminderMD(m.paidDate) + ' 收款）' : '')}</span>${histBtns(`openEditSaleModal('${m.id}')`, `deleteSale('${m.id}')`)}</div>` })))
         .sort((a, b) => (b.d + b.c).localeCompare(a.d + a.c)).map(x => x.html).join('');
 
       return `
@@ -9327,7 +10062,7 @@
     }
 
     function renderDashboardCounts() {
-      let owedCount = students.filter(s => !s.endDate && getStudentBalance(s.id) > 0).length;
+      let owedCount = students.filter(s => !s.endDate && studentNeedsCollect(s)).length;
       let makeupCount = students.filter(s => !s.endDate && makeupBank.some(r => r.studentId === s.id && r.status === 'active' && r.remaining > 0 && !isGroupMakeupRecord(r))).length
         + getGroupMakeupUnits(true).length; // 整團補課整團算 1 筆
       document.getElementById('dashboard-owed-count').innerText = owedCount;
@@ -9380,7 +10115,7 @@
     function updateMainMenuBadge() {
       let badge = document.getElementById('payment-badge');
       if (!badge) return;
-      let unpaidCount = students.filter(s => getStudentBalance(s.id) > 0).length;
+      let unpaidCount = students.filter(s => studentNeedsCollect(s)).length;
       if (unpaidCount > 0) {
         badge.innerText = '⚠️ ' + unpaidCount + ' 位學生尚未繳費';
         badge.style.display = 'block';
@@ -9430,7 +10165,7 @@
     function studentPassesManageFilters(s) {
       if (manageFilters.payment) {
         let balance = getStudentBalance(s.id);
-        if (manageFilters.payment === 'owed' && !(balance > 0)) return false;
+        if (manageFilters.payment === 'owed' && !(balance > 0) && !pendingSalesOf(s.id).length) return false;
         if (manageFilters.payment === 'prepaid' && !(balance < 0)) return false;
         if (manageFilters.payment === 'settled' && balance !== 0) return false;
       }
@@ -9491,7 +10226,7 @@
       let listHTML = activeEntries.map(({ s, i, displayTime }) => {
         let startNote = s.startDate ? (' <br> 🌱 開始上課：' + s.startDate) : '';
         let locationNote = s.location ? (' <br> 📍 ' + s.location) : '';
-        let hasOwed = getStudentBalance(s.id) > 0;
+        let hasOwed = studentNeedsCollect(s);
         let hasUnscheduledMakeup = makeupBank.some(r => r.studentId === s.id && r.status === 'active' && r.remaining > 0 && !isGroupMakeupRecord(r));
         let statusBadges = (hasOwed ? '⚠️ ' : '') + (hasUnscheduledMakeup ? '🔄 ' : '');
         let pauseNote = getPauseLabel(s) ? `<div style="font-size:12px; color:var(--c-text2); background:var(--c-blue-soft); border-radius:4px; padding:3px 8px; margin:2px 0 6px 0; display:inline-block;">${getPauseLabel(s)}</div>` : '';
@@ -10463,7 +11198,10 @@
       else if (kind === 'note') {
         if (!stu || !stu.id) { alert('這堂課還沒有綁定正式學生，沒辦法記課堂記錄！'); return; }
         openAddLessonNoteModal(stu, d);
-      } else if (kind === 'sale') openSaleBatchModal({ buyerName: stu ? stu.name : '', buyerId: stu ? stu.id : null, date: d, fromAttendance: true });
+      } else if (kind === 'pay') {
+        if (!stu || !stu.id) { alert('這堂課還沒有綁定正式學生，沒辦法登記繳費！\n要記教材費的話，請到「進銷存 → 新增銷售」。'); return; }
+        openQuickPay(stu.id);
+      }
     }
     // 按鈕後面顯示這堂已經記了幾筆，存好回到點名視窗一眼就看得到
     function updateModalQuickAddCounts() {
@@ -10474,7 +11212,7 @@
       let n = {
         todo: todos.filter(t => t.fromLesson === d && same(t.studentId, t.studentName)).length,
         note: (stu && stu.id) ? lessonNotes.filter(x => x.studentId === stu.id && x.date === d).length : 0,
-        sale: materialSales.filter(m => m.date === d && same(m.studentId, m.buyerName)).length
+        pay: (stu && stu.id) ? paymentRecords.filter(p => p.studentId === stu.id && p.date === d).length + materialSales.filter(m => m.studentId === stu.id && (m.date === d || m.paidDate === d)).length : 0
       };
       Object.keys(n).forEach(k => { let el = document.getElementById('qa-count-' + k); if (el) el.innerText = n[k] ? '（' + n[k] + '）' : ''; });
     }
@@ -12727,7 +13465,7 @@
 
     // ============ 版本更新檢查 ============
     // 每次修改程式、上傳新檔案時，要把這個版本號改掉（任何不一樣的字都可以），手機才會知道有新版本。
-    const APP_VERSION = 'sm-2026.12.18-3';
+    const APP_VERSION = 'sm-2026.12.19-1';
 
     // 加入主畫面的 App 常常直接拿手機裡存的舊檔案，而且沒有重新整理按鈕。
     // 做法：去網路上抓一份「現在的這個網頁」（網址加上時間，強迫不能用舊的），比對裡面寫的版本號，不一樣就提示更新。
