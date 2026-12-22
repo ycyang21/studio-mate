@@ -224,7 +224,6 @@
     .bt-item-line { display: flex; gap: 6px; }
     .bt-item-line input.form-control { flex: 1; min-width: 0; margin: 0; }
     .bt-scan { flex: 0 0 auto; border: none; background: var(--c-primary); color: #FFFFFF; border-radius: 8px; padding: 0 12px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
-    .sb-paid-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .sb-state { margin-left: auto; margin-right: 8px; font-size: 12px; font-weight: bold; }
     .sb-state.u { color: var(--c-accent-text); }
     .sb-state.p { color: var(--c-primary-text); }
@@ -232,7 +231,6 @@
     .sbt-buyer-hint.ok { color: var(--c-primary-text); }
     .sbt-buyer-hint.warn { color: var(--c-accent-text); background: var(--c-accent-soft); border-radius: 6px; padding: 6px 8px; }
     .es-paid-line { display: flex; align-items: center; gap: 8px; font-weight: bold; cursor: pointer; }
-    #es-paid-date-wrap { margin-top: 8px; }
     .sm-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100001; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
     .scan-box { background: var(--c-surface); color: var(--c-text); border-radius: var(--c-r-modal); width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; padding: 14px; box-sizing: border-box; text-align: left; }
     .scan-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 16px; }
@@ -259,6 +257,19 @@
     .inv-head h3 { font-size: 16px; margin: 0; }
     .inv-head .small-btn { margin: 0; padding: 6px 12px; background: var(--c-sand); color: var(--c-text); }
     .inv-stock-row { cursor: pointer; }
+    .fee-cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fee-cat-grid button { border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); border-radius: 12px; padding: 16px 8px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .fee-cat-grid .fee-cat-add { border-style: dashed; color: var(--c-text3); font-weight: normal; }
+    .fee-newcat { border: 1px solid var(--c-line); border-radius: 10px; padding: 12px; margin-top: 12px; }
+    .fee-pass-line { margin: 0 0 12px; font-weight: normal; }
+    .fee-nums { display: flex; gap: 8px; }
+    .fee-nums .form-group { flex: 1; min-width: 0; margin-bottom: 4px; }
+    .fee-nums input.form-control { margin: 0; }
+    #fee-status { margin-top: 6px; }
+    .settings-feecat-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .settings-feecat-row input[type=text] { flex: 1; min-width: 0; margin: 0; }
+    .settings-feecat-row label { display: flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+    .settings-feecat-row button { align-self: stretch; min-width: 40px; }
     .mi-note { font-size: 12px; color: var(--c-text3); line-height: 1.6; }
     .mi-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--c-divider); padding: 10px 2px; cursor: pointer; }
     .mi-l { flex: 1; min-width: 0; }
@@ -310,26 +321,17 @@
     .qp-pend-mid small { display: block; color: var(--c-faint); font-size: 12px; }
     .qp-pend-r { text-align: right; white-space: nowrap; font-weight: bold; }
     .qp-st { display: block; font-size: 11px; font-weight: bold; }
-    .qp-st.u, .qf-state.u { color: var(--c-accent-text); }
-    .qp-st.p, .qf-state.p { color: var(--c-primary-text); }
+    .qp-st.u { color: var(--c-accent-text); }
+    .qp-st.p { color: var(--c-primary-text); }
+    .qp-fee-empty { font-size: 13px; color: var(--c-faint); margin: 0 0 8px; }
     .qp-fee-btns { display: flex; gap: 8px; }
     .qp-fee-btns button { flex: 1; border: 1px dashed var(--c-group); background: transparent; color: var(--c-group-text); border-radius: 8px; padding: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
     .qp-notice-btn { width: 100%; border: 1px solid var(--c-primary); background: var(--c-surface); color: var(--c-primary-text); border-radius: var(--c-r-btn); padding: 10px; font-size: 15px; font-weight: bold; margin: 0 0 8px; cursor: pointer; }
     #qp-submit.is-disabled { opacity: .45; cursor: default; }
-    .qf-state { margin-left: auto; font-size: 12px; font-weight: bold; white-space: nowrap; }
     .pd-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--c-text3); margin-top: 6px; }
     .pd-seg { display: flex; background: var(--c-fill2); border-radius: 8px; padding: 2px; }
     .pd-seg button { border: none; background: transparent; color: var(--c-text3); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
     .pd-seg button.on { background: var(--c-surface); color: var(--c-text); font-weight: bold; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-    .qf-row { background: var(--c-surface); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
-    .qf-top { display: flex; align-items: center; gap: 8px; }
-    .qf-top .qf-item { flex: 1; min-width: 0; margin: 0; padding: 6px 8px; }
-    .qf-del { flex: 0 0 auto; border: none; background: var(--c-fill2); color: var(--c-muted); border-radius: 8px; width: 32px; cursor: pointer; }
-    .qf-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0 28px; font-size: 12px; color: var(--c-text3); }
-    .qf-nums input.form-control { margin: 0; padding: 6px; }
-    .qf-nums span { white-space: nowrap; }
-    .qf-nums .qf-qty { width: 46px; }
-    .qf-nums .qf-price { width: 70px; }
     .qp-total { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--c-primary-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; color: var(--c-text); }
     .qp-total b { font-size: 20px; color: var(--c-primary-text); white-space: nowrap; }
     /* 收款紀錄 */
@@ -371,22 +373,49 @@
     .inc-tag.neg { background: var(--c-danger-soft); color: var(--c-danger-text); }
     .inc-tag.dup { background: var(--c-accent-soft); color: var(--c-accent-text); font-weight: bold; }
     .inc-empty { color: var(--c-faint); font-size: 13px; text-align: center; margin: 24px 0; }
-    .pend-block { background: var(--c-surface); border: 1px solid var(--c-accent); border-radius: var(--c-r-card); margin: 0 0 12px; overflow: hidden; text-align: left; }
-    .pend-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; background: var(--c-accent-soft); color: var(--c-accent-text); font-size: 14px; }
-    .pend-head span { font-weight: bold; }
-    .pend-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--c-divider); cursor: pointer; }
-    .pend-l { flex: 1; min-width: 0; }
-    .pend-l b { font-size: 15px; }
-    .pend-l div { font-size: 12px; color: var(--c-faint); margin-top: 2px; }
-    .pend-r { text-align: right; font-weight: bold; white-space: nowrap; }
-    .pend-r span { display: block; font-size: 12px; font-weight: normal; color: var(--c-accent-text); }
-    .pend-line { color: var(--c-accent-text); font-size: 13px; font-weight: bold; margin-top: 4px; }
-    .hist-unpaid { color: var(--c-accent-text); font-size: 12px; }
+    .page-sub { font-size: 12px; color: var(--c-text3); text-align: center; margin: -6px 0 12px; }
+    .fees-add { width: 100%; border: none; background: var(--c-primary); color: #FFFFFF; border-radius: var(--c-r-btn); padding: 12px; font-size: 15px; font-weight: bold; margin-bottom: 12px; cursor: pointer; }
+    .ld-card { text-align: left; }
+    .ld-title { font-size: 17px; font-weight: bold; margin-bottom: 6px; }
+    .ld-status { font-size: 13px; color: var(--c-text3); line-height: 1.6; margin-bottom: 10px; }
+    .ld-status .u { color: var(--c-accent-text); font-weight: bold; }
+    .ld-status .p { color: var(--c-primary-text); font-weight: bold; }
+    .ld-seg { display: flex; background: var(--c-fill2); border-radius: 10px; padding: 3px; margin-bottom: 10px; }
+    .ld-seg button { flex: 1; border: none; background: transparent; padding: 7px 0; border-radius: 8px; font-size: 13px; color: var(--c-text2); cursor: pointer; }
+    .ld-seg button.on { background: var(--c-surface); color: var(--c-text); font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .ld-card .inc-nav { margin-bottom: 10px; }
+    .ld-card .inc-nav button { padding: 4px 12px; }
+    .ld-sum { display: flex; gap: 6px; margin-bottom: 10px; }
+    .ld-sum div { flex: 1; background: var(--c-fill2); border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 12px; color: var(--c-text3); }
+    .ld-sum b { display: block; font-size: 15px; color: var(--c-text); margin-top: 2px; }
+    .ld-sum .u b { color: var(--c-accent-text); }
+    .ld-list { background: var(--c-surface); border-radius: var(--c-r-card); }
+    #fees-list { border: 1px solid var(--c-line); padding: 0 12px; }
+    .ld-row { display: flex; align-items: center; gap: 8px; padding: 9px 2px; border-top: 1px solid var(--c-divider); font-size: 14px; cursor: pointer; }
+    .ld-list .ld-row:first-child { border-top: none; }
+    .ld-row.future { opacity: .6; }
+    .ld-d { width: 40px; flex: 0 0 auto; color: var(--c-text3); font-size: 12px; }
+    .ld-m { flex: 1; min-width: 0; }
+    .ld-m small { display: block; font-size: 11px; color: var(--c-faint); }
+    .ld-k { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-right: 4px; vertical-align: 1px; white-space: nowrap; }
+    .ld-k.t { background: var(--c-primary-soft); color: var(--c-primary-text); }
+    .ld-k.m { background: var(--c-group-soft); color: var(--c-group-text); }
+    .ld-k.r { background: var(--c-gold-soft); color: var(--c-gold-text); }
+    .ld-k.o { background: var(--c-fill2); color: var(--c-text2); }
+    .ld-k.d { background: transparent; color: var(--c-text3); border: 1px dashed var(--c-line); margin: 0 0 0 4px; }
+    .ld-r { text-align: right; white-space: nowrap; font-weight: bold; }
+    .ld-r span { display: block; font-size: 11px; font-weight: bold; }
+    .ld-r .p { color: var(--c-primary-text); } .ld-r .u { color: var(--c-accent-text); } .ld-r .f { color: var(--c-faint); }
+    .ld-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .ld-btns button { flex: 1; }
+    .ld-b1, .ld-b2 { border-radius: var(--c-r-btn); padding: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    .ld-b1 { border: 1px solid var(--c-primary); background: var(--c-surface); color: var(--c-primary-text); }
+    .ld-b2 { border: none; background: var(--c-primary); color: #FFFFFF; }
+    .ld-wide { width: 100%; margin-top: 8px; }
     .env-pending { border: 1px solid var(--c-accent); border-radius: 8px; margin: 0 0 10px; overflow: hidden; }
     .env-pending-head { background: var(--c-accent-soft); color: var(--c-accent-text); font-size: 13px; font-weight: bold; padding: 6px 10px; }
     .env-pend-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--c-divider); font-size: 13px; cursor: pointer; }
     .env-pend-row small { color: var(--c-faint); margin-left: 6px; }
-    .cl-info { font-size: 15px; line-height: 1.7; background: var(--c-fill2); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
     .pm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .pm-label { font-size: 13px; color: var(--c-text3); white-space: nowrap; }
     .pm-select { flex: 1; min-width: 150px; padding: 6px; margin: 0; font-size: 14px; }
@@ -999,7 +1028,7 @@
     <button class="sb-item" data-page="calendar-page" onclick="showPage('calendar-page')">📅 月曆與點名</button>
     <button class="sb-item" data-page="manage-page" onclick="showPage('manage-page')">👥 學生名單</button>
     <button class="sb-item" data-page="salary-page" onclick="showPage('salary-page')">📊 每月結算</button>
-    <button class="sb-item" data-page="income-page" onclick="openIncomePage()">💰 收款紀錄</button>
+    <button class="sb-item" data-page="fees-page" onclick="openFeesPage()">🧾 其他費用</button>
     <button class="sb-item" data-page="todo-page" onclick="showPage('todo-page')">📝 待辦事項</button>
     <button class="sb-item" data-page="unmarked-page" onclick="openUnmarkedPage()">🔍 未點名檢查</button>
     <button class="sb-item rental-feature" data-page="rental-page" onclick="openRentalPage()">🔑 琴房租借</button>
@@ -1032,7 +1061,7 @@
     <button class="button" onclick="showPage('manage-page')">⚙️ 學生名單管理</button>
     <button class="button" onclick="showPage('salary-page')">📊 每月學費自動結算</button>
     <button class="button" onclick="showPage('manage-page')">💳 繳費管理</button>
-    <button class="button" onclick="openIncomePage()">💰 收款紀錄</button>
+    <button class="button" onclick="openFeesPage()">🧾 其他費用</button>
     <button class="button" onclick="showPage('todo-page')">📝 待辦事項</button>
     <button class="button" onclick="openInventoryPage()">📦 進銷存管理</button>
     <button class="button" onclick="openUnmarkedPage()">🔍 未點名檢查</button>
@@ -1098,7 +1127,7 @@
   <div id="more-page" style="display: none;">
     <h2 style="font-weight: 300;" class="mobile-only">⚙️ 更多</h2>
     <h2 style="font-weight: 300;" class="desktop-only">⚙️ 設定與備份</h2>
-    <button class="small-btn mobile-only" style="width:90%; margin:0 auto 15px auto; display:block; padding:10px; background-color:var(--c-primary); color:white;" onclick="openIncomePage()">💰 收款紀錄</button>
+    <button class="small-btn mobile-only" style="width:90%; margin:0 auto 15px auto; display:block; padding:10px; background-color:var(--c-primary); color:white;" onclick="openFeesPage()">🧾 其他費用</button>
     <button class="small-btn mobile-only" style="width:90%; margin:0 auto 15px auto; display:block; padding:10px; background-color:var(--c-accent); color:white;" onclick="openInventoryPage()">📦 進銷存管理</button>
     <button class="small-btn mobile-only rental-feature" style="width:90%; margin:0 auto 15px auto; padding:10px; background-color:var(--c-gold); color:white;" onclick="openRentalPage()">🔑 琴房租借</button>
     <button class="small-btn mobile-only" style="width:90%; margin:0 auto 15px auto; display:block; padding:10px; background-color:var(--c-accent); color:white;" onclick="openExpensePage()">💸 支出紀錄</button>
@@ -1174,7 +1203,7 @@
         <label><input type="radio" name="rental-paymode" value="prepaid" onclick="updateRentalPayInfo()"> 扣預繳時數</label>
       </div></div>
       <div id="rental-single-group">
-        <div class="form-group"><label>金額 (元)</label><input type="number" id="rental-amount" class="form-control" min="0" placeholder="例如：500"></div>
+        <div class="form-group"><label>售價（元）</label><input type="number" id="rental-amount" class="form-control" min="0" placeholder="例如：500"></div>
         <div class="form-group">
           <label style="display:flex; align-items:center; gap:6px; font-weight:normal;"><input type="checkbox" id="rental-paid" style="width:auto;" onchange="document.getElementById('rental-paid-date-wrap').style.display = this.checked ? 'block' : 'none'"> 已經收到錢了</label>
           <div id="rental-paid-date-wrap" style="display:none; margin-top:6px;"><label style="font-weight:normal; font-size:13px;">收款日期（算在這個月的收入）</label><input type="date" id="rental-paid-date" class="form-control"></div>
@@ -1234,6 +1263,10 @@
       <p style="font-size:12px; color:var(--c-muted); margin:4px 0 8px 0; line-height:1.5;">新增待辦時可以選類別，待辦頁面可以依類別篩選。</p>
       <div id="settings-todo-categories"></div>
       <button class="small-btn" style="width:100%; padding:8px; margin-top:6px; background-color:var(--c-sand); color:var(--c-text);" onclick="addSettingsTodoCategory()">＋ 新增類別</button>
+      <label style="font-weight:bold; font-size:14px; display:block; margin-top:16px;">其他費用類別</label>
+      <p style="font-size:12px; color:var(--c-muted); margin:4px 0 8px 0; line-height:1.5;">固定：琴房租借、教材、其他。勾「需登記進貨」的類別會記進貨、扣庫存。</p>
+      <div id="settings-fee-cats"></div>
+      <button class="small-btn" style="width:100%; padding:8px; margin-top:6px; background-color:var(--c-sand); color:var(--c-text);" onclick="addSettingsFeeCat()">＋ 新增類別</button>
       <button class="button" style="width:100%; margin:14px 0 0 0;" onclick="saveSettingsModal()">💾 儲存</button>
       <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeSettingsModal()">取消</button>
     </div>
@@ -1950,7 +1983,7 @@
       <div id="salary-legacy-reschedule-status" style="display:none; font-size:13px; line-height:1.5; padding:8px 10px; border-radius:6px; text-align:left; margin-top:6px; background-color:var(--c-blue-soft); color:var(--c-blue-text); cursor:pointer;" onclick="openLegacyRescheduleModal()"></div>
       <div class="card" style="margin-top: 20px;">
         <div class="pay-history-row"><span>教學收入</span><span id="revenue-teaching">NT$ 0</span></div>
-        <div class="pay-history-row"><span>額外收入</span><span id="revenue-extra">NT$ 0</span></div>
+        <div class="pay-history-row"><span>其他費用收入</span><span id="revenue-extra">NT$ 0</span></div>
         <div class="pay-history-row rental-feature"><span>琴房租借收入</span><span id="revenue-rental">NT$ 0</span></div>
         <div class="pay-history-row"><span>支出</span><span id="revenue-expense" style="color:var(--c-accent-text);">−NT$ 0</span></div>
         <div class="pay-history-row" style="border-bottom:none;"><span>呆帳</span><span id="revenue-baddebt" style="color:var(--c-accent-text);">−NT$ 0</span></div>
@@ -1963,6 +1996,7 @@
         <button class="small-btn" style="flex:1; padding:10px; background-color:var(--c-accent); color:white;" onclick="openExpensePage(document.getElementById('salary-month-picker').value)">💸 支出紀錄</button>
         <button class="small-btn" style="flex:1; padding:10px; background-color:var(--c-primary); color:white;" onclick="generateMonthlyReportPDF()">📄 產出收支總表</button>
       </div>
+      <button class="small-btn" style="width:100%; margin-top:8px; padding:10px; background-color:var(--c-sand); color:var(--c-text);" onclick="openIncomePage(document.getElementById('salary-month-picker').value)">📋 收款紀錄表</button>
       <p style="font-size:12px; color:var(--c-muted); text-align:left; line-height:1.5; margin-top:8px;">📄 產出收支總表後會進入列印畫面：<b>電腦</b>在「目的地」選「另存為 PDF」；<b>手機</b>在列印畫面點「分享」，再選「儲存到檔案」，就會存成 PDF。</p>
       <p style="font-size:12px; color:var(--c-muted); text-align:left; line-height:1.5;">💡 教學收入是依照月曆上打勾 ✅ 出席（含缺席收費、補課、臨時課）的紀錄自動計算的，金額有誤請直接到月曆修改那堂課的狀態。教材以現金進出計算：賣出時以售價算收入，進貨在買進那個月算支出。</p>
     </div>
@@ -1974,30 +2008,32 @@
     <div class="inv-head"><h3>📊 目前庫存</h3><button type="button" class="small-btn" onclick="openItemSettings()">📋 品項設定</button></div>
     <div id="inventory-stock-overview" style="width:90%; margin:0 auto;"></div>
 
-    <div style="display:flex; gap:6px; width:90%; margin:20px auto 12px auto;">
-      <button class="small-btn inventory-subtab-btn" data-subtab="sale" onclick="showInventorySubtab('sale')" style="flex:1; padding:8px; background-color:var(--c-primary); color:white;">💰 銷售</button>
-      <button class="small-btn inventory-subtab-btn" data-subtab="purchase" onclick="showInventorySubtab('purchase')" style="flex:1; padding:8px; background-color:var(--c-sand); color:var(--c-text);">📦 進貨</button>
-    </div>
+    <p class="mi-note" style="width:90%; margin:4px auto 0; text-align:left;">賣給學生的教材、樂器，請到「🧾 其他費用」記，會自動扣這裡的庫存。</p>
 
-
-    <div id="inventory-subtab-purchase" style="width:90%; margin:0 auto; display:none;">
+    <div id="inventory-subtab-purchase" style="width:90%; margin:16px auto 0;">
       <button class="small-btn inv-add-btn" style="background-color:var(--c-primary);" onclick="openPurchaseBatchModal()">➕ 新增進貨</button>
       <h4 style="font-size: 14px; text-align: left; padding-left: 5px; color:var(--c-muted);">進貨紀錄</h4>
       <div id="purchase-list"></div>
     </div>
 
-    <div id="inventory-subtab-sale" style="width:90%; margin:0 auto;">
-      <button class="small-btn inv-add-btn" style="background-color:var(--c-accent);" onclick="openSaleBatchModal({})">➕ 新增銷售</button>
-      <div id="inv-pending"></div>
-      <h4 style="font-size: 14px; text-align: left; padding-left: 5px; color:var(--c-muted);">銷售紀錄</h4>
-      <div id="sale-list"></div>
+  </div>
+
+  <div id="fees-page" style="display: none;">
+    <h2 style="font-weight: 300;">🧾 其他費用</h2>
+    <div class="inc-wrap">
+      <p class="page-sub">學費以外的費用：琴房租借、教材、樂器、伴奏等</p>
+      <button type="button" class="fees-add" onclick="openFeeCatPicker({})">＋ 新增</button>
+      <div class="inc-nav" id="fees-nav"><button type="button" onclick="shiftFeesMonth(-1)" aria-label="上個月">‹</button><div id="fees-month"></div><button type="button" onclick="shiftFeesMonth(1)" aria-label="下個月">›</button></div>
+      <div class="inc-chips" id="fees-chips"></div>
+      <div id="fees-summary" class="ld-sum"></div>
+      <div id="fees-list" class="ld-list"></div>
     </div>
   </div>
 
   <div id="income-page" style="display: none;">
-    <h2 style="font-weight: 300;">💰 收款紀錄</h2>
+    <h2 style="font-weight: 300;">📋 收款紀錄表</h2>
     <div class="inc-wrap">
-      <div id="inc-pending"></div>
+      <p class="page-sub">依收款日列出每一筆收到的錢，含學費</p>
       <div class="inc-nav" id="inc-nav"><button type="button" onclick="shiftIncomeMonth(-1)" aria-label="上個月">‹</button><div id="inc-month"></div><button type="button" onclick="shiftIncomeMonth(1)" aria-label="下個月">›</button></div>
       <div id="inc-summary" class="inc-summary"></div>
       <div class="inc-tools">
@@ -2145,20 +2181,6 @@
     </div>
   </div>
 
-  <div id="sale-batch-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 10000; align-items: center; justify-content: center;">
-    <div class="modal-content" style="text-align: left;">
-      <h3>💰 新增銷售</h3>
-      <div class="form-group"><label>日期</label><input type="date" id="sb-date" class="form-control"></div>
-      <div id="sb-rows"></div>
-      <button type="button" class="small-btn bt-add" onclick="addSaleBatchRow(true)">＋ 再加一項</button>
-      <div class="bt-total"><span id="sb-count"></span><b id="sb-total"></b></div>
-      <div class="form-group" style="margin-bottom:8px;"><input type="text" id="sb-note" class="form-control" placeholder="備註（選填，每一項都會記上）"></div>
-      <button class="button" id="sb-submit" style="width:100%; margin:6px 0 0 0; background-color:var(--c-accent);" onclick="submitSaleBatch()">確定新增</button>
-      <p style="font-size:12px; color:var(--c-muted); margin:10px 0 0 0; line-height:1.6;">💡 選到庫存裡的品項，成本會自動從最早一批還有剩的進貨抓；利潤（售價－成本）在收款時算進收入。</p>
-      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeSaleBatchModal()">取消</button>
-    </div>
-  </div>
-
   <div id="purchase-batch-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 10000; align-items: center; justify-content: center;">
     <div class="modal-content" style="text-align: left;">
       <h3>📦 新增進貨</h3>
@@ -2186,39 +2208,53 @@
     </div>
   </div>
 
-  <div id="edit-sale-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 9999; align-items: center; justify-content: center;">
+  <div id="fee-cat-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 10002; align-items: center; justify-content: center;">
     <div class="modal-content" style="text-align: left;">
-      <h3>✏️ 編輯銷售</h3>
-      <p id="es-mode-note" style="font-size:12px; color:var(--c-muted); margin-top:0;"></p>
-      <div class="form-group" id="es-inv-item-wrap"><label>品項</label><select id="es-inv-item" class="form-control" onchange="updateEditSalePreview()"></select></div>
-      <div class="form-group" id="es-other-item-wrap"><label>品項名稱</label><input type="text" id="es-other-item" class="form-control"></div>
-      <div class="form-group">
-        <label>買家（打名字搜尋學生，也可以直接輸入名字）</label>
-        <input type="text" id="es-buyer" class="form-control" autocomplete="off" oninput="onEditSaleBuyerInput()">
-        <input type="hidden" id="es-buyer-id">
-        <div id="es-buyer-chips" class="name-chips"></div>
-        <div id="es-buyer-who" class="who-box" style="display:none;"></div>
+      <h3>＋ 新增其他費用</h3>
+      <p id="fee-cat-who" class="mi-note" style="margin-top:0;"></p>
+      <div id="fee-cat-grid" class="fee-cat-grid"></div>
+      <div id="fee-newcat" class="fee-newcat" style="display:none;">
+        <div class="form-group"><label>類別名稱</label><input type="text" id="fee-newcat-name" class="form-control" placeholder="例如：比賽報名費"></div>
+        <label class="es-paid-line"><input type="checkbox" id="fee-newcat-stock" class="qp-cb"><span>需登記進貨（會記進貨、扣庫存）</span></label>
+        <button class="button" style="width:100%; margin:12px 0 0 0;" onclick="submitNewFeeCat()">確定</button>
       </div>
-      <div class="form-group"><label>日期</label><input type="date" id="es-date" class="form-control"></div>
-      <div class="form-group es-paid-box"><label class="es-paid-line"><input type="checkbox" id="es-paid" class="qp-cb" onchange="onEsPaidChange()"><span>已收款</span></label><div id="es-paid-date-wrap"><label>收款日期</label><input type="date" id="es-paid-date" class="form-control"></div></div>
-      <div class="form-group"><label>數量</label><input type="number" id="es-quantity" class="form-control" min="1" step="1" oninput="updateEditSalePreview()"></div>
-      <p id="es-preview" style="font-size:13px; margin:-8px 0 12px 0;"></p>
-      <div class="form-group" id="es-cost-wrap"><label>成本（元）</label><input type="number" id="es-cost" class="form-control" min="0" step="1"></div>
-      <div class="form-group"><label>這筆總售價（元）</label><input type="number" id="es-price" class="form-control" min="0" step="1"></div>
-      <div class="form-group"><label>備註（選填）</label><input type="text" id="es-note" class="form-control"></div>
-      <button class="button" style="width:100%; margin:10px 0 0 0; background-color:var(--c-accent);" onclick="submitEditSale()">💾 儲存</button>
-      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeEditSaleModal()">取消</button>
+      <button class="button btn-secondary" style="width:100%; margin:12px 0 0 0;" onclick="closeFeeCatPicker()">取消</button>
     </div>
   </div>
 
-  <div id="collect-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 10002; align-items: center; justify-content: center;">
+  <div id="fee-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--c-overlay); z-index: 10003; align-items: center; justify-content: center;">
     <div class="modal-content" style="text-align: left;">
-      <h3>📌 收款</h3>
-      <div id="cl-info" class="cl-info"></div>
-      <div class="form-group"><label>收款日期</label><input type="date" id="cl-date" class="form-control"></div>
-      <button class="button" style="width:100%; margin:6px 0 0 0;" onclick="submitCollect()">確定收款</button>
-      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="editFromCollect()">✏️ 編輯這筆</button>
-      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeCollectModal()">取消</button>
+      <h3><span id="fee-title-icon"></span> <span id="fee-title">其他費用</span></h3>
+      <div class="form-group">
+        <label>對象</label>
+        <input type="text" id="fee-buyer" class="form-control" autocomplete="off" placeholder="學生或其他人的名字" oninput="onFeeBuyerInput()">
+        <input type="hidden" id="fee-buyer-id">
+        <div id="fee-buyer-chips" class="name-chips"></div>
+        <div id="fee-buyer-hint" class="sbt-buyer-hint" style="display:none;"></div>
+      </div>
+      <div class="form-group"><label>日期</label><input type="date" id="fee-date" class="form-control" onchange="onFeeDateChange()"></div>
+      <div class="form-group">
+        <label>品名</label>
+        <div class="bt-item-line"><input type="text" id="fee-name" class="form-control" autocomplete="off" oninput="onFeeNameInput()"><button type="button" class="bt-scan" id="fee-scan-btn" onclick="startScan('fee')">📷 掃描</button></div>
+        <div id="fee-name-chips" class="name-chips"></div>
+      </div>
+      <label class="es-paid-line fee-pass-line" id="fee-pass-wrap"><input type="checkbox" id="fee-pass" class="qp-cb" onchange="refreshFeeForm()"><span>代付（照原價轉給學生，不算收入）</span></label>
+      <div class="fee-nums">
+        <div class="form-group" id="fee-qty-wrap"><label>數量</label><input type="number" id="fee-qty" class="form-control" value="1" min="1" step="1" inputmode="numeric" oninput="refreshFeeForm()"></div>
+        <div class="form-group" id="fee-cost-wrap"><label id="fee-cost-label">成本</label><input type="number" id="fee-cost" class="form-control" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshFeeForm()"></div>
+        <div class="form-group"><label id="fee-price-label">售價</label><input type="number" id="fee-price" class="form-control" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshFeeForm()"></div>
+      </div>
+      <div id="fee-pd-price-row"></div>
+      <div id="fee-pd-cost-row"></div>
+      <div id="fee-status" class="bt-status" style="display:none;"></div>
+      <div class="form-group" style="margin-top:12px;"><label>備註</label><input type="text" id="fee-note" class="form-control" placeholder="選填"></div>
+      <div id="fee-paid-box">
+        <label class="es-paid-line"><input type="checkbox" id="fee-paid" class="qp-cb" onchange="refreshFeeForm()"><span>已收款</span><span id="fee-paid-state" class="sb-state u">未收款</span></label>
+        <div id="fee-paid-date-wrap" class="form-group" style="display:none; margin-top:8px;"><label>收款日期</label><input type="date" id="fee-paid-date" class="form-control" onchange="this.dataset.manual = '1'"></div>
+      </div>
+      <button class="button" id="fee-submit" style="width:100%; margin:12px 0 0 0;" onclick="submitFeeForm()">記為未收款</button>
+      <button class="button btn-secondary" id="fee-delete" style="width:100%; margin:10px 0 0 0; color:var(--c-danger-text);" onclick="deleteFeeFromForm()">刪除這筆</button>
+      <button class="button btn-secondary" style="width:100%; margin:10px 0 0 0;" onclick="closeFeeForm()">取消</button>
     </div>
   </div>
 
@@ -2241,7 +2277,7 @@
         <div class="ie-code-add"><input type="text" id="ie-code-input" class="form-control" inputmode="numeric" placeholder="輸入條碼" onkeydown="if (event.key === 'Enter') addIeCode()"><button type="button" class="ie-add" onclick="addIeCode()">加入</button><button type="button" class="bt-scan" onclick="scanIeCode()">📷 掃描</button></div>
       </div>
       <div class="ie-prices">
-        <div class="form-group"><label>預設進價（元）</label><input type="number" id="ie-cost" class="form-control" min="0" step="1" inputmode="numeric"></div>
+        <div class="form-group"><label>預設成本（元）</label><input type="number" id="ie-cost" class="form-control" min="0" step="1" inputmode="numeric"></div>
         <div class="form-group"><label>預設售價（元）</label><input type="number" id="ie-price" class="form-control" min="0" step="1" inputmode="numeric"></div>
       </div>
       <p class="mi-note">沒填的話，帶入上次的價格。</p>
@@ -2324,12 +2360,11 @@
           <div id="qp-amount-hint" class="pay-pair-hint"></div>
           <input type="text" id="qp-note" class="form-control" style="padding:5px; margin:0;" placeholder="備註（選填，例如：繳4堂、9月份月費）">
         </div>
-        <label class="qp-toggle" id="qp-fee-toggle"><input type="checkbox" class="qp-cb" id="qp-fees-on" onchange="onQpSectionToggle()"><span>📚 雜費</span><small id="qp-pend-count"></small></label>
+        <label class="qp-toggle" id="qp-fee-toggle"><input type="checkbox" class="qp-cb" id="qp-fees-on" onchange="onQpSectionToggle()"><span>🧾 其他費用</span><small id="qp-pend-count"></small></label>
         <div class="qp-box qp-fee-box" id="qp-fee-box" style="display:none;">
           <div class="qp-fee-hint">勾選＝本次收款，沒勾＝未收款</div>
           <div id="qp-pending"></div>
-          <div id="qp-fees"></div>
-          <div class="qp-fee-btns"><button type="button" onclick="addQpFeeRow(true)">＋ 加一項</button><button type="button" onclick="startScan('qp')">📷 掃描</button></div>
+          <div class="qp-fee-btns"><button type="button" onclick="openFeeCatPicker({ studentId: qpStudentId, fromQp: true, date: document.getElementById('qp-date').value })">＋ 新增其他費用</button></div>
         </div>
         <div id="qp-total" class="qp-total" style="display:none;"></div>
         <button type="button" id="qp-notice-btn" class="qp-notice-btn" onclick="copyPayNotice()">📋 複製繳費通知</button>
@@ -3554,6 +3589,8 @@
       renderSettingsLocationRows();
       settingsDraftTodoCategories = getTodoCategories().slice();
       renderSettingsTodoCategories();
+      settingsDraftFeeCats = customFeeCats().map(c => ({ name: c.name, stock: !!c.stock }));
+      renderSettingsFeeCats();
       document.getElementById('settings-modal').style.display = 'flex';
     }
     function closeSettingsModal() { document.getElementById('settings-modal').style.display = 'none'; }
@@ -3600,7 +3637,10 @@
         locations.push({ name: l.name, abbr: l.abbr, rentable: !!l.rentable });
       }
       // 只換掉這個視窗管的欄位，其他設定（例如待辦類別）保留
-      appSettings = Object.assign({}, appSettings, { studioName: document.getElementById('settings-studio-name').value.trim(), payNoticeEnd: document.getElementById('settings-pay-notice-end').value.trim(), locations: locations, todoCategories: cats });
+      readSettingsFeeCats();
+      let feeSeen = new Set(['教材', '其他', FEE_RENTAL]);
+      let feeCats = settingsDraftFeeCats.filter(c => c.name && !feeSeen.has(c.name) && (feeSeen.add(c.name), true));
+      appSettings = Object.assign({}, appSettings, { studioName: document.getElementById('settings-studio-name').value.trim(), payNoticeEnd: document.getElementById('settings-pay-notice-end').value.trim(), locations: locations, todoCategories: cats, feeCats: feeCats });
       saveSettingsToMemory();
       applySettingsToUI();
       closeSettingsModal();
@@ -4150,6 +4190,7 @@
       if (document.getElementById('unmarked-page').style.display === 'block') renderUnmarkedPage();
       if (document.getElementById('expense-page').style.display === 'block') renderExpensePage();
       if (document.getElementById('income-page').style.display === 'block') renderIncomePage();
+      if (document.getElementById('fees-page').style.display === 'block') renderFeesPage();
       if (document.getElementById('rental-page').style.display === 'block') renderRentalPage();
       if (calendar) calendar.refetchEvents();
       updateMainMenuBadge();
@@ -4158,7 +4199,7 @@
 
     // 底部分頁列的燈號要跟目前顯示的頁面對起來；不在對照表裡的頁面（例如待辦事項）就先不亮任何一個分頁
     function updateBottomTabHighlight(pageId) {
-      const tabMap = { 'main-menu': 'home', 'dashboard-page': 'home', 'todo-page': 'home', 'manage-page': 'students', 'student-detail-page': 'students', 'calendar-page': 'calendar', 'salary-page': 'salary', 'more-page': 'more', 'inventory-page': 'more', 'expense-page': 'more', 'income-page': 'more', 'unmarked-page': 'more', 'rental-page': 'more' };
+      const tabMap = { 'main-menu': 'home', 'dashboard-page': 'home', 'todo-page': 'home', 'manage-page': 'students', 'student-detail-page': 'students', 'calendar-page': 'calendar', 'salary-page': 'salary', 'more-page': 'more', 'inventory-page': 'more', 'expense-page': 'more', 'income-page': 'salary', 'fees-page': 'more', 'unmarked-page': 'more', 'rental-page': 'more' };
       let activeTab = tabMap[pageId] || null;
       document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === activeTab);
@@ -4185,13 +4226,14 @@
     function showPage(pageId) {
       // 電腦版改用首頁總覽，不再顯示舊的按鈕主選單
       if (pageId === 'main-menu' && document.body.classList.contains('desktop-layout')) pageId = 'dashboard-page';
-      const pages = ['rental-page', 'main-menu', 'dashboard-page', 'calendar-page', 'manage-page', 'student-detail-page', 'salary-page', 'inventory-page', 'expense-page', 'income-page', 'unmarked-page', 'todo-page', 'more-page'];
+      const pages = ['rental-page', 'main-menu', 'dashboard-page', 'calendar-page', 'manage-page', 'student-detail-page', 'salary-page', 'inventory-page', 'expense-page', 'income-page', 'fees-page', 'unmarked-page', 'todo-page', 'more-page'];
       pages.forEach(p => document.getElementById(p).style.display = 'none');
       updateBottomTabHighlight(pageId);
       updateSidebarHighlight(pageId);
       
       if(pageId === 'dashboard-page') { renderDashboard(); }
       if(pageId === 'income-page') renderIncomePage();
+      if(pageId === 'fees-page') renderFeesPage();
       if(pageId === 'expense-page') {
         let picker = document.getElementById('expense-month-picker');
         if (!picker.value) picker.value = getCurrentMonthStr();
@@ -5404,7 +5446,7 @@
       modalBalanceStudentId = studentId || null;
       if (!studentId) { el.style.display = 'none'; return; }
       // 只在要收錢的時候顯示一行（尚欠幾堂、未收款）；預繳還有剩、已結清就不顯示。詳細的在「登記繳費」裡
-      let balance = getStudentBalance(studentId), pend = pendingSalesOf(studentId), parts = [];
+      let balance = getStudentBalance(studentId), pend = pendingFeesOf(studentId), parts = [];
       if (balance > 0) parts.push('尚欠 ' + balance + ' 堂');
       if (pend.length) parts.push(pendingLineText(pend));
       if (!parts.length) { el.innerHTML = ''; el.style.display = 'none'; return; }
@@ -5812,24 +5854,13 @@
     function openInventoryPage() {
       renderInventoryStockOverview();
       renderPurchaseList();
-      renderSaleList();
-      showInventorySubtab('sale');
       showPage('inventory-page');
-    }
-
-    function showInventorySubtab(tab) {
-      ['purchase', 'sale'].forEach(t => {
-        document.getElementById('inventory-subtab-' + t).style.display = (t === tab) ? 'block' : 'none';
-        let btn = document.querySelector('.inventory-subtab-btn[data-subtab="' + t + '"]');
-        btn.style.backgroundColor = (t === tab) ? 'var(--c-primary)' : 'var(--c-sand)';
-        btn.style.color = (t === tab) ? 'white' : 'var(--c-text)';
-      });
     }
 
     function getAllItemNames() {
       let names = new Set();
       materialPurchases.forEach(p => names.add(p.itemName));
-      materialSales.forEach(s => { if (s.fromInventory !== false) names.add(s.itemName); }); // 「其他」模式賣的東西不是庫存品項，不該出現在庫存總覽裡
+      materialSales.forEach(s => { if (s.fromInventory !== false && !s.passThrough) names.add(s.itemName); }); // 不需登記進貨的、代付的不是庫存品項
       matItems().forEach(x => { if (x && x.name) names.add(x.name); }); // 品項設定裡先建好、還沒進過貨的
       return Array.from(names).sort();
     }
@@ -5846,8 +5877,8 @@
         ? '<p style="color:var(--c-faint); font-size:13px;">尚無任何進貨或銷售紀錄。</p>'
         : names.map(name => {
             let stock = getItemStock(name);
-            let color = stock <= 0 ? 'var(--c-rose-text)' : 'var(--c-primary-text)';
-            return `<div class="pay-history-row inv-stock-row" onclick="openItemEdit(this.dataset.name)" data-name="${escHTML(name)}"><span>${escHTML(name)}</span><span style="font-weight:bold; color:${color};">${stock}${stock <= 0 ? ' ⚠️缺貨' : ''}</span></div>`;
+            let color = stock <= 0 ? 'var(--c-faint)' : 'var(--c-primary-text)';
+            return `<div class="pay-history-row inv-stock-row" onclick="openItemEdit(this.dataset.name)" data-name="${escHTML(name)}"><span>${escHTML(name)}</span><span style="font-weight:bold; color:${color};">${stock}</span></div>`;
           }).join('');
       document.getElementById('inventory-stock-overview').innerHTML = html;
     }
@@ -5865,22 +5896,6 @@
             <div style="font-size:13px; color:var(--c-text3); margin-top:4px; text-align:left;">${p.date} ・ 數量 ${p.quantity}（剩 ${p.remaining}）・ 每件成本 ${p.costPerUnit} 元${p.note ? '<br>備註：' + p.note : ''}</div>
           </div>`).join('');
       document.getElementById('purchase-list').innerHTML = html;
-    }
-
-    function renderSaleList() {
-      let sorted = [...materialSales].sort((a, b) => b.date.localeCompare(a.date));
-      let html = sorted.length === 0
-        ? '<p style="color:var(--c-faint); font-size:13px;">尚無銷售紀錄。</p>'
-        : sorted.map(s => `
-          <div class="pay-history-row" style="align-items:flex-start; flex-direction:column; padding:10px 0;">
-            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-              <span style="font-weight:bold;">${escHTML(s.itemName)}${s.unpaid ? ' <span class="hist-unpaid">未收款</span>' : ''}</span>
-              <span style="white-space:nowrap;">${s.unpaid ? `<button class="small-btn" style="padding:2px 8px; font-size:11px; background-color:var(--c-primary); color:white;" onclick="openCollectModal('${s.id}')">收款</button>` : ''}<button class="small-btn" style="padding:2px 8px; font-size:11px; background-color:var(--c-sand); color:var(--c-text);" onclick="openEditSaleModal('${s.id}')">編輯</button><button class="small-btn del-btn" style="padding:2px 8px; font-size:11px;" onclick="deleteSale('${s.id}')">刪除</button></span>
-            </div>
-            <div style="font-size:13px; color:var(--c-text3); margin-top:4px; text-align:left;">${s.date} ・ 買家 ${escHTML(s.buyerName || '')} ・ 數量 ${s.quantity}${s.paidDate && !s.unpaid ? ' ・ ' + reminderMD(s.paidDate) + ' 收款' : ''}<br>售價 ${s.salePrice} 元 − 成本 ${s.totalCost} 元 ＝ 利潤 <span style="color:${s.profit >= 0 ? 'var(--c-primary-text)' : 'var(--c-rose-text)'};">${s.profit} 元</span>${s.note ? '<br>備註：' + s.note : ''}</div>
-          </div>`).join('');
-      document.getElementById('sale-list').innerHTML = html;
-      document.getElementById('inv-pending').innerHTML = pendingBlockHTML(allPendingSales());
     }
 
     async function deletePurchase(id) {
@@ -5961,238 +5976,51 @@
       let rows = container.querySelectorAll('.bt-row');
       rows.forEach((r, i) => { r.querySelector('.bt-row-no').innerText = '第 ' + (i + 1) + ' 項'; r.querySelector('.bt-del').style.visibility = rows.length > 1 ? 'visible' : 'hidden'; });
     }
-    function removeBatchRow(btn, kind) {
+    function removeBatchRow(btn) {
       let row = btRowOf(btn);
       if (row) row.remove();
-      if (kind === 'sale') refreshSaleBatch(); else refreshPurchaseBatch();
+      refreshPurchaseBatch();
     }
 
-    // ---------- 銷售 ----------
-    let saleBatchCtx = {};
-    function openSaleBatchModal(o) {
-      saleBatchCtx = o || {};
-      document.getElementById('sb-date').value = saleBatchCtx.date || formatDate(new Date());
-      document.getElementById('sb-note').value = '';
-      document.getElementById('sb-rows').innerHTML = '';
-      addSaleBatchRow(false);
-      let first = document.querySelector('#sb-rows .bt-row');
-      if (saleBatchCtx.buyerName) { first.querySelector('.sbt-buyer').value = saleBatchCtx.buyerName; first.querySelector('.sbt-buyer-id').value = saleBatchCtx.buyerId || ''; }
-      refreshSaleBatch();
-      lockBodyScroll();
-      document.getElementById('sale-batch-modal').style.display = 'flex';
-    }
-    function closeSaleBatchModal() {
-      document.getElementById('sale-batch-modal').style.display = 'none';
-      unlockBodyScroll();
-      saleBatchCtx = {};
-    }
-    function addSaleBatchRow(focus) {
-      let box = document.getElementById('sb-rows');
-      let prev = box.querySelector('.bt-row:last-child');
-      box.insertAdjacentHTML('beforeend', `<div class="bt-row">
-        <div class="bt-row-head"><label class="sb-paid-wrap"><input type="checkbox" class="qp-cb sbt-paid" aria-label="已收款" onchange="refreshSaleBatch()"><span class="bt-row-no"></span></label><span class="sb-state u">未收款</span><button type="button" class="bt-del" onclick="removeBatchRow(this, 'sale')" aria-label="刪掉這一項">✕</button></div>
-        <div class="bt-item-line"><input type="text" class="form-control sbt-item" placeholder="品項（打字搜尋庫存，或直接輸入）" autocomplete="off" oninput="onSaleRowItemInput(this)"><button type="button" class="bt-scan" onclick="startScan('sale', this)">📷 掃描</button></div>
-        <div class="name-chips sbt-item-chips"></div>
-        <div class="bt-grid"><span>數量</span><span>單價（元）</span><span></span>
-          <input type="number" class="form-control sbt-qty" value="1" min="1" step="1" inputmode="numeric" oninput="refreshSaleBatch()">
-          <input type="number" class="form-control sbt-price" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshSaleBatch()">
-          <span class="bt-sub sbt-sub"></span></div>
-        ${pdLineHTML()}
-        <div class="bt-status sbt-status" style="display:none;"></div>
-        <div class="bt-cost sbt-cost-wrap" style="display:none;">這一項的成本 <input type="number" class="form-control sbt-cost" min="0" step="1" inputmode="numeric" placeholder="0" oninput="refreshSaleBatch()"> 元</div>
-        <div class="bt-cap">買家</div>
-        <input type="text" class="form-control bt-buyer sbt-buyer" placeholder="買家（打字搜尋學生，或直接輸入名字）" autocomplete="off" oninput="onSaleRowBuyerInput(this)">
-        <input type="hidden" class="sbt-buyer-id">
-        <div class="name-chips sbt-buyer-chips"></div>
-        <div class="sbt-buyer-hint" style="display:none;"></div>
-      </div>`);
-      let row = box.querySelector('.bt-row:last-child');
-      if (prev) { // 買家跟上一項一樣（同一個人買好幾樣不用重打；不同人再改）
-        row.querySelector('.sbt-buyer').value = prev.querySelector('.sbt-buyer').value;
-        row.querySelector('.sbt-buyer-id').value = prev.querySelector('.sbt-buyer-id').value;
-        row.querySelector('.sbt-paid').checked = prev.querySelector('.sbt-paid').checked; // 收款狀態也跟上一項一樣
-      }
-      refreshSaleBatch();
-      if (focus) row.querySelector('.sbt-item').focus();
-    }
-    // 同一張單裡，這一項上面幾項已經要賣掉的庫存數量（還沒存檔，但這一項能賣的要先扣掉）
-    function saleUsedAbove(row) {
-      let used = {};
-      for (let r of document.querySelectorAll('#sb-rows .bt-row')) {
-        if (r === row) break;
-        let name = r.querySelector('.sbt-item').value.trim(), qty = Number(r.querySelector('.sbt-qty').value);
-        if (name && qty > 0 && getAllItemNames().includes(name)) used[name] = (used[name] || 0) + qty;
-      }
-      return used;
-    }
-    function onSaleRowItemInput(input) {
-      tryResolveTypedCode(input);
-      let row = btRowOf(input);
-      let q = input.value.trim().toLowerCase();
-      let chips = row.querySelector('.sbt-item-chips');
-      if (!q) { btShowChips(chips, ''); }
-      else {
-        let used = saleUsedAbove(row);
-        let left = n => Math.max(0, Number((getItemStock(n) - (used[n] || 0)).toFixed(2)));
-        let inv = getAllItemNames().filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q)
-          .sort((a, b) => (left(a) > 0 ? 0 : 1) - (left(b) > 0 ? 0 : 1)).slice(0, 8) // 還有庫存的排前面
-          .map(n => ({ v: n, label: n + '（庫存 ' + left(n) + '）', fn: 'pickSaleRowItem' }));
-        let other = otherSaleItemNames().filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q).slice(0, 4).map(n => ({ v: n, label: n + '（其他）', fn: 'pickSaleRowItem' }));
-        btShowChips(chips, btChipsHTML(inv.concat(other)));
-      }
-      autoFillSaleRowPrice(row);
-      refreshSaleBatch();
-    }
-    function pickSaleRowItem(chip) {
-      let row = btRowOf(chip);
-      row.querySelector('.sbt-item').value = chip.dataset.v;
-      btShowChips(row.querySelector('.sbt-item-chips'), '');
-      autoFillSaleRowPrice(row);
-      refreshSaleBatch();
-    }
-    // 單價自動帶入這個品項上次賣的價格（自己改過就不再蓋掉）
-    function autoFillSaleRowPrice(row) {
-      let price = row.querySelector('.sbt-price');
-      if (price.dataset.manual === '1') return;
-      let last = itemDefaultPrice(row.querySelector('.sbt-item').value.trim());
-      price.value = last === null ? '' : last;
-    }
-    function onSaleRowBuyerInput(input) {
-      let row = btRowOf(input);
-      row.querySelector('.sbt-buyer-id').value = '';
-      let q = input.value.trim().toLowerCase();
-      let list = q ? students.filter(s => !s.endDate && s.name.toLowerCase().includes(q) && s.name.toLowerCase() !== q).slice(0, 8).map(s => ({ v: s.id, label: s.name, fn: 'pickSaleRowBuyer' })) : [];
-      btShowChips(row.querySelector('.sbt-buyer-chips'), btChipsHTML(list));
-      refreshSaleBatch();
-    }
-    function pickSaleRowBuyer(chip) {
-      let row = btRowOf(chip);
-      let s = students.find(x => x.id === chip.dataset.v);
-      if (!s) return;
-      row.querySelector('.sbt-buyer').value = s.name;
-      row.querySelector('.sbt-buyer-id').value = s.id;
-      btShowChips(row.querySelector('.sbt-buyer-chips'), '');
-      refreshSaleBatch();
-    }
-    // 買家對應到哪位學生：點選過的，或打的名字剛好是某位在學學生（同名的不算）
-    function saleRowBuyerStudent(row) {
-      let name = row.querySelector('.sbt-buyer').value.trim();
-      if (!name) return null;
-      let id = row.querySelector('.sbt-buyer-id').value;
-      let st = id && students.find(x => x.id === id);
-      if (st && st.name === name) return st;
-      let exact = students.filter(x => !x.endDate && x.name === name);
-      return exact.length === 1 ? exact[0] : null;
-    }
-    // 這一項的狀態：庫存品項（夠／不夠）、不在庫存的「其他」；usedBefore＝前面幾項已經要用掉的庫存
-    function saleRowState(row, usedBefore, prefix) {
-      prefix = prefix || 'sbt';
-      let name = row.querySelector('.' + prefix + '-item').value.trim();
-      let qty = Number(row.querySelector('.' + prefix + '-qty').value);
-      if (!name) return { kind: 'empty', qty };
-      if (!getAllItemNames().includes(name)) return { kind: 'other', name, qty };
-      let before = usedBefore[name] || 0;
-      let avail = Number((getItemStock(name) - before).toFixed(2));
-      if (qty > 0 && qty > avail + 1e-9) return { kind: 'short', name, qty, avail: Math.max(0, avail), before };
-      let cost = qty > 0 ? Number((previewInventoryCost(name, before + qty) - previewInventoryCost(name, before)).toFixed(2)) : 0;
-      return { kind: 'inv', name, qty, avail, cost, before };
-    }
-    function refreshSaleBatch() {
-      let box = document.getElementById('sb-rows');
-      btRenumber(box);
-      let used = {}, total = 0, count = 0, unpaidCount = 0;
-      box.querySelectorAll('.bt-row').forEach(row => {
-        let st = saleRowState(row, used);
-        let priceRaw = row.querySelector('.sbt-price').value;
-        let unit = btNum(priceRaw);
-        let sub = (st.qty > 0 && unit >= 0) ? Number((st.qty * unit).toFixed(2)) : null;
-        row.querySelector('.sbt-sub').innerText = sub === null ? '' : '＝ ' + btMoney(sub);
-        let paid = row.querySelector('.sbt-paid').checked;
-        let stEl = row.querySelector('.sb-state');
-        stEl.innerText = paid ? '已收款' : '未收款'; stEl.className = 'sb-state ' + (paid ? 'p' : 'u');
-        if (st.kind !== 'empty' && sub !== null) { total += sub; count++; if (!paid) unpaidCount++; }
-        updatePdLine(row, '預設售價', st.name ? itemDefaultPrice(st.name) : null, priceRaw, st.kind === 'inv' || st.kind === 'short');
-        // 未收款要對應到學生，點名視窗和登記繳費才看得到
-        let hint = row.querySelector('.sbt-buyer-hint'), buyerStu = saleRowBuyerStudent(row), buyerName = row.querySelector('.sbt-buyer').value.trim();
-        if (buyerStu) { hint.className = 'sbt-buyer-hint ok'; hint.innerText = '✓ 已對應學生：' + buyerStu.name; hint.style.display = 'block'; }
-        else if (buyerName && !paid) { hint.className = 'sbt-buyer-hint warn'; hint.innerText = '⚠️ 未對應到學生，點名視窗不會顯示'; hint.style.display = 'block'; }
-        else hint.style.display = 'none';
-        let status = row.querySelector('.sbt-status'), costWrap = row.querySelector('.sbt-cost-wrap');
-        if (st.kind === 'empty') { status.style.display = 'none'; costWrap.style.display = 'none'; return; }
-        status.style.display = 'block';
-        if (st.kind === 'inv') {
-          used[st.name] = (used[st.name] || 0) + (st.qty || 0);
-          status.className = 'bt-status sbt-status bt-ok';
-          status.innerText = '📦 庫存 ' + st.avail + (st.before ? '（上面已選 ' + st.before + ' 個）' : '') + (st.qty > 0 ? '・成本約 ' + st.cost + ' 元' : '');
-          costWrap.style.display = 'none';
-        } else if (st.kind === 'short') {
-          status.className = 'bt-status sbt-status bt-warn';
-          status.innerText = '⚠️ 庫存只剩 ' + st.avail + (st.before ? '（上面已選 ' + st.before + ' 個）' : '') + '，不夠賣 ' + st.qty + ' 個' + (st.before ? '' : '（可能忘了登記進貨）') + '。請填這一項的成本，這一項不會扣庫存。';
-          costWrap.style.display = 'flex';
-        } else {
-          status.className = 'bt-status sbt-status bt-warn';
-          status.innerText = '🆕「' + st.name + '」不在庫存裡，會記成其他銷售，不扣庫存。請填成本，沒有成本就填 0。';
-          costWrap.style.display = 'flex';
+    // ============ 🧾 其他費用：類別 ============
+    // 固定：琴房租借（用琴房租借表單）、教材（需登記進貨）、其他（不需登記進貨）
+    // 可以自己改的：appSettings.feeCats = [{ name, stock: 需登記進貨, noPass: 不能勾代付 }]，預設樂器、伴奏
+    const FEE_CATS_DEFAULT = [{ name: '樂器', stock: true }, { name: '伴奏', stock: false, noPass: true }];
+    const FEE_RENTAL = '琴房租借';
+    function customFeeCats() { return Array.isArray(appSettings.feeCats) ? appSettings.feeCats : FEE_CATS_DEFAULT; }
+    function feeCatList() { return [{ name: '教材', stock: true, fixed: true }].concat(customFeeCats().filter(c => c && c.name && c.name !== '教材' && c.name !== '其他' && c.name !== FEE_RENTAL), [{ name: '其他', stock: false, fixed: true }]); }
+    function feeCatOf(name) { return feeCatList().find(c => c.name === name) || null; }
+    // 一筆其他費用屬於哪個類別：舊紀錄沒有類別，從庫存賣的算教材、其他的算其他
+    function saleCat(m) { return m.cat || (m.fromInventory !== false ? '教材' : '其他'); }
+    const FEE_CAT_ICON = { '琴房租借': '🔑', '教材': '📚', '樂器': '🎻', '伴奏': '🎹', '其他': '➕' };
+    function feeCatIcon(name) { return FEE_CAT_ICON[name] || '🏷️'; }
+    function feeCatTag(name) { return name === FEE_RENTAL ? '琴房' : name; }
+
+    // 記一筆其他費用（存在 materialSales）。f = { id?, cat, name, qty, price(單價), cost(需登記進貨：庫存不夠時每件成本；不需登記進貨：成本總額，選填),
+    //   pass(代付), buyer, buyerId, date, note, unpaid, paidDate, payId, createdAt, dupOk }
+    // 代付：不進進貨、不扣庫存、不算收入。需登記進貨：庫存不夠就用填的成本自動補一筆進貨（日期＝這筆的日期），再照進貨批次扣（舊的先扣）。
+    function createFee(f) {
+      let cat = feeCatOf(f.cat) || { name: f.cat || '其他', stock: false };
+      let id = f.id || generateId(), qty = Number(f.qty) || 1, unit = Number(f.price) || 0;
+      let rec = { id: id, cat: cat.name, itemName: f.name, studentId: f.buyerId || null, buyerName: f.buyer || '', date: f.date, quantity: qty, salePrice: Number((qty * unit).toFixed(2)), note: f.note || '', drawnFrom: [], createdAt: f.createdAt || new Date().toISOString() };
+      if (f.pass) { rec.passThrough = true; rec.fromInventory = false; rec.totalCost = 0; }
+      else if (cat.stock) {
+        rec.fromInventory = true;
+        let short = Number((qty - getItemStock(f.name)).toFixed(2));
+        if (short > 0) { // 庫存不夠：補一筆進貨（就算是當下賣出，也是有進貨）
+          let pid = generateId();
+          materialPurchases.push({ id: pid, itemName: f.name, date: f.date, quantity: short, costPerUnit: Number(f.cost) || 0, remaining: short, note: '', createdAt: new Date().toISOString(), autoForSale: id });
+          rec.autoPurchaseIds = [pid];
         }
-      });
-      document.getElementById('sb-count').innerText = '共 ' + count + ' 項';
-      document.getElementById('sb-total').innerText = '合計 ' + btMoney(total);
-      document.getElementById('sb-submit').innerText = (count > 0 && unpaidCount === count) ? (count > 1 ? '記為未收款 ' + count + ' 筆' : '記為未收款') : (count > 1 ? '確定新增 ' + count + ' 筆' : '確定新增');
-    }
-    function submitSaleBatch() {
-      let date = document.getElementById('sb-date').value || formatDate(new Date());
-      let note = document.getElementById('sb-note').value.trim();
-      let used = {}, plan = [], problems = [];
-      document.querySelectorAll('#sb-rows .bt-row').forEach((row, i) => {
-        let st = saleRowState(row, used);
-        let priceRaw = row.querySelector('.sbt-price').value;
-        let buyer = row.querySelector('.sbt-buyer').value.trim();
-        if (st.kind === 'empty' && priceRaw === '') return; // 整列空白就略過
-        let label = '第 ' + (i + 1) + ' 項' + (st.name ? '（' + st.name + '）' : '');
-        if (st.kind === 'empty') { problems.push(label + '：還沒填品項'); return; }
-        if (!(st.qty > 0)) problems.push(label + '：數量要大於 0');
-        let unit = btNum(priceRaw);
-        if (!(unit >= 0)) problems.push(label + '：還沒填單價');
-        if (!buyer) problems.push(label + '：還沒填買家');
-        let manualCost = null;
-        if (st.kind !== 'inv') {
-          manualCost = btNum(row.querySelector('.sbt-cost').value);
-          if (!(manualCost >= 0)) problems.push(label + '：' + (st.kind === 'short' ? '庫存不夠，' : '') + '請填成本（沒有成本就填 0）');
-        } else used[st.name] = (used[st.name] || 0) + st.qty;
-        plan.push({ st, unit, buyer, buyerId: row.querySelector('.sbt-buyer-id').value || null, manualCost, paid: row.querySelector('.sbt-paid').checked, pd: pdMode(row), eff: st.name ? itemDefaultPrice(st.name) : null });
-      });
-      if (!plan.length && !problems.length) { alert('請至少填一項！'); return; }
-      if (problems.length) { alert('還有幾個地方要補：\n\n' + problems.join('\n')); return; }
-      let sum = 0, unpaidN = 0;
-      plan.forEach(p => {
-        let buyerId = p.buyerId;
-        if (buyerId) { let s = students.find(x => x.id === buyerId); if (!s || s.name !== p.buyer) buyerId = null; }
-        if (!buyerId) { let exact = students.filter(x => !x.endDate && x.name === p.buyer); if (exact.length === 1) buyerId = exact[0].id; } // 打的名字剛好是某位學生，就算他的（學費袋的書籍雜費才看得到）
-        let rec = createSaleRecord(Object.assign({}, p, { buyerId }), date, note, p.paid ? {} : { unpaid: true });
-        if (p.st.kind === 'inv' || p.st.kind === 'short') applyDefaultPrice(p.st.name, 'price', p.unit, p.pd, p.eff);
-        sum += rec.salePrice; if (!p.paid) unpaidN++;
-      });
-      saveSettingsToMemory();
-      afterInventoryChange();
-      refreshAfterPayment();
-      closeSaleBatchModal();
-      alert('✅ 已新增 ' + plan.length + ' 筆銷售，合計 ' + btMoney(sum) + '。' + (unpaidN ? '\n其中 ' + unpaidN + ' 筆記為未收款，收到錢時再收款。' : ''));
-    }
-
-    // 記一筆銷售：庫存品項照進貨批次扣成本（舊的先扣），利潤記成一筆額外收入；extra 是要多記的欄位（例如連到哪一筆學費 payId）
-    function createSaleRecord(p, date, note, extra) {
-      let salePrice = Number((p.st.qty * p.unit).toFixed(2));
-      let totalCost, drawnFrom = [];
-      if (p.st.kind === 'inv') {
-        let d = drawInventoryCost(p.st.name, p.st.qty);
-        totalCost = d ? d.totalCost : 0; drawnFrom = d ? d.drawnFrom : [];
-      } else totalCost = Number(p.manualCost) || 0;
-      let profit = Number((salePrice - totalCost).toFixed(2));
-      let unpaid = !!(extra && extra.unpaid); // 未收款：收到錢那天才記收入
-      let extraIncomeId = unpaid ? null : generateId();
-      if (!unpaid) extraIncome.push({ id: extraIncomeId, date: date, amount: profit, note: '教材銷售：' + p.st.name + (note ? '（' + note + '）' : ''), studentId: p.buyerId || null, studentName: p.buyerId ? p.buyer : null });
-      let rec = Object.assign({ id: generateId(), itemName: p.st.name, studentId: p.buyerId || null, buyerName: p.buyer, date: date, quantity: p.st.qty, totalCost: totalCost, salePrice: salePrice, profit: profit, note: note, drawnFrom: drawnFrom, fromInventory: p.st.kind !== 'other', extraIncomeId: extraIncomeId, createdAt: new Date().toISOString() }, extra || {});
+        let d = drawInventoryCost(f.name, qty);
+        rec.totalCost = d ? d.totalCost : 0; rec.drawnFrom = d ? d.drawnFrom : [];
+      } else { rec.fromInventory = false; rec.totalCost = Number(f.cost) || 0; }
+      rec.profit = Number((rec.salePrice - rec.totalCost).toFixed(2));
+      if (f.dupOk) rec.dupOk = true;
+      rec.extraIncomeId = null;
       materialSales.push(rec);
+      if (f.unpaid) rec.unpaid = true;
+      else markSalePaid(rec, f.paidDate || f.date, f.payId || null);
       return rec;
     }
     // 刪一筆銷售：扣掉的庫存加回原本那幾批、連動的額外收入一起拿掉（不問、不存檔，呼叫的地方自己處理）
@@ -6203,6 +6031,8 @@
         let batch = materialPurchases.find(p => p.id === d.purchaseId);
         if (batch) batch.remaining = Number((batch.remaining + d.qty).toFixed(2));
       });
+      // 這筆自動補的進貨：還原後沒有被別的銷售用到，就一起拿掉
+      materialPurchases = materialPurchases.filter(p => !(p.autoForSale === id && Number(p.remaining) >= Number(p.quantity) - 0.001));
       if (sale.extraIncomeId) extraIncome = extraIncome.filter(e => e.id !== sale.extraIncomeId);
       materialSales = materialSales.filter(x => x.id !== id);
     }
@@ -6213,22 +6043,47 @@
     function saleIsUnpaid(m) { return !!(m && m.unpaid); }
     function salePaidDate(m) { return m.paidDate || m.date; }
     const bySaleDate = (a, b) => (a.date + (a.createdAt || '')).localeCompare(b.date + (b.createdAt || ''));
-    function allPendingSales() { return materialSales.filter(m => m.unpaid).sort(bySaleDate); }
-    function pendingSalesOf(studentId) { return studentId ? materialSales.filter(m => m.unpaid && m.studentId === studentId).sort(bySaleDate) : []; }
-    function studentNeedsCollect(s) { return getStudentBalance(s.id) > 0 || materialSales.some(m => m.unpaid && m.studentId === s.id); }
+    // 琴房租借對應到哪位學生：租借人的名字跟某位學生完全一樣（在學的優先；同名的不算）
+    function rentalStudentId(r) {
+      let name = (r.renterName || '').trim();
+      if (!name) return null;
+      let act = students.filter(x => !x.endDate && x.name === name);
+      if (act.length === 1) return act[0].id;
+      if (act.length > 1) return null;
+      let all = students.filter(x => x.name === name);
+      return all.length === 1 ? all[0].id : null;
+    }
+    function rentalLabel(r) { return (getLocationAbbrByName(r.location) || r.location || '') + ' ' + (r.time || '') + ' ' + rentalHours(r) + ' 小時'; }
+    function rentalHours(r) { return Number(((Number(r.duration) || 0) / 60).toFixed(2)); }
+    // 單次付款、還沒收：日期到了才算未收款（還沒到的是預約）
+    function rentalIsDue(r) { return r.payMode === 'single' && !r.paid && r.date && r.date <= formatDate(new Date()); }
+    // 未收款（統一格式）：{ kind: 'sale' | 'rental', id, date, name, amount, cat, ref }
+    function pendItemOfSale(m) { return { kind: 'sale', id: m.id, date: m.date, name: saleItemLabel(m), amount: Number(m.salePrice) || 0, cat: saleCat(m), who: m.buyerName || '', sid: m.studentId || null, ref: m }; }
+    function pendItemOfRental(r) { return { kind: 'rental', id: r.id, date: r.date, name: '琴房 ' + rentalLabel(r), amount: Number(r.amount) || 0, cat: FEE_RENTAL, who: r.renterName || '', sid: rentalStudentId(r), ref: r }; }
+    const byPendDate = (a, b) => (a.date + (a.ref.createdAt || '')).localeCompare(b.date + (b.ref.createdAt || ''));
+    function pendingFeesOf(studentId) {
+      if (!studentId) return [];
+      return materialSales.filter(m => m.unpaid && m.studentId === studentId).map(pendItemOfSale)
+        .concat(rentalData.rentals.filter(r => rentalIsDue(r) && rentalStudentId(r) === studentId).map(pendItemOfRental)).sort(byPendDate);
+    }
+    function allPendingFees() { return materialSales.filter(m => m.unpaid).map(pendItemOfSale).concat(rentalData.rentals.filter(rentalIsDue).map(pendItemOfRental)).sort(byPendDate); }
+    function studentNeedsCollect(s) { return getStudentBalance(s.id) > 0 || pendingFeesOf(s.id).length > 0; }
     function saleItemLabel(m) { return m.itemName + (Number(m.quantity) !== 1 ? ' ×' + m.quantity : ''); }
     function moneyShort(n) { return '$' + Math.round(Number(n) || 0).toLocaleString(); }
     // 「1 筆未收款：拜爾鋼琴教本 $350」；三筆以上：「3 筆未收款，共 $1,700」
     function pendingLineText(list) {
       if (!list.length) return '';
-      if (list.length <= 2) return list.length + ' 筆未收款：' + list.map(m => saleItemLabel(m) + ' ' + moneyShort(m.salePrice)).join('、');
-      return list.length + ' 筆未收款，共 ' + moneyShort(list.reduce((t, m) => t + (Number(m.salePrice) || 0), 0));
+      if (list.length <= 2) return list.length + ' 筆未收款：' + list.map(p => p.name + ' ' + moneyShort(p.amount)).join('、');
+      return list.length + ' 筆未收款，共 ' + moneyShort(list.reduce((t, p) => t + (Number(p.amount) || 0), 0));
     }
+    function markRentalPaid(r, date) { r.paid = true; r.paidDate = date || formatDate(new Date()); }
+    function markRentalUnpaid(r) { r.paid = false; r.paidDate = ''; }
     // 收款：記下收款日（和一起收的那筆學費），利潤在收款日算進收入
     function markSalePaid(m, date, payId) {
       delete m.unpaid;
       if (date && date !== m.date) m.paidDate = date; else delete m.paidDate;
       if (payId) m.payId = payId; else delete m.payId;
+      if (m.passThrough) return; // 代付：不算收入
       if (!m.extraIncomeId || !extraIncome.some(e => e.id === m.extraIncomeId)) {
         m.extraIncomeId = generateId();
         extraIncome.push({ id: m.extraIncomeId, date: salePaidDate(m), amount: 0, note: '' });
@@ -6242,7 +6097,7 @@
       m.extraIncomeId = null;
     }
 
-    // ============ 品項設定：條碼、預設進價、預設售價 ============
+    // ============ 品項設定：條碼、預設成本、預設售價 ============
     // 存在 appSettings.matItems：[{ name, codes: [條碼...], cost, price }]，跟著設定一起同步到雲端、備份。
     // cost／price 是 null＝還沒設，就照舊用「上次的價格」。
     function matItems() { return Array.isArray(appSettings.matItems) ? appSettings.matItems : []; }
@@ -6410,17 +6265,12 @@
     // 掃到的品項放進視窗：同一個品項已經有一列就數量 +1；不然填進空白的那一列，沒有空白列就新增一列
     function placeScannedItem(target, row, name) {
       if (target === 'purchase') placeInBatch('#pb-rows', '.pb-item', '.pb-qty', row, () => addPurchaseBatchRow(false), autoFillPurchaseRowCost, refreshPurchaseBatch, name);
-      else if (target === 'sale') placeInBatch('#sb-rows', '.sbt-item', '.sbt-qty', row, () => addSaleBatchRow(false), autoFillSaleRowPrice, refreshSaleBatch, name);
-      else if (target === 'qp') {
-        if (!qpFeesOn()) { document.getElementById('qp-fees-on').checked = true; onQpSectionToggle(); }
-        let rows = Array.from(document.querySelectorAll('#qp-fees .qf-row'));
-        let same = rows.find(r => r.querySelector('.qf-item').value.trim() === name);
-        if (same) { let q = same.querySelector('.qf-qty'); q.value = (Number(q.value) || 0) + 1; refreshQpFees(); smToast('📷 ' + name + ' ×' + q.value); return; }
-        let empty = rows.find(r => !r.querySelector('.qf-item').value.trim()) || addQpFeeRow(false);
-        empty.querySelector('.qf-item').value = name;
-        btShowChips(empty.querySelector('.qf-chips'), '');
-        qfAutoPrice(empty);
-        refreshQpFees();
+      else if (target === 'fee') {
+        let nameEl = document.getElementById('fee-name'), q = document.getElementById('fee-qty');
+        if (nameEl.value.trim() === name) { q.value = (Number(q.value) || 0) + 1; refreshFeeForm(); smToast('📷 ' + name + ' ×' + q.value); return; }
+        nameEl.value = name;
+        onFeeNameInput();
+        btShowChips(document.getElementById('fee-name-chips'), '');
         smToast('📷 ' + name);
       }
     }
@@ -6451,7 +6301,7 @@
           <div id="bind-chips" class="name-chips"></div>
           <div id="bind-exist" class="bind-exist" style="display:none;"></div>
           <div id="bind-new" style="display:none;"><div class="bind-new-note">新品項：可以先設預設價（之後也能在品項設定修改）</div>
-            <div class="bind-prices"><label>預設進價<input type="number" id="bind-cost" class="form-control" min="0" step="1" inputmode="numeric"></label><label>預設售價<input type="number" id="bind-price" class="form-control" min="0" step="1" inputmode="numeric"></label></div></div>
+            <div class="bind-prices"><label>預設成本<input type="number" id="bind-cost" class="form-control" min="0" step="1" inputmode="numeric"></label><label>預設售價<input type="number" id="bind-price" class="form-control" min="0" step="1" inputmode="numeric"></label></div></div>
           <div class="bind-btns"><button type="button" class="button btn-secondary" onclick="closeBind()">取消</button><button type="button" class="button" onclick="submitBind()">確定</button></div>
         </div></div>`);
         ov = document.getElementById('bind-overlay');
@@ -6510,7 +6360,7 @@
       document.getElementById('item-settings-list').innerHTML = itemSettingsNames.length ? itemSettingsNames.map((n, i) => {
         let it = matItemOf(n), codes = it && it.codes ? it.codes.length : 0;
         let cost = it ? numOrNull(it.cost) : null, price = it ? numOrNull(it.price) : null;
-        return `<div class="mi-row" onclick="openItemEdit(itemSettingsNames[${i}])"><div class="mi-l"><b>${escHTML(n)}</b><small>庫存 ${getItemStock(n)}・${codes ? '條碼 ' + codes + ' 個' : '沒有條碼'}</small></div><div class="mi-r">進價 ${money(cost, cost === null ? lastPurchaseUnitCost(n) : null)}<br>售價 ${money(price, price === null ? lastSaleUnitPrice(n) : null)}</div></div>`;
+        return `<div class="mi-row" onclick="openItemEdit(itemSettingsNames[${i}])"><div class="mi-l"><b>${escHTML(n)}</b><small>庫存 ${getItemStock(n)}・${codes ? '條碼 ' + codes + ' 個' : '沒有條碼'}</small></div><div class="mi-r">成本 ${money(cost, cost === null ? lastPurchaseUnitCost(n) : null)}<br>售價 ${money(price, price === null ? lastSaleUnitPrice(n) : null)}</div></div>`;
       }).join('') : '<p class="mi-note">還沒有任何品項。</p>';
     }
     let ieCtx = null;
@@ -6590,6 +6440,265 @@
       if (document.getElementById('item-settings-modal').style.display === 'flex') renderItemSettingsList();
     }
 
+
+    // ============ 🧾 其他費用：選類別、表單（新增／編輯） ============
+    // ctx：{ studentId, date, fromQp, editId }
+    let feeCtx = null;
+    function catAllowsPass(name) { return name !== '伴奏' && name !== FEE_RENTAL; }
+    function openFeeCatPicker(ctx) {
+      feeCtx = Object.assign({}, ctx || {});
+      let st = feeCtx.studentId && students.find(x => x.id === feeCtx.studentId);
+      document.getElementById('fee-cat-who').innerText = st ? '對象：' + st.name : '先選類別';
+      let cats = [{ name: FEE_RENTAL }].concat(feeCatList());
+      document.getElementById('fee-cat-grid').innerHTML = cats.map((c, i) => `<button type="button" onclick="pickFeeCat(${i})"><span>${feeCatIcon(c.name)}</span>${escHTML(c.name)}</button>`).join('') +
+        '<button type="button" class="fee-cat-add" onclick="toggleNewFeeCat()">＋ 自訂類別</button>';
+      feeCtx.cats = cats.map(c => c.name);
+      document.getElementById('fee-newcat').style.display = 'none';
+      document.getElementById('fee-cat-modal').style.display = 'flex';
+    }
+    function closeFeeCatPicker() { document.getElementById('fee-cat-modal').style.display = 'none'; }
+    function pickFeeCat(i) {
+      let name = feeCtx.cats[i];
+      closeFeeCatPicker();
+      if (name === FEE_RENTAL) { openRentalForFee(feeCtx); return; }
+      openFeeForm(Object.assign({}, feeCtx, { cat: name }));
+    }
+    function toggleNewFeeCat() {
+      let box = document.getElementById('fee-newcat');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      document.getElementById('fee-newcat-name').value = '';
+      document.getElementById('fee-newcat-stock').checked = false;
+      if (box.style.display === 'block') document.getElementById('fee-newcat-name').focus();
+    }
+    function submitNewFeeCat() {
+      let name = document.getElementById('fee-newcat-name').value.trim();
+      if (!name) { alert('請輸入類別名稱！'); return; }
+      if (name === FEE_RENTAL || feeCatOf(name)) { alert('已經有「' + name + '」這個類別了。'); return; }
+      appSettings.feeCats = customFeeCats().concat([{ name: name, stock: document.getElementById('fee-newcat-stock').checked }]);
+      saveSettingsToMemory();
+      closeFeeCatPicker();
+      openFeeForm(Object.assign({}, feeCtx, { cat: name }));
+    }
+    // 琴房租借：用原本的租借表單（要佔時間、工作室）；租借人帶這位學生
+    let rentalSavedHook = null;
+    function openRentalForFee(ctx) {
+      let st = ctx.studentId && students.find(x => x.id === ctx.studentId);
+      openRentalModal(null, ctx.date || null);
+      if (document.getElementById('rental-modal').style.display !== 'flex') return;
+      if (st) { document.getElementById('rental-renter').value = st.name; renderSuggestChips('rental-renter-chips'); updateRenterWho(); updateRentalPayInfo(); }
+      rentalSavedHook = () => afterFeeSaved(ctx);
+    }
+
+    function openFeeForm(ctx) {
+      feeCtx = Object.assign({}, ctx || {});
+      let m = feeCtx.editId ? materialSales.find(x => x.id === feeCtx.editId) : null;
+      if (feeCtx.editId && !m) return;
+      let cat = m ? saleCat(m) : feeCtx.cat;
+      feeCtx.cat = cat;
+      feeCtx.edit = m ? JSON.parse(JSON.stringify(m)) : null;
+      let st = feeCtx.studentId && students.find(x => x.id === feeCtx.studentId);
+      document.getElementById('fee-title-icon').innerText = feeCatIcon(cat);
+      document.getElementById('fee-title').innerText = m ? '編輯：' + cat : cat;
+      document.getElementById('fee-buyer').value = m ? (m.buyerName || '') : (st ? st.name : '');
+      document.getElementById('fee-buyer-id').value = m ? (m.studentId || '') : (st ? st.id : '');
+      btShowChips(document.getElementById('fee-buyer-chips'), '');
+      document.getElementById('fee-date').value = m ? m.date : (feeCtx.date || formatDate(new Date()));
+      document.getElementById('fee-name').value = m ? m.itemName : '';
+      btShowChips(document.getElementById('fee-name-chips'), '');
+      document.getElementById('fee-pass').checked = !!(m && m.passThrough);
+      document.getElementById('fee-qty').value = m ? m.quantity : 1;
+      let cost = document.getElementById('fee-cost'), price = document.getElementById('fee-price');
+      let qty = m ? (Number(m.quantity) || 1) : 1;
+      let autoP = m && m.autoPurchaseIds ? materialPurchases.find(p => m.autoPurchaseIds.includes(p.id)) : null;
+      cost.value = m ? (m.fromInventory === false ? (Number(m.totalCost) || '') : (autoP ? autoP.costPerUnit : '')) : '';
+      price.value = m ? Number((Number(m.salePrice) / qty).toFixed(2)) : '';
+      cost.dataset.manual = m ? '1' : ''; price.dataset.manual = m ? '1' : '';
+      document.getElementById('fee-pd-price-row').innerHTML = pdLineHTML();
+      document.getElementById('fee-pd-cost-row').innerHTML = pdLineHTML();
+      document.getElementById('fee-note').value = m ? (m.note || '') : '';
+      document.getElementById('fee-paid').checked = !!(m && !m.unpaid);
+      let pdEl = document.getElementById('fee-paid-date');
+      pdEl.value = m && !m.unpaid ? salePaidDate(m) : document.getElementById('fee-date').value;
+      pdEl.dataset.manual = m && !m.unpaid && m.paidDate ? '1' : '';
+      // 從登記繳費打開：收款在登記繳費裡勾，這裡只記
+      document.getElementById('fee-paid-box').style.display = feeCtx.fromQp && !m ? 'none' : 'block';
+      document.getElementById('fee-delete').style.display = m ? 'block' : 'none';
+      updateFeeBuyerHint();
+      refreshFeeForm();
+      document.getElementById('fee-modal').style.display = 'flex';
+    }
+    function closeFeeForm() { document.getElementById('fee-modal').style.display = 'none'; }
+    function feeCatInfo() { return feeCatOf(feeCtx.cat) || { name: feeCtx.cat, stock: false }; }
+    function onFeeDateChange() {
+      let pd = document.getElementById('fee-paid-date');
+      if (pd.dataset.manual !== '1') pd.value = document.getElementById('fee-date').value; // 收款日期預設跟著日期
+    }
+    function onFeeBuyerInput() {
+      let input = document.getElementById('fee-buyer');
+      document.getElementById('fee-buyer-id').value = '';
+      let q = input.value.trim().toLowerCase();
+      let list = q ? students.filter(x => !x.endDate && x.name.toLowerCase().includes(q) && x.name.toLowerCase() !== q).slice(0, 8).map(x => ({ v: x.id, label: x.name, fn: 'pickFeeBuyer' })) : [];
+      btShowChips(document.getElementById('fee-buyer-chips'), btChipsHTML(list));
+      updateFeeBuyerHint();
+    }
+    function pickFeeBuyer(chip) {
+      let st = students.find(x => x.id === chip.dataset.v);
+      if (!st) return;
+      document.getElementById('fee-buyer').value = st.name;
+      document.getElementById('fee-buyer-id').value = st.id;
+      btShowChips(document.getElementById('fee-buyer-chips'), '');
+      updateFeeBuyerHint();
+    }
+    function feeBuyerStudent() {
+      let name = document.getElementById('fee-buyer').value.trim();
+      if (!name) return null;
+      let id = document.getElementById('fee-buyer-id').value;
+      let st = id && students.find(x => x.id === id);
+      if (st && st.name === name) return st;
+      let exact = students.filter(x => !x.endDate && x.name === name);
+      return exact.length === 1 ? exact[0] : null;
+    }
+    function updateFeeBuyerHint() {
+      let hint = document.getElementById('fee-buyer-hint'), st = feeBuyerStudent(), name = document.getElementById('fee-buyer').value.trim();
+      let paid = document.getElementById('fee-paid').checked && document.getElementById('fee-paid-box').style.display !== 'none';
+      if (st) { hint.className = 'sbt-buyer-hint ok'; hint.innerText = '✓ 已對應學生：' + st.name; hint.style.display = 'block'; }
+      else if (name && !paid) { hint.className = 'sbt-buyer-hint warn'; hint.innerText = '⚠️ 未對應到學生，點名視窗不會顯示'; hint.style.display = 'block'; }
+      else hint.style.display = 'none';
+    }
+    function onFeeNameInput() {
+      tryResolveTypedCode(document.getElementById('fee-name'));
+      let name = document.getElementById('fee-name').value.trim(), q = name.toLowerCase(), cat = feeCatInfo();
+      let list;
+      if (cat.stock) list = getAllItemNames().filter(n => !q || (n.toLowerCase().includes(q) && n !== name)).slice(0, 10).map(n => ({ v: n, label: n + '（庫存 ' + getItemStock(n) + '）', fn: 'pickFeeName' }));
+      else list = Array.from(new Set(materialSales.filter(m => saleCat(m) === cat.name).map(m => m.itemName))).filter(n => !q || (n.toLowerCase().includes(q) && n !== name)).slice(0, 8).map(n => ({ v: n, label: n, fn: 'pickFeeName' }));
+      btShowChips(document.getElementById('fee-name-chips'), q || cat.stock ? btChipsHTML(list) : btChipsHTML(list));
+      feeAutoFill();
+      refreshFeeForm();
+    }
+    function pickFeeName(chip) {
+      document.getElementById('fee-name').value = chip.dataset.v;
+      btShowChips(document.getElementById('fee-name-chips'), '');
+      feeAutoFill();
+      refreshFeeForm();
+    }
+    // 帶入預設：售價（品項設定或上次的價格）、庫存不夠時的成本（品項預設成本或上次進貨）
+    function feeAutoFill() {
+      let name = document.getElementById('fee-name').value.trim(), cat = feeCatInfo();
+      let price = document.getElementById('fee-price'), cost = document.getElementById('fee-cost');
+      if (price.dataset.manual !== '1') { let v = cat.stock ? itemDefaultPrice(name) : lastSaleUnitPrice(name); price.value = v === null ? '' : v; }
+      if (cat.stock && cost.dataset.manual !== '1') { let v = itemDefaultCost(name); cost.value = v === null ? '' : v; }
+    }
+    // 這筆可以用的庫存：編輯時要把這筆原本扣的加回來（自動補的進貨不算）
+    function feeAvailStock(name) {
+      let n = getItemStock(name), e = feeCtx.edit;
+      if (e && e.itemName === name && !e.passThrough) (e.drawnFrom || []).forEach(d => { if (!(e.autoPurchaseIds || []).includes(d.purchaseId)) n += Number(d.qty) || 0; });
+      return Number(n.toFixed(2));
+    }
+    function refreshFeeForm() {
+      if (!feeCtx) return;
+      let cat = feeCatInfo(), pass = document.getElementById('fee-pass').checked && catAllowsPass(cat.name);
+      document.getElementById('fee-pass-wrap').style.display = catAllowsPass(cat.name) ? 'flex' : 'none';
+      document.getElementById('fee-scan-btn').style.display = cat.stock ? 'block' : 'none';
+      let name = document.getElementById('fee-name').value.trim(), qty = Number(document.getElementById('fee-qty').value) || 0;
+      let priceRaw = document.getElementById('fee-price').value, costRaw = document.getElementById('fee-cost').value;
+      let stockMode = cat.stock && !pass;
+      document.getElementById('fee-qty-wrap').style.display = stockMode ? 'block' : 'none';
+      let status = document.getElementById('fee-status'), showCost = false, short = 0;
+      status.style.display = 'none';
+      if (stockMode && name) {
+        let avail = feeAvailStock(name);
+        short = Number((qty - avail).toFixed(2));
+        status.style.display = 'block';
+        if (short > 0) {
+          showCost = true;
+          status.className = 'bt-status bt-warn';
+          status.innerText = (avail > 0 ? '庫存只有 ' + avail + '，' : '庫存沒有，') + '請填成本：會自動補一筆 ' + short + ' 件的進貨' + (qty > 1 ? '（成本是每件的）' : '');
+        } else {
+          status.className = 'bt-status bt-ok';
+          status.innerText = '📦 庫存 ' + avail + '，成本自動計算';
+        }
+      } else if (!cat.stock && !pass) showCost = true;
+      document.getElementById('fee-cost-wrap').style.display = showCost ? 'block' : 'none';
+      document.getElementById('fee-cost-label').innerText = stockMode ? '成本' : '成本（選填）';
+      document.getElementById('fee-price-label').innerText = stockMode && qty > 1 ? '售價（每件）' : '售價';
+      let isItem = stockMode && !!name && getAllItemNames().includes(name);
+      updatePdLine(document.getElementById('fee-pd-price-row'), '預設售價', isItem ? itemDefaultPrice(name) : null, priceRaw, isItem);
+      updatePdLine(document.getElementById('fee-pd-cost-row'), '預設成本', isItem ? itemDefaultCost(name) : null, costRaw, isItem && showCost);
+      let paidBox = document.getElementById('fee-paid-box').style.display !== 'none', paid = document.getElementById('fee-paid').checked;
+      let stEl = document.getElementById('fee-paid-state');
+      stEl.innerText = paid ? '已收款' : '未收款'; stEl.className = 'sb-state ' + (paid ? 'p' : 'u');
+      document.getElementById('fee-paid-date-wrap').style.display = paidBox && paid ? 'block' : 'none';
+      document.getElementById('fee-submit').innerText = feeCtx.editId ? '💾 儲存' : (paidBox && paid ? '確定新增' : '記為未收款');
+      updateFeeBuyerHint();
+      feeCtx.short = short; feeCtx.showCost = showCost;
+    }
+    async function submitFeeForm() {
+      if (!feeCtx) return;
+      let cat = feeCatInfo(), pass = document.getElementById('fee-pass').checked && catAllowsPass(cat.name);
+      let buyer = document.getElementById('fee-buyer').value.trim(), st = feeBuyerStudent();
+      let date = document.getElementById('fee-date').value, name = document.getElementById('fee-name').value.trim();
+      let stockMode = cat.stock && !pass;
+      let qty = stockMode ? Number(document.getElementById('fee-qty').value) : 1;
+      let priceRaw = document.getElementById('fee-price').value, costRaw = document.getElementById('fee-cost').value;
+      let problems = [];
+      if (!buyer) problems.push('請填對象');
+      if (!date) problems.push('請選日期');
+      if (!name) problems.push('請填品名');
+      if (!(qty > 0)) problems.push('數量要大於 0');
+      if (priceRaw === '' || !(Number(priceRaw) >= 0)) problems.push('請填售價');
+      if (stockMode && feeCtx.showCost && (costRaw === '' || !(Number(costRaw) >= 0))) problems.push('庫存不夠，請填成本（沒有成本就填 0）');
+      if (problems.length) { alert(problems.join('\n')); return; }
+      let paidBox = document.getElementById('fee-paid-box').style.display !== 'none';
+      let paid = paidBox && document.getElementById('fee-paid').checked;
+      let paidOn = document.getElementById('fee-paid-date').value || date;
+      let old = feeCtx.edit;
+      // 防呆：同一位學生、同一個品項 7 天內記過
+      if (!old && st) {
+        let dups = findPossibleDupPayments(st.id, date, null, undefined, [name]);
+        if (dups.length) {
+          let ans = await smDialog({ title: '⚠️ 可能重複登記', msg: st.name + ' 已經登記過：\n' + dups.join('\n') + '\n\n這次要登記的是另一筆嗎？', buttons: [{ label: '是同一筆，不用再記', value: null, kind: 'cancel' }, { label: '是另一筆，照樣登記', value: 'ok', kind: 'primary' }] });
+          if (!ans) return;
+        }
+      }
+      let effPrice = stockMode ? itemDefaultPrice(name) : null, effCost = stockMode ? itemDefaultCost(name) : null;
+      let pdPrice = pdMode(document.getElementById('fee-pd-price-row')), pdCost = pdMode(document.getElementById('fee-pd-cost-row'));
+      let spec = { cat: cat.name, name: name, qty: qty, price: Number(priceRaw), cost: costRaw === '' ? 0 : Number(costRaw), pass: pass, buyer: buyer, buyerId: st ? st.id : null, date: date, note: document.getElementById('fee-note').value.trim() };
+      if (old) {
+        spec.id = old.id; spec.createdAt = old.createdAt; if (old.dupOk) spec.dupOk = true;
+        let keepPaid = paidBox ? paid : !old.unpaid;
+        spec.unpaid = !keepPaid;
+        spec.paidDate = paidBox ? paidOn : salePaidDate(old);
+        if (keepPaid && !old.unpaid && old.payId && spec.paidDate === salePaidDate(old)) spec.payId = old.payId; // 跟學費一起收的，還是同一期
+        removeSaleRecord(old.id);
+      } else { spec.unpaid = !paid; spec.paidDate = paidOn; }
+      let rec = createFee(spec);
+      if (stockMode && getAllItemNames().includes(name)) {
+        applyDefaultPrice(name, 'price', spec.price, pdPrice, effPrice);
+        if (feeCtx.showCost) applyDefaultPrice(name, 'cost', spec.cost, pdCost, effCost);
+        saveSettingsToMemory();
+      }
+      closeFeeForm();
+      afterInventoryChange();
+      afterFeeSaved(feeCtx, rec);
+      smToast((old ? '✅ 已更新：' : (rec.unpaid ? '📌 已記為未收款：' : '✅ 已新增：')) + saleItemLabel(rec));
+    }
+    async function deleteFeeFromForm() {
+      let old = feeCtx && feeCtx.edit;
+      if (!old) return;
+      if (!await smConfirm('確定要刪除「' + saleItemLabel(old) + '」這一筆嗎？' + (old.fromInventory !== false && !old.passThrough ? '\n扣掉的庫存會加回去。' : ''))) return;
+      removeSaleRecord(old.id);
+      closeFeeForm();
+      afterInventoryChange();
+      afterFeeSaved(feeCtx, null);
+      smToast('🗑️ 已刪除');
+    }
+    // 存好之後：開著的頁面跟著更新；從登記繳費打開的，回到登記繳費（新的那筆出現在清單裡）
+    function afterFeeSaved(ctx, rec) {
+      refreshAfterPayment();
+      refreshFeesIfVisible();
+      if (ctx && ctx.fromQp && document.getElementById('quickpay-modal').style.display === 'flex') { renderQpPending(true); refreshQpTotal(); }
+    }
+
     // ---------- 進貨 ----------
     function openPurchaseBatchModal() {
       document.getElementById('pb-date').value = formatDate(new Date());
@@ -6650,7 +6759,7 @@
         let unit = btNum(costRaw);
         let sub = (qty > 0 && unit >= 0) ? Number((qty * unit).toFixed(2)) : null;
         row.querySelector('.pb-sub').innerText = sub === null ? '' : '＝ ' + btMoney(sub);
-        updatePdLine(row, '預設進價', name ? itemDefaultCost(name) : null, costRaw, !!name);
+        updatePdLine(row, '預設成本', name ? itemDefaultCost(name) : null, costRaw, !!name);
         if (name && sub !== null) { total += sub; count++; }
         let status = row.querySelector('.pb-status');
         if (!name) { status.style.display = 'none'; return; }
@@ -6694,18 +6803,10 @@
     }
     // ============ 一次記很多筆結束 ============
 
-    async function deleteSale(id) {
-      let sale = materialSales.find(s => s.id === id);
-      if (!sale) return;
-      if (!await smConfirm('確定要刪除這筆銷售紀錄嗎？扣掉的庫存、對應的額外收入都會一併還原。')) return;
-      removeSaleRecord(id);
-      afterInventoryChange();
-    }
-
     function afterInventoryChange() {
       saveMaterialPurchasesToMemory(); saveMaterialSalesToMemory(); saveExtraIncomeToMemory();
-      renderInventoryStockOverview(); renderPurchaseList(); renderSaleList();
-      if (document.getElementById('student-detail-page').style.display === 'block' && currentDetailStudentId) renderStudentDetailPayment(); // 學費袋的書籍雜費
+      renderInventoryStockOverview(); renderPurchaseList();
+      if (document.getElementById('student-detail-page').style.display === 'block' && currentDetailStudentId) renderStudentDetailPayment(); // 學費袋的其他費用
     }
     // 一筆銷售的成本，照它當初從哪幾批進貨扣的、用那幾批「現在的」每件成本重算
     function recomputeSaleCostFromBatches(sale) {
@@ -6715,6 +6816,7 @@
     // 銷售改了之後，把利潤和連動的那筆額外收入一起更新
     function syncSaleExtraIncome(sale) {
       sale.profit = Number((Number(sale.salePrice) - Number(sale.totalCost)).toFixed(2));
+      if (sale.passThrough && sale.extraIncomeId) { extraIncome = extraIncome.filter(e => e.id !== sale.extraIncomeId); sale.extraIncomeId = null; }
       let e = sale.extraIncomeId ? extraIncome.find(x => x.id === sale.extraIncomeId) : null;
       if (!e) return;
       e.date = salePaidDate(sale); e.amount = sale.profit;
@@ -6784,141 +6886,6 @@
 
     // ---- 編輯銷售 ----
     let editingSaleId = null;
-    function openEditSaleModal(id) {
-      let s = materialSales.find(x => x.id === id);
-      if (!s) return;
-      editingSaleId = id;
-      let inv = s.fromInventory !== false;
-      document.getElementById('es-mode-note').innerText = inv ? '📦 庫存品項：改品項或數量的話，會先把原本扣的庫存還回去，再重新照最早的進貨批次扣。' : '其他（不連動庫存）：成本自己填。';
-      document.getElementById('es-inv-item-wrap').style.display = inv ? 'block' : 'none';
-      document.getElementById('es-other-item-wrap').style.display = inv ? 'none' : 'block';
-      document.getElementById('es-cost-wrap').style.display = inv ? 'none' : 'block';
-      if (inv) {
-        let names = getAllItemNames();
-        if (!names.includes(s.itemName)) names.push(s.itemName);
-        document.getElementById('es-inv-item').innerHTML = names.map(n => `<option value="${escHTML(n)}">${escHTML(n)}</option>`).join('');
-        document.getElementById('es-inv-item').value = s.itemName;
-      } else {
-        document.getElementById('es-other-item').value = s.itemName;
-        document.getElementById('es-cost').value = s.totalCost;
-      }
-      document.getElementById('es-buyer').value = s.buyerName || '';
-      document.getElementById('es-buyer-id').value = s.studentId || '';
-      document.getElementById('es-date').value = s.date;
-      document.getElementById('es-quantity').value = s.quantity;
-      document.getElementById('es-price').value = s.salePrice;
-      document.getElementById('es-note').value = s.note || '';
-      document.getElementById('es-paid').checked = !s.unpaid;
-      document.getElementById('es-paid-date').value = s.unpaid ? formatDate(new Date()) : salePaidDate(s);
-      onEsPaidChange();
-      updateEditSaleBuyerWho();
-      updateEditSalePreview();
-      document.getElementById('edit-sale-modal').style.display = 'flex';
-    }
-    function closeEditSaleModal() { document.getElementById('edit-sale-modal').style.display = 'none'; editingSaleId = null; }
-    function onEsPaidChange() { document.getElementById('es-paid-date-wrap').style.display = document.getElementById('es-paid').checked ? 'block' : 'none'; }
-    // 買家：跟新增臨時課一樣，打字才列出符合的學生；點了就是那位學生，名單沒有的就只記名字
-    function onEditSaleBuyerInput() {
-      let name = document.getElementById('es-buyer').value.trim();
-      let cur = students.find(x => x.id === document.getElementById('es-buyer-id').value);
-      if (cur && cur.name !== name) document.getElementById('es-buyer-id').value = '';
-      if (!document.getElementById('es-buyer-id').value && name) {
-        let exact = students.filter(x => !x.endDate && x.name === name);
-        if (exact.length === 1) document.getElementById('es-buyer-id').value = exact[0].id;
-      }
-      updateEditSaleBuyerWho();
-    }
-    function pickEditSaleBuyer(id) {
-      let st = students.find(x => x.id === id); if (!st) return;
-      document.getElementById('es-buyer').value = st.name;
-      document.getElementById('es-buyer-id').value = st.id;
-      updateEditSaleBuyerWho();
-    }
-    function updateEditSaleBuyerWho() {
-      let name = document.getElementById('es-buyer').value.trim();
-      let sel = students.find(x => x.id === document.getElementById('es-buyer-id').value);
-      let chips = document.getElementById('es-buyer-chips');
-      let matches = (!sel && name) ? students.filter(x => !x.endDate && x.name.toLowerCase().includes(name.toLowerCase())).slice(0, 8) : [];
-      chips.innerHTML = matches.map(x => `<button type="button" class="name-chip" onclick="pickEditSaleBuyer('${x.id}')">${escHTML(x.name)}</button>`).join('');
-      chips.style.display = matches.length ? 'flex' : 'none';
-      let who = document.getElementById('es-buyer-who');
-      if (sel) { who.className = 'who-box who-existing'; who.innerHTML = '✅ 學生：<b>' + escHTML(sel.name) + '</b>（會算進他學費袋的書籍雜費）'; who.style.display = 'block'; }
-      else if (name) { who.className = 'who-box who-new'; who.innerHTML = matches.length ? '👆 是學生就點上面的名字；都不是的話就只記名字「' + escHTML(name) + '」' : '只記名字「' + escHTML(name) + '」（不是名單上的學生）'; who.style.display = 'block'; }
-      else who.style.display = 'none';
-    }
-    // 預覽：如果品項或數量改了，重新扣庫存的成本大概是多少（先把這筆原本扣的算回去）
-    function updateEditSalePreview() {
-      let s = materialSales.find(x => x.id === editingSaleId);
-      let el = document.getElementById('es-preview');
-      if (!s || s.fromInventory === false) { el.innerText = ''; return; }
-      let item = document.getElementById('es-inv-item').value;
-      let qty = Number(document.getElementById('es-quantity').value) || 0;
-      if (item === s.itemName && qty === Number(s.quantity)) { el.innerHTML = '💰 成本 ' + s.totalCost + ' 元（品項和數量沒變，成本照原本的）'; el.style.color = 'var(--c-primary-text)'; return; }
-      let back = {};
-      (s.drawnFrom || []).forEach(d => { back[d.purchaseId] = (back[d.purchaseId] || 0) + d.qty; });
-      let batches = materialPurchases.filter(p => p.itemName === item).map(p => ({ remaining: p.remaining + (back[p.id] || 0), cost: p.costPerUnit, date: p.date })).filter(b => b.remaining > 0).sort((a, b) => a.date.localeCompare(b.date));
-      let stock = batches.reduce((t, b) => t + b.remaining, 0);
-      if (stock < qty) { el.innerHTML = '📦 可用庫存 ' + envRound(stock) + '　⚠️ 不夠，儲存時會請你自己輸入成本'; el.style.color = 'var(--c-rose-text)'; return; }
-      let left = qty, cost = 0;
-      batches.forEach(b => { if (left <= 0) return; let t = Math.min(b.remaining, left); cost += t * b.cost; left -= t; });
-      el.innerHTML = '📦 可用庫存 ' + envRound(stock) + '　💰 新的成本約 ' + envRound(cost) + ' 元'; el.style.color = 'var(--c-primary-text)';
-    }
-    async function submitEditSale() {
-      let s = materialSales.find(x => x.id === editingSaleId);
-      if (!s) { closeEditSaleModal(); return; }
-      let inv = s.fromInventory !== false;
-      let buyerName = document.getElementById('es-buyer').value.trim();
-      let buyerId = document.getElementById('es-buyer-id').value || null;
-      let date = document.getElementById('es-date').value;
-      let qty = Number(document.getElementById('es-quantity').value);
-      let priceRaw = document.getElementById('es-price').value;
-      let price = Number(priceRaw);
-      if (!buyerName) { alert('請輸入買家！'); return; }
-      if (!date) { alert('請選擇日期！'); return; }
-      if (!(qty > 0)) { alert('請輸入大於 0 的數量！'); return; }
-      if (priceRaw === '' || isNaN(price) || price < 0) { alert('請輸入售價！'); return; }
-
-      if (inv) {
-        let item = document.getElementById('es-inv-item').value;
-        if (item !== s.itemName || qty !== Number(s.quantity)) {
-          // 先把原本扣的庫存還回去，再照新的品項／數量重新扣
-          let oldDraw = (s.drawnFrom || []).map(d => Object.assign({}, d));
-          oldDraw.forEach(d => { let b = materialPurchases.find(p => p.id === d.purchaseId); if (b) b.remaining = Number((b.remaining + d.qty).toFixed(2)); });
-          let draw = drawInventoryCost(item, qty);
-          if (draw === null) {
-            let manual = await smConfirm('⚠️「' + item + '」的庫存不夠 ' + qty + ' 件，可能是忘記登記進貨了。\n\n要繼續、自己輸入這筆的成本嗎？');
-            let manualCost = manual ? await smPrompt('請輸入這筆的總成本（元）：', s.totalCost, { type: 'number' }) : null;
-            if (manualCost === null || isNaN(Number(manualCost)) || Number(manualCost) < 0) {
-              oldDraw.forEach(d => { let b = materialPurchases.find(p => p.id === d.purchaseId); if (b) b.remaining = Number((b.remaining - d.qty).toFixed(2)); }); // 取消：庫存恢復原狀
-              if (manualCost !== null && manual) alert('成本輸入無效，這次沒有修改。');
-              return;
-            }
-            s.totalCost = Number(manualCost); s.drawnFrom = [];
-          } else {
-            s.totalCost = draw.totalCost; s.drawnFrom = draw.drawnFrom;
-          }
-          s.itemName = item; s.quantity = qty;
-        }
-      } else {
-        let item = document.getElementById('es-other-item').value.trim();
-        let costRaw = document.getElementById('es-cost').value;
-        let cost = costRaw === '' ? 0 : Number(costRaw);
-        if (!item) { alert('請輸入品項名稱！'); return; }
-        if (isNaN(cost) || cost < 0) { alert('成本輸入有誤！'); return; }
-        s.itemName = item; s.totalCost = cost; s.quantity = qty;
-      }
-      s.buyerName = buyerName; s.studentId = buyerId; s.date = date; s.salePrice = price; s.note = document.getElementById('es-note').value.trim();
-      // 收款狀態：勾＝已收款（收款日期可以改）；取消勾＝改回未收款
-      let wantPaid = document.getElementById('es-paid').checked, paidOn = document.getElementById('es-paid-date').value || date;
-      if (wantPaid && s.unpaid) markSalePaid(s, paidOn, null);
-      else if (wantPaid) { if (paidOn !== s.date) s.paidDate = paidOn; else delete s.paidDate; }
-      else if (!s.unpaid) markSaleUnpaid(s);
-      syncSaleExtraIncome(s);
-      closeEditSaleModal();
-      afterInventoryChange();
-      refreshAfterPayment();
-      alert('✅ 已更新銷售紀錄！' + (s.unpaid ? '（未收款）' : '這筆利潤 ' + s.profit + ' 元。'));
-    }
     // ============ 教材買賣結束 ============
 
 
@@ -7326,7 +7293,7 @@
         extraRows.push({ date: e.date, item: e.note || '', who: e.studentName || '', refCost: null, amount: Number(e.amount) || 0 });
       });
       materialSales.forEach(s => {
-        if (s.unpaid || !inMonth(salePaidDate(s))) return; // 未收款不算；收到錢那個月才算
+        if (s.unpaid || s.passThrough || !inMonth(salePaidDate(s))) return; // 未收款、代付不算；收到錢那個月才算
         let qty = Number(s.quantity) || 1;
         extraRows.push({ date: salePaidDate(s), item: s.itemName + (qty !== 1 ? ' ×' + qty : '') + (s.note ? '（' + s.note + '）' : ''), who: s.buyerName || '', refCost: Number(s.totalCost) || 0, amount: Number(s.salePrice) || 0 });
       });
@@ -7339,14 +7306,15 @@
         let qty = Number(p.quantity) || 0, cpu = Number(p.costPerUnit) || 0;
         expenseRows.push({ date: p.date, category: '進貨', item: p.itemName + ' ×' + qty + '（每件 ' + cpu + ' 元）', note: p.note || '', amount: qty * cpu, auto: true });
       });
+      // 不需登記進貨的成本（例如維修費師傅收的錢）：算在這一筆的日期（就是你付出去的時候）
       materialSales.forEach(s => {
-        if (s.unpaid || !inMonth(salePaidDate(s))) return;
+        if (s.passThrough || !inMonth(s.date)) return;
         let cost = Number(s.totalCost) || 0;
         if (cost <= 0) return;
         if (s.fromInventory === false) {
-          expenseRows.push({ date: salePaidDate(s), category: '其他成本', item: s.itemName + '（銷售時填的成本）', note: '', amount: cost, auto: true });
+          expenseRows.push({ date: s.date, category: '其他成本', item: s.itemName + '（銷售時填的成本）', note: '', amount: cost, auto: true });
         } else if (!s.drawnFrom || s.drawnFrom.length === 0) {
-          expenseRows.push({ date: salePaidDate(s), category: '進貨', item: s.itemName + '（賣出時手動填的成本，沒有對應的進貨紀錄）', note: '', amount: cost, auto: true });
+          expenseRows.push({ date: s.date, category: '進貨', item: s.itemName + '（賣出時手動填的成本，沒有對應的進貨紀錄）', note: '', amount: cost, auto: true });
         }
       });
       expenses.forEach(e => {
@@ -7406,41 +7374,139 @@
     // ============ 支出紀錄頁面 ============
 
 
-    // ============ 📌 未收款清單、收款 ============
-    function pendingBlockHTML(list) {
-      if (!list.length) return '';
-      let total = list.reduce((t, m) => t + (Number(m.salePrice) || 0), 0);
-      return `<div class="pend-block"><div class="pend-head"><b>📌 未收款 ${list.length} 筆</b><span>共 ${moneyShort(total)}</span></div>` +
-        list.map(m => `<div class="pend-row" onclick="openCollectModal('${m.id}')"><div class="pend-l"><b>${escHTML(m.buyerName || '')}</b><div>${escHTML(saleItemLabel(m))}・${reminderMD(m.date)} 給${m.studentId ? '' : '・未對應學生'}</div></div><div class="pend-r">${moneyShort(m.salePrice)}<span>收款 ›</span></div></div>`).join('') + '</div>';
+    // ============ 🧾 其他費用頁：依類別、月份看所有人的其他費用（含琴房租借），可以新增 ============
+    let feesMonth = null, feesFilter = 'all';
+    function openFeesPage() { if (!feesMonth) feesMonth = getCurrentMonthStr(); showPage('fees-page'); }
+    function shiftFeesMonth(n) {
+      let p = (feesMonth || getCurrentMonthStr()).split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1);
+      feesMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      renderFeesPage();
     }
-    let collectSaleId = null;
-    function openCollectModal(id) {
-      let m = materialSales.find(x => x.id === id);
-      if (!m) return;
-      if (!m.unpaid) { openEditSaleModal(id); return; }
-      collectSaleId = id;
-      document.getElementById('cl-info').innerHTML = '<b>' + escHTML(m.buyerName || '') + '</b>・' + escHTML(saleItemLabel(m)) + '<br>' + reminderMD(m.date) + ' 給・<b>NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString() + '</b>';
-      document.getElementById('cl-date').value = formatDate(new Date());
-      document.getElementById('collect-modal').style.display = 'flex';
+    function setFeesFilter(f) { feesFilter = f; renderFeesPage(); }
+    // 一筆其他費用（統一格式）：{ key, kind: 'sale'|'rental'|'purchase', id, date, cat, name, who, amount, paid, status, pass, due, open }
+    function feeRowOfSale(m) {
+      return { key: 'sale:' + m.id, kind: 'sale', id: m.id, date: m.date, cat: saleCat(m), name: saleItemLabel(m), who: m.buyerName || '', sid: m.studentId || null, amount: Number(m.salePrice) || 0,
+        paid: !m.unpaid, due: !!m.unpaid, pass: !!m.passThrough, status: m.unpaid ? '未付' : '已付 ' + reminderMD(salePaidDate(m)), open: "openFeeForm({ editId: '" + m.id + "' })", c: m.createdAt || '' };
     }
-    function closeCollectModal() { document.getElementById('collect-modal').style.display = 'none'; collectSaleId = null; }
-    function submitCollect() {
-      let m = materialSales.find(x => x.id === collectSaleId);
-      if (!m) { closeCollectModal(); return; }
-      let date = document.getElementById('cl-date').value || formatDate(new Date());
-      markSalePaid(m, date, null);
-      closeCollectModal();
-      afterInventoryChange();
-      refreshAfterPayment();
-      smToast('✅ 已收款：' + saleItemLabel(m) + ' ' + moneyShort(m.salePrice));
+    function feeRowOfRental(r) {
+      let future = !r.paid && r.date > formatDate(new Date());
+      return { key: 'rental:' + r.id, kind: 'rental', id: r.id, date: r.date, cat: FEE_RENTAL, name: rentalLabel(r), who: r.renterName || '', sid: rentalStudentId(r), amount: Number(r.amount) || 0,
+        paid: !!r.paid, due: rentalIsDue(r), future: future, status: r.paid ? '已付 ' + reminderMD(r.paidDate || r.date) : (future ? '預約' : '未付'), open: "openRentalModal('" + r.id + "')", c: String(r.createdAt || '') };
     }
-    function editFromCollect() { let id = collectSaleId; closeCollectModal(); if (id) openEditSaleModal(id); }
+    function feeRowOfPurchase(pu) {
+      let rt = rentalData.renters.find(x => x.id === pu.renterId);
+      return { key: 'purchase:' + pu.id, kind: 'purchase', id: pu.id, date: pu.date, cat: FEE_RENTAL, name: '預繳 ' + pu.hours + ' 小時', who: rt ? rt.name : '', sid: rt ? rentalStudentId({ renterName: rt.name }) : null, amount: Number(pu.amount) || 0,
+        paid: true, due: false, status: '已付 ' + reminderMD(pu.date), open: "openIncomeRenter('" + pu.renterId + "')", c: '' };
+    }
+    function allFeeRows() {
+      return materialSales.filter(m => m.date).map(feeRowOfSale)
+        .concat(rentalData.rentals.filter(r => r.payMode === 'single' && r.date).map(feeRowOfRental))
+        .concat((rentalData.purchases || []).filter(p => p.date).map(feeRowOfPurchase));
+    }
+    function feeKindTag(cat) { let c = cat === FEE_RENTAL ? 'r' : cat === '教材' ? 'm' : 'o'; return '<span class="ld-k ' + c + '">' + escHTML(feeCatTag(cat)) + '</span>'; }
+    function ldRowHTML(r, showWho) {
+      return '<div class="ld-row' + (r.future ? ' future' : '') + '" onclick="' + r.open + '"><div class="ld-d">' + reminderMD(r.date) + '</div><div class="ld-m">' + feeKindTag(r.cat) + escHTML(r.name) + (r.pass ? '<span class="ld-k d">代付</span>' : '') +
+        (showWho && r.who ? '<small>' + escHTML(r.who) + '</small>' : '') + '</div><div class="ld-r">' + moneyShort(r.amount) + '<span class="' + (r.paid ? 'p' : (r.future ? 'f' : 'u')) + '">' + escHTML(r.status) + '</span></div></div>';
+    }
+    function ldSumHTML(rows) {
+      let live = rows.filter(r => !r.future);
+      let total = live.reduce((t, r) => t + r.amount, 0), paid = live.filter(r => r.paid).reduce((t, r) => t + r.amount, 0);
+      return '<div>本月<b>' + moneyShort(total) + '</b></div><div>已付<b>' + moneyShort(paid) + '</b></div><div class="u">未付<b>' + moneyShort(total - paid) + '</b></div>';
+    }
+    function renderFeesPage() {
+      if (!feesMonth) feesMonth = getCurrentMonthStr();
+      let p = feesMonth.split('-');
+      document.getElementById('fees-month').innerText = p[0] + ' 年 ' + Number(p[1]) + ' 月';
+      let all = allFeeRows(), month = all.filter(r => r.date.slice(0, 7) === feesMonth), dueAll = all.filter(r => r.due);
+      let cats = Array.from(new Set(month.map(r => r.cat)));
+      let order = [FEE_RENTAL].concat(feeCatList().map(c => c.name));
+      cats.sort((a, b) => (order.indexOf(a) < 0 ? 99 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 99 : order.indexOf(b)));
+      if (feesFilter !== 'all' && feesFilter !== 'due' && !cats.includes(feesFilter)) feesFilter = 'all';
+      let chip = (k, label, n) => '<button type="button" class="' + (feesFilter === k ? 'on' : '') + '" onclick="setFeesFilter(' + "'" + k.replace(/'/g, "\\'") + "'" + ')">' + escHTML(label) + ' ' + n + '</button>';
+      document.getElementById('fees-chips').innerHTML = chip('all', '全部', month.length) + cats.map(c => chip(c, feeCatTag(c), month.filter(r => r.cat === c).length)).join('') + chip('due', '所有未付', dueAll.length);
+      let due = feesFilter === 'due';
+      document.getElementById('fees-nav').style.display = due ? 'none' : 'flex';
+      let list = due ? dueAll : (feesFilter === 'all' ? month : month.filter(r => r.cat === feesFilter));
+      list.sort((a, b) => (a.date + a.c).localeCompare(b.date + b.c));
+      document.getElementById('fees-summary').innerHTML = due ? '<div class="u">未付 ' + list.length + ' 筆<b>' + moneyShort(list.reduce((t, r) => t + r.amount, 0)) + '</b></div>' : ldSumHTML(month);
+      document.getElementById('fees-list').innerHTML = list.length ? list.map(r => ldRowHTML(r, true)).join('') : '<p class="inc-empty">' + (due ? '沒有未付的其他費用。' : '這個月還沒有其他費用。') + '</p>';
+    }
+    function refreshFeesIfVisible() { refreshIncomeIfVisible(); }
 
-    // ============ 💰 收款紀錄：學費、雜費、琴房租金，照日期列出來 ============
+    // ============ 📒 學生的收費明細：學費（照上課日期）＋其他費用＋琴房租借 ============
+    let ledgerView = 'month', ledgerMonth = null, ledgerStudentId = null;
+    function lessonDatesText(items) {
+      let n = Math.round(items.reduce((t, u) => t + u.amount, 0) * 100) / 100;
+      let ds = items.map(u => u.item.kind === 'adjust' ? envAdjustLabel(u.item.note) : envShortDate(u.item.date));
+      return (ds.length > 6 ? ds.slice(0, 6).join('、') + ' 等' : ds.join('、')) + ' 共 ' + n + ' 堂';
+    }
+    function studentLedgerRows(s) {
+      let env = buildTuitionEnvelope(s), fee = Number(s.fee) || 0, rows = [];
+      // 學費：照月份，已付的依「哪一筆繳費」分組，沒付的一組
+      let groups = {};
+      env.periods.forEach(x => x.uses.forEach(u => { let k = u.item.date.slice(0, 7) + '|p|' + x.pay.id; (groups[k] = groups[k] || { pay: x.pay, items: [] }).items.push(u); }));
+      env.unpaid.forEach(u => { let k = u.item.date.slice(0, 7) + '|u'; (groups[k] = groups[k] || { pay: null, items: [] }).items.push(u); });
+      Object.keys(groups).forEach(k => {
+        let g = groups[k], n = g.items.reduce((t, u) => t + u.amount, 0);
+        rows.push({ key: 'tuition:' + k, kind: 'tuition', date: g.items[0].item.date, cat: '學費', name: lessonDatesText(g.items), amount: Math.round(n * fee), lessons: n, paid: !!g.pay, due: !g.pay,
+          status: g.pay ? '已付（' + reminderMD(g.pay.date) + '）' : '未付', open: g.pay ? "openPayEditModal('" + g.pay.id + "')" : "openQuickPayAll('" + s.id + "')", c: '', unpaidItems: g.pay ? null : g.items });
+      });
+      materialSales.filter(m => m.studentId === s.id && m.date).forEach(m => rows.push(feeRowOfSale(m)));
+      rentalData.rentals.filter(r => r.payMode === 'single' && r.date && rentalStudentId(r) === s.id).forEach(r => rows.push(feeRowOfRental(r)));
+      (rentalData.purchases || []).filter(pu => pu.date).map(feeRowOfPurchase).filter(r => r.sid === s.id).forEach(r => rows.push(r));
+      return { rows, env };
+    }
+    function ldTagOf(r) { return r.kind === 'tuition' ? '<span class="ld-k t">學費</span>' : feeKindTag(r.cat); }
+    function renderStudentLedger(s) {
+      if (ledgerStudentId !== s.id) { ledgerStudentId = s.id; ledgerView = 'month'; ledgerMonth = getCurrentMonthStr(); }
+      let { rows, env } = studentLedgerRows(s);
+      let dueRows = rows.filter(r => r.due).sort((a, b) => a.date.localeCompare(b.date));
+      let p = ledgerMonth.split('-');
+      let month = rows.filter(r => r.date.slice(0, 7) === ledgerMonth).sort((a, b) => (a.date + (a.kind === 'tuition' ? '0' : '1') + a.c).localeCompare(b.date + (b.kind === 'tuition' ? '0' : '1') + b.c));
+      let list = ledgerView === 'due' ? dueRows : month;
+      let rowHTML = r => ldRowHTML(Object.assign({}, r), false).replace('<div class="ld-m">' + feeKindTag(r.cat), '<div class="ld-m">' + ldTagOf(r));
+      let balance = getStudentBalance(s.id), fee = Number(s.fee) || 0;
+      let status = balance > 0 ? '<span class="u">⚠️ 尚欠 ' + balance + ' 堂（約 NT$ ' + Math.round(balance * fee).toLocaleString() + '）</span>'
+        : balance < 0 ? '<span class="p">✅ 預繳剩 ' + Math.abs(balance) + ' 堂' + (env.projectedEnd && env.unscheduled <= ENV_EPS ? '，預計上到 ' + envDateLabel(env.projectedEnd) : '') + '</span>' : '<span>✅ 學費已結清</span>';
+      let dueSum = dueRows.reduce((t, r) => t + r.amount, 0);
+      return `<div class="card ld-card">
+        <div class="ld-title">📒 收費明細</div>
+        <div class="ld-status">已上課 ${getStudentDebit(s.id)} 堂｜已繳 ${getStudentCredit(s.id)} 堂<br>${status}</div>
+        <div class="ld-seg"><button type="button" class="${ledgerView === 'month' ? 'on' : ''}" onclick="setLedgerView('month')">每月明細</button><button type="button" class="${ledgerView === 'due' ? 'on' : ''}" onclick="setLedgerView('due')">所有未付 ${dueRows.length}</button></div>
+        ${ledgerView === 'month' ? `<div class="inc-nav"><button type="button" onclick="shiftLedgerMonth(-1)" aria-label="上個月">‹</button><div>${p[0]} 年 ${Number(p[1])} 月</div><button type="button" onclick="shiftLedgerMonth(1)" aria-label="下個月">›</button></div><div class="ld-sum">${ldSumHTML(month)}</div>`
+          : `<div class="ld-sum"><div class="u">未付 ${dueRows.length} 筆<b>${moneyShort(dueSum)}</b></div></div>`}
+        <div class="ld-list">${list.length ? list.map(rowHTML).join('') : '<p class="inc-empty">' + (ledgerView === 'due' ? '沒有未付的費用。' : '這個月沒有費用。') + '</p>'}</div>
+        <div class="ld-btns"><button type="button" class="ld-b1" onclick="openFeeCatPicker({ studentId: '${s.id}' })">＋ 新增其他費用</button><button type="button" class="ld-b2" onclick="openQuickPayAll('${s.id}')">💰 收款</button></div>
+        <button type="button" class="ld-b1 ld-wide" onclick="copyStudentNotice('${s.id}')">📋 複製繳費通知</button>
+      </div>`;
+    }
+    function setLedgerView(v) { ledgerView = v; renderStudentDetailPayment(); }
+    function shiftLedgerMonth(n) {
+      let p = ledgerMonth.split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1);
+      ledgerMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      renderStudentDetailPayment();
+    }
+    // 收費明細的繳費通知：所有未付的學費＋其他費用
+    function copyStudentNotice(sid) {
+      let s = students.find(x => x.id === sid);
+      if (!s) return;
+      let env = buildTuitionEnvelope(s), tuition = null;
+      if (env.unpaidTotal > ENV_EPS) {
+        let amt = autoPayAmount(s, env.unpaidTotal);
+        tuition = { lessons: env.unpaidTotal, amount: amt, dates: env.unpaid.filter(u => u.item.kind !== 'adjust').map(u => envShortDate(u.item.date)) };
+      }
+      let fees = pendingFeesOf(s.id).map(feeOfPend);
+      if (!tuition && !fees.length) { smToast('沒有未付的費用'); return; }
+      copyTextToParent(buildPayNotice(s, tuition, fees));
+    }
+    // 學費袋、點名提醒裡的未收款：點了打開那一筆
+    function openPendItem(kind, id) { if (kind === 'rental') openRentalModal(id); else openFeeForm({ editId: id }); }
+
+    // ============ 📋 收款紀錄表：學費、其他費用、琴房租金，照日期列出來 ============
     // 只是把各處已經存的紀錄集中起來看，不另外存資料；點一筆就打開它原本的修改視窗
     let incomeMonth = null, incomeKind = 'all';
-    const INCOME_KINDS = [['all', '全部'], ['tuition', '學費'], ['material', '雜費'], ['rental', '琴房租金']];
-    function openIncomePage() { if (!incomeMonth) incomeMonth = getCurrentMonthStr(); showPage('income-page'); }
+    const INCOME_KINDS = [['all', '全部'], ['tuition', '學費'], ['other', '其他費用']];
+    function openIncomePage(monthStr) { if (monthStr) incomeMonth = monthStr; if (!incomeMonth) incomeMonth = getCurrentMonthStr(); showPage('income-page'); }
     function shiftIncomeMonth(n) {
       let p = (incomeMonth || getCurrentMonthStr()).split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1);
       incomeMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
@@ -7450,7 +7516,7 @@
     function incomeEntries() {
       let out = [];
       paymentRecords.forEach(p => out.push({ kind: 'tuition', id: p.id, date: p.date, name: p.studentName || '', sid: p.studentId, amount: hasPayAmount(p) ? Number(p.amount) : null, lessons: Number(p.lessons) || 0, note: p.note || '', auto: AUTO_PAY_NOTES.includes(p.note), dupOk: !!p.dupOk, c: p.createdAt || '' }));
-      materialSales.forEach(m => { if (!m.unpaid) out.push({ kind: 'material', id: m.id, date: salePaidDate(m), name: m.buyerName || '', amount: Number(m.salePrice) || 0, item: m.itemName || '', qty: m.quantity, other: m.fromInventory === false, given: m.paidDate ? m.date : '', c: m.createdAt || '' }); });
+      materialSales.forEach(m => { if (!m.unpaid) out.push({ kind: 'material', id: m.id, date: salePaidDate(m), name: m.buyerName || '', amount: Number(m.salePrice) || 0, item: m.itemName || '', qty: m.quantity, cat: saleCat(m), pass: !!m.passThrough, given: m.paidDate ? m.date : '', c: m.createdAt || '' }); });
       rentalData.rentals.forEach(r => { if (r.payMode === 'prepaid' || !r.paid) return; out.push({ kind: 'rental', id: r.id, date: r.paidDate || r.date, name: r.renterName || '', amount: Number(r.amount) || 0, sub: reminderMD(r.date) + ' ' + (r.time || '') + ' ' + (getLocationAbbrByName(r.location) || r.location || ''), c: r.createdAt || '' }); });
       (rentalData.purchases || []).forEach(pu => { let rt = rentalData.renters.find(x => x.id === pu.renterId); out.push({ kind: 'rental', prepaid: true, id: pu.id, renterId: pu.renterId, date: pu.date, name: rt ? rt.name : '', amount: Number(pu.amount) || 0, sub: '預繳 ' + pu.hours + ' 小時' + (pu.note ? '（' + pu.note + '）' : ''), c: '' }); });
       // 可能重複：同一位學生、同一天、一樣堂數和金額的學費有兩筆以上（「照樣登記」確認過的就不標）
@@ -7468,11 +7534,11 @@
         sub = e.auto ? '' : e.note;
         right = (e.amount === null ? '<span class="inc-noamt">沒填金額</span>' : '<span' + (e.amount < 0 || e.lessons < 0 ? ' class="neg"' : '') + '>' + incomeMoney(e.amount) + '</span>') + '<div>' + e.lessons + ' 堂</div>';
       } else if (e.kind === 'material') {
-        tags = e.other ? '<span class="inc-tag m">其他費用</span>' : '<span class="inc-tag m">教材</span>';
+        tags = '<span class="inc-tag m">' + escHTML(e.cat) + '</span>' + (e.pass ? '<span class="inc-tag s">代付</span>' : '');
         sub = e.item + (Number(e.qty) !== 1 ? ' ×' + e.qty : '') + (e.given ? '（' + reminderMD(e.given) + ' 給）' : '');
         right = incomeMoney(e.amount);
       } else {
-        tags = '<span class="inc-tag r">琴房租金</span>';
+        tags = '<span class="inc-tag r">琴房</span>';
         sub = e.sub;
         right = incomeMoney(e.amount);
       }
@@ -7489,18 +7555,18 @@
       // 有打字搜尋：不分月份，全部找；沒有：只看這個月
       let base = q ? all.filter(e => (e.name || '').toLowerCase().includes(q) || (e.item || '').toLowerCase().includes(q)) : all.filter(e => e.date.slice(0, 7) === incomeMonth);
       document.getElementById('inc-nav').style.display = q ? 'none' : 'flex';
-      document.getElementById('inc-pending').innerHTML = q ? '' : pendingBlockHTML(allPendingSales());
-      const sumOf = k => base.filter(e => e.kind === k && e.amount !== null).reduce((t, e) => t + e.amount, 0);
-      let tu = sumOf('tuition'), ma = sumOf('material'), re = sumOf('rental');
+      const sumOf = f => base.filter(e => f(e) && e.amount !== null).reduce((t, e) => t + e.amount, 0);
+      let tu = sumOf(e => e.kind === 'tuition'), ot = sumOf(e => e.kind !== 'tuition'), pass = sumOf(e => e.pass);
       let lessons = Math.round(base.filter(e => e.kind === 'tuition').reduce((t, e) => t + e.lessons, 0) * 100) / 100;
       let noAmt = base.filter(e => e.kind === 'tuition' && e.amount === null).length;
       document.getElementById('inc-summary').innerHTML =
-        '<div class="inc-big"><b>' + incomeMoney(tu + ma + re) + '</b><span>' + (q ? '搜尋「' + escHTML(q) + '」（全部月份）' : '這個月收到') + '</span></div>' +
-        '<div class="inc-parts">學費 ' + incomeMoney(tu) + '（' + lessons + ' 堂）<br>雜費 ' + incomeMoney(ma) + '<br>琴房租金 ' + incomeMoney(re) + '</div>' +
+        '<div class="inc-big"><b>' + incomeMoney(tu + ot) + '</b><span>' + (q ? '搜尋「' + escHTML(q) + '」（全部月份）' : '這個月收到') + (pass ? '<br>含代付 ' + incomeMoney(pass) : '') + '</span></div>' +
+        '<div class="inc-parts">學費 ' + incomeMoney(tu) + '（' + lessons + ' 堂）<br>其他費用 ' + incomeMoney(ot) + '</div>' +
         (noAmt ? '<div class="inc-note">有 ' + noAmt + ' 筆學費沒填金額，沒有算進去（點那一筆可以補上）</div>' : '');
-      let count = k => k === 'all' ? base.length : base.filter(e => e.kind === k).length;
+      const inKind = (e, k) => k === 'all' || (k === 'tuition' ? e.kind === 'tuition' : e.kind !== 'tuition');
+      let count = k => base.filter(e => inKind(e, k)).length;
       document.getElementById('inc-chips').innerHTML = INCOME_KINDS.map(k => '<button type="button" class="' + (incomeKind === k[0] ? 'on' : '') + '" onclick="setIncomeKind(\'' + k[0] + '\')">' + k[1] + ' ' + count(k[0]) + '</button>').join('');
-      let list = base.filter(e => incomeKind === 'all' || e.kind === incomeKind).sort((a, b) => (b.date + b.c).localeCompare(a.date + a.c));
+      let list = base.filter(e => inKind(e, incomeKind)).sort((a, b) => (b.date + b.c).localeCompare(a.date + a.c));
       if (q && list.length > 300) list = list.slice(0, 300);
       if (!list.length) { document.getElementById('inc-list').innerHTML = '<p class="inc-empty">' + (q ? '找不到「' + escHTML(q) + '」的收款紀錄。' : '這個月還沒有收款紀錄。') + '</p>'; return; }
       let html = '', i = 0;
@@ -7515,7 +7581,7 @@
     // 點一筆：打開它原本的修改視窗
     function openIncomeEntry(kind, id) {
       if (kind === 'tuition') openPayEditModal(id);
-      else if (kind === 'material') openEditSaleModal(id);
+      else if (kind === 'material') openFeeForm({ editId: id });
       else if (kind === 'rental') openRentalModal(id);
     }
     function openIncomeRenter(renterId) { openRentalPage(); expandedRenterId = renterId; showRentalSubtab('renters'); }
@@ -7536,7 +7602,10 @@
     let incomeRefreshTimer = null;
     function refreshIncomeIfVisible() {
       clearTimeout(incomeRefreshTimer);
-      incomeRefreshTimer = setTimeout(() => { let pg = document.getElementById('income-page'); if (pg && pg.style.display === 'block') renderIncomePage(); }, 0);
+      incomeRefreshTimer = setTimeout(() => {
+        let pg = document.getElementById('income-page'); if (pg && pg.style.display === 'block') renderIncomePage();
+        let fp = document.getElementById('fees-page'); if (fp && fp.style.display === 'block') renderFeesPage();
+      }, 0);
     }
 
     function openExpensePage(monthStr) {
@@ -7689,12 +7758,12 @@
 
       // 二、額外收入
       let hasSale = r.extraRows.some(x => x.refCost !== null);
-      h += '<h2>二、額外收入</h2><table><thead><tr><th>日期</th><th>項目</th><th>對象</th><th class="num">進貨成本（參考）</th><th class="num">金額</th></tr></thead><tbody>';
-      if (r.extraRows.length === 0) h += emptyRow(5, '本月沒有額外收入');
+      h += '<h2>二、其他費用收入</h2><table><thead><tr><th>日期</th><th>項目</th><th>對象</th><th class="num">進貨成本（參考）</th><th class="num">金額</th></tr></thead><tbody>';
+      if (r.extraRows.length === 0) h += emptyRow(5, '本月沒有其他費用收入');
       r.extraRows.forEach(row => {
         h += '<tr><td class="nowrap">' + formatReportDate(row.date) + '</td><td>' + escHTML(row.item) + '</td><td>' + escHTML(row.who) + '</td><td class="num">' + (row.refCost === null ? '—' : money(row.refCost)) + '</td><td class="num">' + money(row.amount) + '</td></tr>';
       });
-      h += '<tr class="total"><td colspan="4">額外收入合計</td><td class="num">' + money(r.extraTotal) + '</td></tr></tbody></table>';
+      h += '<tr class="total"><td colspan="4">其他費用收入合計</td><td class="num">' + money(r.extraTotal) + '</td></tr></tbody></table>';
       if (hasSale) h += '<p class="foot-note">※ 教材銷售以售價計入收入；「進貨成本」僅供對照，已在進貨當月計入支出，不會重複扣除。</p>';
 
       // 琴房租借收入（有租借功能或這個月有租借收入才列出來，沒在用的老師不會看到這一段）
@@ -7732,7 +7801,7 @@
       // 本月結算
       h += '<h2>' + n[5] + '、本月結算</h2><table class="summary"><tbody>';
       h += '<tr><td>授課收入</td><td class="num">' + money(r.teachingTotal) + '</td></tr>';
-      h += '<tr><td>額外收入</td><td class="num">' + money(r.extraTotal) + '</td></tr>';
+      h += '<tr><td>其他費用收入</td><td class="num">' + money(r.extraTotal) + '</td></tr>';
       if (showRental) h += '<tr><td>琴房租借收入</td><td class="num">' + money(r.rentalTotal) + '</td></tr>';
       h += '<tr class="sub"><td>收入合計</td><td class="num">' + money(r.incomeTotal) + '</td></tr>';
       h += '<tr><td>減：支出</td><td class="num">−' + money(r.expenseTotal) + '</td></tr>';
@@ -8076,20 +8145,6 @@
 
     function hasWeeklySchedule(s) { return !!s && s.freq !== 'appointment' && s.dayIndex !== '' && s.dayIndex !== undefined && s.dayIndex !== null; }
 
-    function togglePayHistory(studentId, idPrefix) {
-      idPrefix = idPrefix || '';
-      let el = document.getElementById(idPrefix + 'payhist_' + studentId);
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
-
-    async function deletePaymentRecord(recordId, idPrefix) {
-      idPrefix = idPrefix || '';
-      if (await smConfirm('確定要刪除這筆繳費紀錄嗎？')) {
-        paymentRecords = paymentRecords.filter(p => p.id !== recordId);
-        savePaymentToMemory();
-        renderStudentDetailPayment();
-      }
-    }
 
 
 
@@ -8253,7 +8308,7 @@
       let msg, warn = false;
       if (!fee) msg = '這位學生還沒設定單堂學費，堂數和金額要各自填。';
       else if (hasN && hasA && lEl.dataset.derived === '1' && Math.abs(n - Math.round(n)) > 0.001) {
-        msg = '⚠️ NT$ ' + a.toLocaleString() + ' ÷ 單堂 NT$ ' + fee.toLocaleString() + ' ＝ ' + n + ' 堂，不是整數，請確認堂數（書錢請在進銷存的「銷售」記）'; warn = true;
+        msg = '⚠️ NT$ ' + a.toLocaleString() + ' ÷ 單堂 NT$ ' + fee.toLocaleString() + ' ＝ ' + n + ' 堂，不是整數，請確認堂數（書錢請記在「其他費用」）'; warn = true;
       } else if (hasN && hasA && Math.round(n * fee) !== Math.round(a)) {
         let d = Math.round(a - n * fee);
         msg = '⚠️ ' + n + ' 堂 × NT$ ' + fee.toLocaleString() + ' ＝ NT$ ' + Math.round(n * fee).toLocaleString() + '，實收' + (d < 0 ? '少' : '多') + ' NT$ ' + Math.abs(d).toLocaleString() + '，請確認'; warn = true;
@@ -8348,7 +8403,9 @@
     // ============ 快速登記繳費（月曆、點名視窗、團體課、首頁都能直接打開）============
     // 表單跟學生詳細資料裡的「💰 登記繳費」完全一樣，只是不用先繞到學生名單找人。
     let qpStudentId = null, qpDoneStudentId = null, qpLastPayId = null, qpLocked = false, qpFromPicker = false;
-    let qpLastBatch = null; // 剛剛那次登記了什麼：{ studentId, payId, saleIds }（「登記錯了，刪掉這次」用）
+    let qpLastBatch = null; // 剛剛那次登記了什麼：{ studentId, payId, collected: [{ kind, id }] }（「登記錯了，刪掉這次」用）
+    let qpCheckAll = false; // 從收費明細按「收款」打開：未收款全部先勾好
+    function openQuickPayAll(studentId) { qpCheckAll = true; openQuickPay(studentId); qpCheckAll = false; }
     function isAnyOtherModalOpen() {
       return Array.from(document.querySelectorAll('[id$="-modal"]')).some(el => el.id !== 'quickpay-modal' && (el.style.display === 'flex' || el.style.display === 'block'));
     }
@@ -8382,7 +8439,7 @@
     }
     function renderQuickPayPicker() {
       let q = document.getElementById('qp-search').value.trim().toLowerCase();
-      let rows = students.filter(s => !s.endDate && (!q || s.name.toLowerCase().includes(q))).map(s => ({ s, b: getStudentBalance(s.id), pend: pendingSalesOf(s.id) }));
+      let rows = students.filter(s => !s.endDate && (!q || s.name.toLowerCase().includes(q))).map(s => ({ s, b: getStudentBalance(s.id), pend: pendingFeesOf(s.id) }));
       let owed = rows.filter(r => r.b > 0 || r.pend.length).sort((a, b) => b.b - a.b);
       let rest = rows.filter(r => !(r.b > 0 || r.pend.length)).sort((a, b) => a.s.name.localeCompare(b.s.name, 'zh-Hant'));
       let row = r => {
@@ -8406,13 +8463,13 @@
       document.getElementById('qp-date').value = qpPresetDate || formatDate(new Date()); // 從當天視窗打開的，帶入那一天
       resetPayPair('qp-lessons', 'qp-amount');
       document.getElementById('qp-note').value = '';
-      document.getElementById('qp-fees').innerHTML = '';
       renderPaySuggest('qp-suggest', s.id, 'qp-lessons', 'qp-amount');
       renderQuickPayRecent();
-      // 學費預設勾；雜費：有未收款就預設勾並展開（打開就看得到），沒有就收起來
+      // 學費預設勾；其他費用：有未收款就預設勾並展開（打開就看得到），沒有就收起來。從收費明細按「收款」：未收款全部先勾好
       document.getElementById('qp-tuition-on').checked = true;
-      renderQpPending();
-      document.getElementById('qp-fees-on').checked = pendingSalesOf(s.id).length > 0;
+      renderQpPending(false);
+      qpCheckAll = false;
+      document.getElementById('qp-fees-on').checked = pendingFeesOf(s.id).length > 0;
       onQpSectionToggle();
       quickPayShow('form');
     }
@@ -8447,14 +8504,14 @@
         .sort((a, b) => (salePaidDate(b) + (b.createdAt || '')).localeCompare(salePaidDate(a) + (a.createdAt || ''))).slice(0, 3);
       let lines = [];
       if (last) lines.push('🕘 最近一次學費：' + escHTML(payRecLine(last)));
-      if (fees.length) lines.push('🕘 最近收的雜費：' + fees.map(m => escHTML(reminderMD(salePaidDate(m)) + ' ' + saleItemLabel(m) + ' ' + moneyShort(m.salePrice))).join('、'));
+      if (fees.length) lines.push('🕘 最近收的其他費用：' + fees.map(m => escHTML(reminderMD(salePaidDate(m)) + ' ' + saleItemLabel(m) + ' ' + moneyShort(m.salePrice))).join('、'));
       let sameDay = (last && last.date === date) || fees.some(m => salePaidDate(m) === date);
       el.className = 'qp-recent' + (sameDay ? ' warn' : '');
       el.innerHTML = lines.join('<br>') + (sameDay ? '<br><b>⚠️ 這一天已經有登記了，確認一下不是重複</b>' : '');
       el.style.display = lines.length ? 'block' : 'none';
     }
 
-    // ---------- 學費、雜費：兩個大項都用勾選；雜費裡每一項再勾「本次收款」 ----------
+    // ---------- 學費、其他費用：兩個大項都用勾選；其他費用裡每一筆未收款再勾「本次收款」 ----------
     function qpTuitionOn() { return document.getElementById('qp-tuition-on').checked; }
     function qpFeesOn() { return document.getElementById('qp-fees-on').checked; }
     function onQpSectionToggle() {
@@ -8463,123 +8520,32 @@
       document.getElementById('qp-tuition-toggle').classList.toggle('off', !t);
       document.getElementById('qp-fee-box').style.display = f ? 'block' : 'none';
       document.getElementById('qp-fee-toggle').classList.toggle('off', !f);
-      if (f && !document.querySelector('#qp-pending .qp-pend-row') && !document.querySelector('#qp-fees .qf-row')) addQpFeeRow(false); // 沒有未收款：勾了雜費就直接給一列
-      else refreshQpTotal();
-    }
-    // 這位學生的未收款：勾了＝這次收
-    function renderQpPending() {
-      let list = pendingSalesOf(qpStudentId);
-      document.getElementById('qp-pend-count').innerText = list.length ? list.length + ' 筆未收款' : '';
-      document.getElementById('qp-pending').innerHTML = list.map(m => `<label class="qp-pend-row"><input type="checkbox" class="qp-cb qp-pend-cb" data-id="${m.id}" onchange="refreshQpTotal()"><span class="qp-pend-mid">${escHTML(saleItemLabel(m))}<small>${reminderMD(m.date)} 給</small></span><span class="qp-pend-r">${moneyShort(m.salePrice)}<span class="qp-st u">未收款</span></span></label>`).join('');
-    }
-
-    // ---------- 雜費：新加的項目（跟「進銷存 → 新增銷售」是同一份資料：會扣庫存、收款時利潤算進結算） ----------
-    function addQpFeeRow(focus) {
-      let box = document.getElementById('qp-fees');
-      box.insertAdjacentHTML('beforeend', `<div class="qf-row">
-        <div class="qf-top"><input type="checkbox" class="qp-cb qf-paid" aria-label="本次收款" onchange="refreshQpFees()"><input type="text" class="form-control qf-item" placeholder="品名（打字搜尋庫存，或直接輸入）" autocomplete="off" oninput="onQfItemInput(this)"><button type="button" class="qf-del" onclick="removeQfRow(this)" aria-label="刪掉這一項">✕</button></div>
-        <div class="name-chips qf-chips"></div>
-        <div class="qf-nums"><span>數量</span><input type="number" class="form-control qf-qty" value="1" min="1" step="1" inputmode="numeric" oninput="refreshQpFees()"><span>單價</span><input type="number" class="form-control qf-price" min="0" step="1" inputmode="numeric" oninput="this.dataset.manual = this.value === '' ? '' : '1'; refreshQpFees()"><span class="qf-state u"></span></div>
-        ${pdLineHTML()}
-        <div class="bt-status qf-status" style="display:none;"></div>
-        <div class="bt-cost qf-cost-wrap" style="display:none;">這一項的成本 <input type="number" class="form-control qf-cost" min="0" step="1" inputmode="numeric" placeholder="0" oninput="refreshQpFees()"> 元</div>
-      </div>`);
-      refreshQpFees();
-      if (focus) box.querySelector('.qf-row:last-child .qf-item').focus();
-      return box.querySelector('.qf-row:last-child');
-    }
-    function removeQfRow(btn) { let row = btn.closest('.qf-row'); if (row) row.remove(); refreshQpFees(); }
-    function qfUsedAbove(row) {
-      let used = {};
-      for (let r of document.querySelectorAll('#qp-fees .qf-row')) {
-        if (r === row) break;
-        let name = r.querySelector('.qf-item').value.trim(), qty = Number(r.querySelector('.qf-qty').value);
-        if (name && qty > 0 && getAllItemNames().includes(name)) used[name] = (used[name] || 0) + qty;
-      }
-      return used;
-    }
-    function onQfItemInput(input) {
-      tryResolveTypedCode(input);
-      let row = input.closest('.qf-row'), q = input.value.trim().toLowerCase(), chips = row.querySelector('.qf-chips');
-      if (!q) btShowChips(chips, '');
-      else {
-        let used = qfUsedAbove(row);
-        let left = n => Math.max(0, Number((getItemStock(n) - (used[n] || 0)).toFixed(2)));
-        let inv = getAllItemNames().filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q)
-          .sort((a, b) => (left(a) > 0 ? 0 : 1) - (left(b) > 0 ? 0 : 1)).slice(0, 8)
-          .map(n => ({ v: n, label: n + '（庫存 ' + left(n) + '）', fn: 'pickQfItem' }));
-        let other = otherSaleItemNames().filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q).slice(0, 4).map(n => ({ v: n, label: n + '（其他）', fn: 'pickQfItem' }));
-        btShowChips(chips, btChipsHTML(inv.concat(other)));
-      }
-      qfAutoPrice(row);
-      refreshQpFees();
-    }
-    function pickQfItem(chip) {
-      let row = chip.closest('.qf-row');
-      row.querySelector('.qf-item').value = chip.dataset.v;
-      btShowChips(row.querySelector('.qf-chips'), '');
-      qfAutoPrice(row);
-      refreshQpFees();
-    }
-    function qfAutoPrice(row) {
-      let price = row.querySelector('.qf-price');
-      if (price.dataset.manual === '1') return;
-      let def = itemDefaultPrice(row.querySelector('.qf-item').value.trim());
-      price.value = def === null ? '' : def;
-    }
-    function refreshQpFees() {
-      let used = {};
-      document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
-        let st = saleRowState(row, used, 'qf');
-        let priceRaw = row.querySelector('.qf-price').value, unit = btNum(priceRaw);
-        let paid = row.querySelector('.qf-paid').checked;
-        let sub = (st.qty > 1 && unit >= 0) ? Number((st.qty * unit).toFixed(2)) : null;
-        let stEl = row.querySelector('.qf-state');
-        stEl.innerText = (sub !== null ? btMoney(sub) + '・' : '') + (paid ? '已收款' : '未收款');
-        stEl.className = 'qf-state ' + (paid ? 'p' : 'u');
-        row.classList.toggle('on', paid);
-        updatePdLine(row, '預設售價', st.name ? itemDefaultPrice(st.name) : null, priceRaw, st.kind === 'inv' || st.kind === 'short');
-        let status = row.querySelector('.qf-status'), costWrap = row.querySelector('.qf-cost-wrap');
-        costWrap.style.display = 'none';
-        if (st.kind === 'empty') { status.style.display = 'none'; return; }
-        status.style.display = 'block';
-        if (st.kind === 'inv') {
-          used[st.name] = (used[st.name] || 0) + (st.qty || 0);
-          status.className = 'bt-status qf-status bt-ok';
-          status.innerText = '📦 庫存 ' + st.avail + (st.before ? '（上面已選 ' + st.before + ' 個）' : '') + '，會自動扣掉';
-        } else if (st.kind === 'short') {
-          status.className = 'bt-status qf-status bt-warn';
-          status.innerText = '⚠️ 庫存只剩 ' + st.avail + '，不夠 ' + st.qty + ' 個（可能忘了登記進貨）。請填這一項的成本，這一項不會扣庫存。';
-          costWrap.style.display = 'flex';
-        } else {
-          status.className = 'bt-status qf-status bt-warn';
-          status.innerText = '🆕 不在庫存裡：記成其他費用，全部算收入';
-        }
-      });
       refreshQpTotal();
     }
-    // 這次要收多少、記幾筆未收款
+    function qpPendKey(p) { return p.kind + ':' + p.id; }
+    // 這位學生的未收款（其他費用、琴房租借）：勾了＝這次收。keep：重畫時保留已經勾的
+    function renderQpPending(keep) {
+      let prev = new Set(keep ? Array.from(document.querySelectorAll('#qp-pending .qp-pend-cb')).filter(cb => cb.checked).map(cb => cb.dataset.key) : []);
+      let list = pendingFeesOf(qpStudentId);
+      document.getElementById('qp-pend-count').innerText = list.length ? list.length + ' 筆未收款' : '';
+      document.getElementById('qp-pending').innerHTML = list.length ? list.map(p => `<label class="qp-pend-row"><input type="checkbox" class="qp-cb qp-pend-cb" data-key="${qpPendKey(p)}"${(qpCheckAll || prev.has(qpPendKey(p))) ? ' checked' : ''} onchange="refreshQpTotal()"><span class="qp-pend-mid">${escHTML(p.name)}<small>${reminderMD(p.date)}・${escHTML(feeCatTag(p.cat))}${p.ref.passThrough ? '・代付' : ''}</small></span><span class="qp-pend-r">${moneyShort(p.amount)}<span class="qp-st u">未收款</span></span></label>`).join('')
+        : '<p class="qp-fee-empty">沒有未收款。</p>';
+      if (keep && list.length && !qpFeesOn()) { document.getElementById('qp-fees-on').checked = true; onQpSectionToggle(); }
+    }
+    function qpCheckedPending() {
+      if (!qpFeesOn()) return [];
+      let keys = new Set(Array.from(document.querySelectorAll('#qp-pending .qp-pend-cb')).filter(cb => cb.checked).map(cb => cb.dataset.key));
+      return pendingFeesOf(qpStudentId).filter(p => keys.has(qpPendKey(p)));
+    }
     function qpCollectSummary() {
       let tuitionOn = qpTuitionOn(), feesOn = qpFeesOn();
       let amt = parsePayAmount(document.getElementById('qp-amount').value);
       let tuitionKnown = amt !== undefined && amt !== null;
-      let paidFees = 0, paidCount = 0, unpaidCount = 0;
-      if (feesOn) {
-        document.querySelectorAll('#qp-pending .qp-pend-cb').forEach(cb => {
-          if (!cb.checked) return;
-          let m = materialSales.find(x => x.id === cb.dataset.id);
-          if (m) { paidFees += Number(m.salePrice) || 0; paidCount++; }
-        });
-        document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
-          if (!row.querySelector('.qf-item').value.trim()) return;
-          let qty = Number(row.querySelector('.qf-qty').value), unit = btNum(row.querySelector('.qf-price').value);
-          if (row.querySelector('.qf-paid').checked) { paidCount++; if (qty > 0 && unit >= 0) paidFees += qty * unit; }
-          else unpaidCount++;
-        });
-      }
-      return { tuitionOn, feesOn, tuitionAmt: tuitionOn && tuitionKnown ? amt : 0, tuitionKnown, paidFees: Number(paidFees.toFixed(2)), paidCount, unpaidCount, collecting: tuitionOn || paidCount > 0 };
+      let items = qpCheckedPending();
+      let paidFees = Number(items.reduce((t, p) => t + (Number(p.amount) || 0), 0).toFixed(2));
+      return { tuitionOn, feesOn, tuitionAmt: tuitionOn && tuitionKnown ? amt : 0, tuitionKnown, items, paidFees, paidCount: items.length, collecting: tuitionOn || items.length > 0 };
     }
-    // 合計、按鈕文字：有收錢＝確定登記；只記未收款＝記為未收款；兩個都沒勾＝不能按
+    // 合計、按鈕：有要收的＝確定登記；學費、其他費用都沒勾＝不能按
     function refreshQpTotal() {
       let box = document.getElementById('qp-total');
       if (!box) return;
@@ -8592,37 +8558,17 @@
       if (c.paidCount > 0) {
         let parts = [];
         if (c.tuitionOn) parts.push('學費 ' + (c.tuitionKnown ? btMoney(c.tuitionAmt) : '（沒填金額）'));
-        parts.push('雜費 ' + btMoney(c.paidFees));
+        parts.push('其他費用 ' + btMoney(c.paidFees));
         box.innerHTML = '<div><div style="font-size:13px;">這次一共收</div><div style="font-size:12px; color:var(--c-text2);">' + parts.join('＋') + '</div></div><b>' + btMoney(c.tuitionAmt + c.paidFees) + '</b>';
         box.style.display = 'flex';
       } else box.style.display = 'none';
       let btn = document.getElementById('qp-submit');
-      if (c.collecting) { btn.innerText = '確定登記'; btn.disabled = false; }
-      else if (c.unpaidCount > 0) { btn.innerText = '記為未收款'; btn.disabled = false; }
-      else { btn.innerText = '請勾選學費或雜費'; btn.disabled = true; }
+      btn.innerText = c.collecting ? '確定登記' : '請勾選學費或其他費用';
+      btn.disabled = !c.collecting;
       btn.classList.toggle('is-disabled', btn.disabled);
       document.getElementById('qp-notice-btn').style.display = c.collecting ? 'block' : 'none';
     }
-    function qpReadFees() {
-      let used = {}, plan = [], problems = [];
-      document.querySelectorAll('#qp-fees .qf-row').forEach((row, i) => {
-        let st = saleRowState(row, used, 'qf');
-        let priceRaw = row.querySelector('.qf-price').value;
-        if (st.kind === 'empty' && priceRaw === '') return;
-        let label = '雜費第 ' + (i + 1) + ' 項' + (st.name ? '（' + st.name + '）' : '');
-        if (st.kind === 'empty') { problems.push(label + '：還沒填品名'); return; }
-        if (!(st.qty > 0)) problems.push(label + '：數量要大於 0');
-        let unit = btNum(priceRaw);
-        if (!(unit >= 0)) problems.push(label + '：還沒填單價');
-        let manualCost = null;
-        if (st.kind === 'short') { manualCost = btNum(row.querySelector('.qf-cost').value); if (!(manualCost >= 0)) problems.push(label + '：庫存不夠，請填成本（沒有成本就填 0）'); }
-        else if (st.kind === 'other') manualCost = 0; // 不在庫存裡的其他費用：全部算收入
-        else used[st.name] = (used[st.name] || 0) + st.qty;
-        plan.push({ st, unit, manualCost, paid: row.querySelector('.qf-paid').checked, pd: pdMode(row), eff: itemDefaultPrice(st.name) });
-      });
-      return { plan, problems };
-    }
-    // 可能重複登記：同一位學生同一天已經有學費；或最近 7 天有一樣堂數、一樣金額的學費；雜費：同一個品項最近 7 天記過（含未收款）
+    // 可能重複登記：同一位學生同一天已經有學費；或最近 7 天有一樣堂數、一樣金額的學費；其他費用：同一個品項最近 7 天記過（含未收款）
     function findPossibleDupPayments(sid, date, lessons, amount, feeNames) {
       const near = x => Math.abs(peDayDiff(x.date, date)) <= 7 || (x.createdAt && Date.now() - new Date(x.createdAt).getTime() <= 7 * 86400000);
       let out = [], st = students.find(x => x.id === sid);
@@ -8637,64 +8583,71 @@
       return out;
     }
 
-    // ---------- 給家長的文字：本期學費／本期雜費／共 ----------
+    // ---------- 給家長的文字：本期學費／其他費用／共 ----------
     function payNoticeEnd() { return (appSettings.payNoticeEnd || '').trim() || '再麻煩您了，謝謝！'; }
     function feeText(name, qty, amount) { return name + (Number(qty) > 1 ? ' ×' + qty : '') + ' NT$ ' + Math.round(Number(amount) || 0).toLocaleString(); }
-    // 雜費只列這次要收的；只有一項費用時不寫「共」；學費沒填金額也不寫「共」
+    // 其他費用：琴房租借合併成一行（次數、日期）；兩項以內寫在同一行，三項以上一項一行；只有一項費用時不寫「共」；學費沒填金額也不寫「共」
+    // tuition：{ lessons, amount, dates }；fees：[{ name, qty, amount, rental, date }]
     function payBlockLines(tuition, fees) {
       let lines = [], parts = 0, known = true, total = 0;
       if (tuition) {
         let hasAmt = tuition.amount !== undefined && tuition.amount !== null;
-        lines.push('本期學費：' + tuition.lessons + ' 堂' + (hasAmt ? ' NT$ ' + Math.round(Number(tuition.amount)).toLocaleString() : ''));
+        lines.push('本期學費：' + tuition.lessons + ' 堂' + (hasAmt ? ' NT$ ' + Math.round(Number(tuition.amount)).toLocaleString() : '') + (tuition.dates && tuition.dates.length ? '（' + tuition.dates.join('、') + '）' : ''));
         parts++;
         if (hasAmt) total += Number(tuition.amount); else known = false;
       }
-      if (fees.length) {
-        lines.push('本期雜費：' + fees.map(f => feeText(f.name, f.qty, f.amount)).join('、'));
-        parts += fees.length;
-        fees.forEach(f => { total += Number(f.amount) || 0; });
+      let texts = [], rentals = fees.filter(f => f.rental);
+      fees.filter(f => !f.rental).forEach(f => texts.push(feeText(f.name, f.qty, f.amount)));
+      if (rentals.length) {
+        let sum = rentals.reduce((t, f) => t + (Number(f.amount) || 0), 0);
+        texts.push('琴房租借 ' + rentals.length + ' 次 NT$ ' + Math.round(sum).toLocaleString() + '（' + rentals.map(f => envShortDate(f.date)).join('、') + '）');
       }
+      if (texts.length) {
+        if (texts.length <= 2) lines.push('其他費用：' + texts.join('、'));
+        else { lines.push('其他費用：'); texts.forEach(t => lines.push('・' + t)); }
+      }
+      parts += fees.length;
+      fees.forEach(f => { total += Number(f.amount) || 0; });
       if (parts >= 2 && known) lines.push('共 NT$ ' + Math.round(total).toLocaleString());
       return lines;
     }
+    function feeOfPend(p) { return p.kind === 'rental' ? { rental: true, date: p.date, amount: p.amount } : { name: p.ref.itemName, qty: p.ref.quantity, amount: p.ref.salePrice }; }
     function copyTextToParent(msg) {
       let done = () => alert('✅ 已複製，可以直接貼到 LINE：\n\n' + msg);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done).catch(() => smCopyBox('複製下面這段訊息：', msg));
       else smCopyBox('複製下面這段訊息：', msg);
     }
-    // 收款前：照現在填的學費、勾的雜費，產生繳費通知（不登記）
+    // 學費剛好是還沒繳的那幾堂：列出日期
+    function tuitionDatesFor(s, lessons) {
+      let env = buildTuitionEnvelope(s);
+      if (!(env.unpaidTotal > ENV_EPS) || Math.abs(env.unpaidTotal - lessons) > ENV_EPS) return [];
+      return env.unpaid.filter(u => u.item.kind !== 'adjust').map(u => envShortDate(u.item.date));
+    }
+    function buildPayNotice(s, tuition, fees) {
+      let studio = (appSettings.studioName || '').trim();
+      return [(studio ? '【' + studio + '】' : '') + s.name + ' 繳費通知', ''].concat(payBlockLines(tuition, fees), ['', payNoticeEnd()]).join('\n');
+    }
+    // 收款前：照現在填的學費、勾的其他費用，產生繳費通知（不登記）
     function copyPayNotice() {
       let s = students.find(x => x.id === qpStudentId);
       if (!s) return;
-      let c = qpCollectSummary(), tuition = null, fees = [];
+      let c = qpCollectSummary(), tuition = null;
       if (c.tuitionOn) {
         let raw = document.getElementById('qp-lessons').value, lessons = Number(raw);
         if (raw === '' || !lessons) { alert('請先填學費的堂數！'); return; }
         let amt = parsePayAmount(document.getElementById('qp-amount').value);
-        tuition = { lessons: lessons, amount: amt === null ? undefined : amt };
+        tuition = { lessons: lessons, amount: amt === null ? undefined : amt, dates: tuitionDatesFor(s, lessons) };
       }
-      if (c.feesOn) {
-        document.querySelectorAll('#qp-pending .qp-pend-cb').forEach(cb => {
-          let m = cb.checked && materialSales.find(x => x.id === cb.dataset.id);
-          if (m) fees.push({ name: m.itemName, qty: m.quantity, amount: m.salePrice });
-        });
-        document.querySelectorAll('#qp-fees .qf-row').forEach(row => {
-          let name = row.querySelector('.qf-item').value.trim(), qty = Number(row.querySelector('.qf-qty').value), unit = btNum(row.querySelector('.qf-price').value);
-          if (name && row.querySelector('.qf-paid').checked && qty > 0 && unit >= 0) fees.push({ name: name, qty: qty, amount: qty * unit });
-        });
-      }
-      let studio = (appSettings.studioName || '').trim();
-      let lines = [(studio ? '【' + studio + '】' : '') + s.name + ' 繳費通知', ''].concat(payBlockLines(tuition, fees), ['', payNoticeEnd()]);
-      copyTextToParent(lines.join('\n'));
+      copyTextToParent(buildPayNotice(s, tuition, c.items.map(feeOfPend)));
     }
-    // 收款後：這次收了什麼（有學費就用學費紀錄；只收雜費就列雜費）
+    // 收款後：這次收了什麼（有學費就用學費紀錄的格式；只收其他費用就列其他費用）
     function copyQpReceipt() {
       let b = qpLastBatch, s = b && students.find(x => x.id === b.studentId);
       if (!s) return;
-      if (b.payId) { copyTuitionMessage(s.id, b.payId); return; }
-      let sales = (b.paidSaleIds || []).map(id => materialSales.find(m => m.id === id)).filter(Boolean);
+      let fees = (b.receipt || []);
+      if (b.payId) { copyTextToParent(buildTuitionMessage(s, buildTuitionEnvelope(s), b.payId, fees)); return; }
       let studio = (appSettings.studioName || '').trim();
-      let lines = [(studio ? '【' + studio + '】' : '') + s.name + ' 繳費紀錄', ''].concat(payBlockLines(null, sales.map(m => ({ name: m.itemName, qty: m.quantity, amount: m.salePrice }))));
+      let lines = [(studio ? '【' + studio + '】' : '') + s.name + ' 繳費紀錄', ''].concat(payBlockLines(null, fees));
       lines.push('', envStatusLine(buildTuitionEnvelope(s)));
       copyTextToParent(lines.join('\n'));
     }
@@ -8702,13 +8655,17 @@
     async function undoQuickPay() {
       let b = qpLastBatch;
       if (!b) return;
-      let col = b.collectedIds || [];
-      if (!b.payId && !b.saleIds.length && !col.length) return;
-      if (!await smConfirm('確定要刪掉剛剛登記的這一次嗎？' + (b.saleIds.length ? '\n（這次新加的雜費也會刪掉，扣掉的庫存會加回去）' : '') + (col.length ? '\n（這次收款的 ' + col.length + ' 筆會改回未收款）' : ''))) return;
+      let col = b.collected || [];
+      if (!b.payId && !col.length) return;
+      if (!await smConfirm('確定要刪掉剛剛登記的這一次嗎？' + (col.length ? '\n（這次收款的 ' + col.length + ' 筆其他費用會改回未收款）' : ''))) return;
       if (b.payId) { paymentRecords = paymentRecords.filter(p => p.id !== b.payId); savePaymentToMemory(); }
-      b.saleIds.forEach(removeSaleRecord);
-      col.forEach(id => { let m = materialSales.find(x => x.id === id); if (m) markSaleUnpaid(m); });
-      if (b.saleIds.length || col.length) afterInventoryChange();
+      let changedSale = false, changedRental = false;
+      col.forEach(x => {
+        if (x.kind === 'rental') { let r = rentalData.rentals.find(y => y.id === x.id); if (r) { markRentalUnpaid(r); changedRental = true; } }
+        else { let m = materialSales.find(y => y.id === x.id); if (m) { markSaleUnpaid(m); changedSale = true; } }
+      });
+      if (changedSale) afterInventoryChange();
+      if (changedRental) { saveRentalToMemory(); afterRentalChange(); }
       qpLastBatch = null; qpLastPayId = null;
       refreshAfterPayment();
       smToast('↩️ 已刪掉剛剛登記的');
@@ -8718,7 +8675,7 @@
       let s = students.find(x => x.id === qpStudentId);
       if (!s) return;
       let c = qpCollectSummary();
-      if (!c.collecting && !c.unpaidCount) return;
+      if (!c.collecting) return;
       let date = document.getElementById('qp-date').value;
       if (!date) { alert('請選擇繳費日期！'); return; }
       let lessons = null, amount;
@@ -8728,58 +8685,46 @@
         if (lessonsRaw === '' || isNaN(lessons) || lessons === 0) { alert('請輸入學費的堂數（可以是小數，例如 0.5；修正錯誤時也可以輸入負數）！\n這次沒收學費的話，把「學費」的勾勾取消。'); return; }
         amount = parsePayAmount(document.getElementById('qp-amount').value);
         if (amount === null) { alert('實收金額請輸入 0 以上的數字，或是留空！'); return; }
-      }
-      let fees = c.feesOn ? qpReadFees() : { plan: [], problems: [] };
-      if (fees.problems.length) { alert('還有幾個地方要補：\n\n' + fees.problems.join('\n')); return; }
-      let collectIds = c.feesOn ? Array.from(document.querySelectorAll('#qp-pending .qp-pend-cb')).filter(cb => cb.checked).map(cb => cb.dataset.id) : [];
-      if (!c.tuitionOn && !fees.plan.length && !collectIds.length) { alert('請勾選學費，或在雜費加一項、勾選要收的未收款！'); return; }
-      // 防呆：可能重複登記的，先列出已經記過的，讓你決定
-      let dups = findPossibleDupPayments(s.id, date, lessons, amount, fees.plan.map(p => p.st.name));
-      let dupOk = false;
-      if (dups.length) {
-        let ans = await smDialog({ title: '⚠️ 可能重複登記', msg: s.name + ' 已經登記過：\n' + dups.join('\n') + '\n\n這次要登記的是另一筆嗎？', buttons: [{ label: '是同一筆，不用再記', value: null, kind: 'cancel' }, { label: '是另一筆，照樣登記', value: 'ok', kind: 'primary' }] });
-        if (!ans) return;
-        dupOk = true; // 你確認過不是重複，收款紀錄就不會再把它標成「可能重複」
+        // 防呆：可能重複登記的，先列出已經記過的，讓你決定
+        let dups = findPossibleDupPayments(s.id, date, lessons, amount, []);
+        if (dups.length) {
+          let ans = await smDialog({ title: '⚠️ 可能重複登記', msg: s.name + ' 已經登記過：\n' + dups.join('\n') + '\n\n這次要登記的是另一筆嗎？', buttons: [{ label: '是同一筆，不用再記', value: null, kind: 'cancel' }, { label: '是另一筆，照樣登記', value: 'ok', kind: 'primary' }] });
+          if (!ans) return;
+          c.dupOk = true; // 你確認過不是重複，收款紀錄就不會再把它標成「可能重複」
+        }
       }
       let rec = null;
       if (c.tuitionOn) {
         rec = { id: generateId(), studentId: s.id, studentName: s.name, date: date, lessons: lessons, note: document.getElementById('qp-note').value.trim(), createdAt: new Date().toISOString() };
         if (amount !== undefined) rec.amount = amount;
-        if (dupOk) rec.dupOk = true;
+        if (c.dupOk) rec.dupOk = true;
         paymentRecords.push(rec);
         savePaymentToMemory();
       }
-      let collected = [];
-      collectIds.forEach(id => { let m = materialSales.find(x => x.id === id); if (m && m.unpaid) { markSalePaid(m, date, rec ? rec.id : null); collected.push(m); } });
-      let created = [], defaultsChanged = false;
-      fees.plan.forEach(p => {
-        let extra = {};
-        if (p.paid && rec) extra.payId = rec.id;
-        if (!p.paid) extra.unpaid = true;
-        if (dupOk) extra.dupOk = true;
-        created.push(createSaleRecord({ st: p.st, unit: p.unit, manualCost: p.manualCost, buyer: s.name, buyerId: s.id }, date, '', extra));
-        if (p.st.kind === 'inv' || p.st.kind === 'short') { applyDefaultPrice(p.st.name, 'price', p.unit, p.pd, p.eff); defaultsChanged = true; }
+      let collected = [], receipt = [], changedSale = false, changedRental = false;
+      c.items.forEach(p => {
+        if (p.kind === 'rental') { markRentalPaid(p.ref, date); if (rec) p.ref.payId = rec.id; changedRental = true; }
+        else { markSalePaid(p.ref, date, rec ? rec.id : null); changedSale = true; }
+        collected.push({ kind: p.kind, id: p.id });
+        receipt.push(feeOfPend(p));
       });
-      if (defaultsChanged) saveSettingsToMemory();
-      if (collected.length || created.length) afterInventoryChange();
-      let paidSales = collected.concat(created.filter(m => !m.unpaid)), newUnpaid = created.filter(m => m.unpaid);
-      qpLastBatch = { studentId: s.id, payId: rec ? rec.id : null, saleIds: created.map(m => m.id), collectedIds: collected.map(m => m.id), paidSaleIds: paidSales.map(m => m.id) };
+      if (changedSale) afterInventoryChange();
+      if (changedRental) { saveRentalToMemory(); afterRentalChange(); }
+      qpLastBatch = { studentId: s.id, payId: rec ? rec.id : null, collected: collected, receipt: receipt };
       qpLastPayId = rec ? rec.id : null;
       qpDoneStudentId = s.id;
       let env = buildTuitionEnvelope(s);
       let after = env.unpaidTotal > ENV_EPS ? '⚠️ 還欠 ' + env.unpaidTotal + ' 堂'
         : env.creditLeft > ENV_EPS ? '目前預繳剩 ' + env.creditLeft + ' 堂' + (env.projectedEnd && env.unscheduled <= ENV_EPS ? '，預計上到 <b>' + envDateLabel(env.projectedEnd) + '</b>' : '')
         : '目前已結清';
-      let rest = pendingSalesOf(s.id);
+      let rest = pendingFeesOf(s.id);
       if (rest.length) after += '<br>📌 ' + escHTML(pendingLineText(rest));
-      let got = !!rec || paidSales.length > 0;
-      let lines = [(got ? '✅ 已登記「' : '📌 已記錄「') + escHTML(s.name) + '」'];
+      let lines = ['✅ 已登記「' + escHTML(s.name) + '」'];
       if (rec) lines.push('📖 學費 ' + lessons + ' 堂' + (amount !== undefined ? '・NT$ ' + amount.toLocaleString() : ''));
-      paidSales.forEach(m => lines.push('📚 ' + escHTML(saleItemLabel(m)) + '・NT$ ' + Math.round(m.salePrice).toLocaleString() + '（已收款）'));
-      newUnpaid.forEach(m => lines.push('📌 ' + escHTML(saleItemLabel(m)) + '・NT$ ' + Math.round(m.salePrice).toLocaleString() + '（未收款）'));
-      if ((rec ? 1 : 0) + paidSales.length >= 2 && (!rec || amount !== undefined)) lines.push('<b>💰 這次一共收 NT$ ' + Math.round((amount || 0) + paidSales.reduce((t, m) => t + Number(m.salePrice), 0)).toLocaleString() + '</b>');
+      c.items.forEach(p => lines.push('🧾 ' + escHTML(p.name) + '・NT$ ' + Math.round(p.amount).toLocaleString()));
+      if ((rec ? 1 : 0) + c.items.length >= 2 && (!rec || amount !== undefined)) lines.push('<b>💰 這次一共收 NT$ ' + Math.round((amount || 0) + c.paidFees).toLocaleString() + '</b>');
       document.getElementById('qp-done-text').innerHTML = lines.join('<br>') + '<br>' + after;
-      document.getElementById('qp-copy-btn').style.display = got ? 'block' : 'none';
+      document.getElementById('qp-copy-btn').style.display = 'block';
       quickPayShow('done');
       refreshAfterPayment();
     }
@@ -9545,7 +9490,7 @@
       let projectedEnd = null;
       periods.forEach(x => { if (x.projected.length) projectedEnd = x.projected[x.projected.length - 1].item.date; });
 
-      // 書籍雜費：歸到「那時候正在用」的那一期（照這一期第一堂課的日期判斷，還沒對應到課的就用繳費日期）
+      // 其他費用：歸到「那時候正在用」的那一期（照這一期第一堂課的日期判斷，還沒對應到課的就用繳費日期）
       periods.forEach(x => { let first = x.uses[0] || x.projected[0]; x.start = first ? first.item.date : x.pay.date; });
       let byStart = periods.slice().sort((a, b) => a.start.localeCompare(b.start));
       let looseSales = [];
@@ -9557,7 +9502,7 @@
         byStart.forEach(x => { if (x.start <= salePaidDate(m)) target = x; });
         target.sales.push(m);
       });
-      let pendingSales = pendingSalesOf(s.id); // 未收款：不算進任何一期
+      let pendingSales = pendingFeesOf(s.id); // 未收款（其他費用、琴房租借）：不算進任何一期
 
       return {
         periods, unpaid, creditLeft, projectedEnd, looseSales, pendingSales,
@@ -9691,7 +9636,7 @@
         summary += '</span>';
       } else summary = '<span style="color:var(--c-muted);">✅ 已結清</span>';
       html += `<div class="env-summary">${summary}</div>`;
-      if (env.pendingSales.length) html += `<div class="env-pending"><div class="env-pending-head">📌 ${env.pendingSales.length} 筆未收款</div>${env.pendingSales.map(m => `<div class="env-pend-row" onclick="openCollectModal('${m.id}')"><span>${escHTML(saleItemLabel(m))}<small>${envShortDate(m.date)} 給</small></span><b>${moneyShort(m.salePrice)}</b></div>`).join('')}</div>`;
+      if (env.pendingSales.length) html += `<div class="env-pending"><div class="env-pending-head">📌 ${env.pendingSales.length} 筆未收款</div>${env.pendingSales.map(p => `<div class="env-pend-row" onclick="openPendItem('${p.kind}', '${p.id}')"><span>${escHTML(p.name)}<small>${envShortDate(p.date)}</small></span><b>${moneyShort(p.amount)}</b></div>`).join('')}</div>`;
 
       if (env.unpaid.length) {
         html += `<div class="env-period env-unpaid"><div class="env-period-head"><span>⚠️ 還沒有繳費對應的課</span><span class="env-amt" style="color:var(--c-accent-text);">${env.unpaidTotal} 堂</span></div><div class="env-chips">${env.unpaid.map(u => envChipHTML(u, 'unpaid')).join('')}</div></div>`;
@@ -9706,7 +9651,7 @@
         let cls = x.left <= ENV_EPS ? 'env-done' : 'env-active';
         let amt = hasPayAmount(p) ? `<span class="env-amt">NT$ ${Number(p.amount).toLocaleString()}</span>` : `<span class="env-amt-missing" onclick="openPayEditModal('${p.id}')">＋記金額</span>`;
         let chips = x.uses.map(u => envChipHTML(u, 'used')).join('') + x.projected.map(u => envChipHTML(u, 'proj')).join('');
-        let salesHTML = x.sales.length ? `<div class="env-sub">📚 書籍雜費：${envSalesText(x.sales)}${x.sales.length > 1 ? '，共 NT$ ' + envSalesTotal(x.sales).toLocaleString() : ''}</div>` : '';
+        let salesHTML = x.sales.length ? `<div class="env-sub">🧾 其他費用：${envSalesText(x.sales)}${x.sales.length > 1 ? '，共 NT$ ' + envSalesTotal(x.sales).toLocaleString() : ''}</div>` : '';
         return `<div class="env-period ${cls}">
           <div class="env-period-head"><span>💰 ${envDateLabel(p.date)} 繳 ${x.total} 堂</span>${amt}</div>
           ${p.note ? `<div class="env-sub" style="color:var(--c-muted2);">${escHTML(p.note)}</div>` : ''}
@@ -9721,7 +9666,7 @@
         html += `<div id="env-older-${s.id}" style="display:none;">${ordered.slice(SHOW).map(periodHTML).join('')}</div>`;
         html += `<button class="small-btn" style="width:100%; background-color:var(--c-sand); color:var(--c-text); padding:8px;" onclick="let el=document.getElementById('env-older-${s.id}'); let open = el.style.display==='none'; el.style.display = open ? 'block' : 'none'; this.innerText = open ? '收起較早的紀錄' : '顯示較早的 ${ordered.length - SHOW} 筆'">顯示較早的 ${ordered.length - SHOW} 筆</button>`;
       }
-      if (env.looseSales.length) html += `<div class="env-sub" style="margin-top:8px;">📚 書籍雜費：${envSalesText(env.looseSales)}</div>`;
+      if (env.looseSales.length) html += `<div class="env-sub" style="margin-top:8px;">🧾 其他費用：${envSalesText(env.looseSales)}</div>`;
       html += '</div>';
       return html;
     }
@@ -9732,7 +9677,7 @@
       let tags = [label, partial].filter(Boolean).join('・');
       return envShortDate(u.item.date) + (tags ? '（' + tags + '）' : '');
     }
-    function buildTuitionMessage(s, env, payId) {
+    function buildTuitionMessage(s, env, payId, fees) {
       let fee = Number(s.fee) || 0;
       let studio = (appSettings.studioName || '').trim();
       let lines = [(studio ? '【' + studio + '】' : '') + s.name + ' 學費紀錄'];
@@ -9744,7 +9689,7 @@
       }
       targets.forEach(x => {
         lines.push('');
-        if (payId) payBlockLines({ lessons: x.total, amount: hasPayAmount(x.pay) ? Number(x.pay.amount) : undefined }, x.sales.map(m => ({ name: m.itemName, qty: m.quantity, amount: m.salePrice }))).forEach(l => lines.push(l));
+        if (payId) payBlockLines({ lessons: x.total, amount: hasPayAmount(x.pay) ? Number(x.pay.amount) : undefined }, fees || x.sales.map(m => ({ name: m.itemName, qty: m.quantity, amount: m.salePrice }))).forEach(l => lines.push(l));
         else lines.push('💰 ' + envShortDate(x.pay.date) + ' 繳 ' + x.total + ' 堂' + (hasPayAmount(x.pay) ? '（NT$ ' + Number(x.pay.amount).toLocaleString() + '）' : ''));
         let carry = x.uses.filter(u => u.item.kind === 'adjust' && u.item.fromDates && u.item.fromDates.length);
         carry.forEach(u => lines.push('舊方案欠繳：' + u.item.fromDates.map(envShortDate).join('、') + '（' + u.amount + ' 堂）'));
@@ -9756,7 +9701,7 @@
         if (overdue.length) next = overdue.concat(next);
         if (next.length) lines.push('接下來：' + next.join('、'));
         if (x.rest > ENV_EPS) lines.push('還有 ' + x.rest + ' 堂之後再排');
-        if (!payId && x.sales.length) lines.push('📚 書籍雜費：' + x.sales.map(m => m.itemName + (Number(m.quantity) > 1 ? ' ×' + m.quantity : '') + ' NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString()).join('、'));
+        if (!payId && x.sales.length) lines.push('其他費用：' + x.sales.map(m => m.itemName + (Number(m.quantity) > 1 ? ' ×' + m.quantity : '') + ' NT$ ' + Math.round(Number(m.salePrice) || 0).toLocaleString()).join('、'));
       });
       if (!payId && env.unpaid.length) {
         lines.push('');
@@ -9838,49 +9783,6 @@
     // ============ 學費袋結束 ============
 
     // 單一學生卡片的完整 HTML，篩選/排序完成後每個分組都呼叫這個函式產生卡片，不用重複寫三份
-    function buildPaymentCardHTML(s, debit, credit, balance, fee, idPrefix, env) {
-      idPrefix = idPrefix || '';
-      let cardClass = 'card payment-card';
-      let statusHTML = '';
-
-      if (balance > 0) {
-        cardClass += ' payment-owed';
-        statusHTML = `<div style="color:var(--c-accent-text); font-weight:bold;">⚠️ 尚未繳費：${balance} 堂（約 NT$ ${Math.round(balance * fee).toLocaleString()}）</div>`;
-      } else if (balance < 0) {
-        cardClass += ' payment-settled';
-        let projNote = (env && env.projectedEnd && env.unscheduled <= ENV_EPS) ? `<div style="color:var(--c-primary-text); font-size:13px; margin-top:2px;">📅 預計上到 ${envDateLabel(env.projectedEnd)}</div>` : '';
-        statusHTML = `<div style="color:var(--c-primary-text); font-weight:bold;">✅ 預繳剩餘 ${Math.abs(balance)} 堂</div>${projNote}`;
-      } else {
-        cardClass += ' payment-settled';
-        statusHTML = `<div style="color:var(--c-muted);">✅ 已結清</div>`;
-      }
-
-      let pend = pendingSalesOf(s.id);
-      if (pend.length) {
-        cardClass = cardClass.replace('payment-settled', 'payment-owed');
-        statusHTML += `<div class="pend-line">📌 ${escHTML(pendingLineText(pend))}</div>`;
-      }
-      // 繳費歷史：學費＋雜費，照日期排在一起
-      const histBtns = (edit, del) => `<span style="white-space:nowrap;"><button class="small-btn" style="padding:2px 8px; font-size:11px; margin-left:8px; background-color:var(--c-sand); color:var(--c-text);" onclick="${edit}">編輯</button><button class="small-btn del-btn" style="padding:2px 8px; font-size:11px; margin-left:4px;" onclick="${del}">刪除</button></span>`;
-      let historyRows = paymentRecords.filter(p => p.studentId === s.id).map(p => ({ d: p.date, c: p.createdAt || '', html: `<div class="pay-history-row"><span>${p.date} ・ ${p.lessons} 堂${hasPayAmount(p) ? ' ・ NT$ ' + Number(p.amount).toLocaleString() : ''}${p.note ? '（' + escHTML(p.note) + '）' : ''}</span>${histBtns(`openPayEditModal('${p.id}')`, `deletePaymentRecord('${p.id}', '${idPrefix}')`)}</div>` }))
-        .concat(materialSales.filter(m => m.studentId === s.id && m.date).map(m => ({ d: m.date, c: m.createdAt || '', html: `<div class="pay-history-row"><span>${m.date} ・ 📚 ${escHTML(m.itemName)}${Number(m.quantity) !== 1 ? ' ×' + m.quantity : ''} ・ NT$ ${Math.round(Number(m.salePrice) || 0).toLocaleString()}${m.unpaid ? ' <b class="hist-unpaid">未收款</b>' : (m.paidDate ? '（' + reminderMD(m.paidDate) + ' 收款）' : '')}</span>${histBtns(`openEditSaleModal('${m.id}')`, `deleteSale('${m.id}')`)}</div>` })))
-        .sort((a, b) => (b.d + b.c).localeCompare(a.d + a.c)).map(x => x.html).join('');
-
-      return `
-        <div class="${cardClass}">
-          <div class="student-title">${s.name}</div>
-          <div class="student-detail" style="margin-bottom:8px;">已上課 ${debit} 堂 ｜ 已繳 ${credit} 堂</div>
-          ${statusHTML}
-          <div style="display:flex; gap:8px; margin-top:12px;">
-            <button class="small-btn" style="background-color:var(--c-primary); color:white; flex:1; padding:8px;" onclick="openQuickPay('${s.id}')">💰 登記繳費</button>
-            <button class="small-btn" style="background-color:var(--c-sand); color:var(--c-text); flex:1; padding:8px;" onclick="togglePayHistory('${s.id}', '${idPrefix}')">📜 繳費歷史</button>
-          </div>
-          <div id="${idPrefix}payhist_${s.id}" style="display:none; margin-top:10px;">
-            ${historyRows || '<p style="font-size:12px; color:var(--c-faint);">尚無繳費紀錄</p>'}
-          </div>
-        </div>`;
-    }
-
     // ============ 手機版首頁 Dashboard ============
     let currentDashboardTodayItems = [];
 
@@ -10165,7 +10067,7 @@
     function studentPassesManageFilters(s) {
       if (manageFilters.payment) {
         let balance = getStudentBalance(s.id);
-        if (manageFilters.payment === 'owed' && !(balance > 0) && !pendingSalesOf(s.id).length) return false;
+        if (manageFilters.payment === 'owed' && !(balance > 0) && !pendingFeesOf(s.id).length) return false;
         if (manageFilters.payment === 'prepaid' && !(balance < 0)) return false;
         if (manageFilters.payment === 'settled' && balance !== 0) return false;
       }
@@ -11002,6 +10904,18 @@
         '<div style="display:flex; gap:6px; margin-bottom:6px;"><input type="text" class="form-control settings-cat-input" style="flex:1;" value="' + escHTML(c) + '" placeholder="類別名稱">' +
         '<button class="small-btn" style="padding:0 10px; background-color:var(--c-danger); color:white;" onclick="removeSettingsTodoCategory(' + i + ')">✕</button></div>').join('');
     }
+    let settingsDraftFeeCats = [];
+    function readSettingsFeeCats() {
+      document.querySelectorAll('#settings-fee-cats .settings-feecat-row').forEach((row, i) => { settingsDraftFeeCats[i] = { name: row.querySelector('input[type=text]').value.trim(), stock: row.querySelector('input[type=checkbox]').checked }; });
+    }
+    function renderSettingsFeeCats() {
+      document.getElementById('settings-fee-cats').innerHTML = settingsDraftFeeCats.map((c, i) =>
+        '<div class="settings-feecat-row"><input type="text" class="form-control" value="' + escHTML(c.name) + '" placeholder="類別名稱">' +
+        '<label><input type="checkbox" class="qp-cb"' + (c.stock ? ' checked' : '') + '>需登記進貨</label>' +
+        '<button class="small-btn" style="padding:0 10px; background-color:var(--c-danger); color:white;" onclick="removeSettingsFeeCat(' + i + ')">✕</button></div>').join('');
+    }
+    function addSettingsFeeCat() { readSettingsFeeCats(); settingsDraftFeeCats.push({ name: '', stock: false }); renderSettingsFeeCats(); }
+    function removeSettingsFeeCat(i) { readSettingsFeeCats(); settingsDraftFeeCats.splice(i, 1); renderSettingsFeeCats(); }
     function addSettingsTodoCategory() { readSettingsTodoCategories(); settingsDraftTodoCategories.push(''); renderSettingsTodoCategories(); }
     function removeSettingsTodoCategory(i) { readSettingsTodoCategories(); settingsDraftTodoCategories.splice(i, 1); renderSettingsTodoCategories(); }
 
@@ -11640,12 +11554,7 @@
     function renderStudentDetailPayment() {
       let s = students.find(x => x.id === currentDetailStudentId);
       if (!s) return;
-      let debit = getStudentDebit(s.id);
-      let credit = getStudentCredit(s.id);
-      let balance = Number((debit - credit).toFixed(2));
-      let fee = Number(s.fee) || 0;
-      let env = buildTuitionEnvelope(s);
-      document.getElementById('student-detail-tab-payment').innerHTML = buildPaymentCardHTML(s, debit, credit, balance, fee, 'detail_', env) + buildTuitionEnvelopeHTML(s, env);
+      document.getElementById('student-detail-tab-payment').innerHTML = renderStudentLedger(s) + buildTuitionEnvelopeHTML(s, buildTuitionEnvelope(s));
     }
 
     function showStudentDetailTab(tab) {
@@ -12179,7 +12088,7 @@
       updateRentalPayInfo();
       document.getElementById('rental-modal').style.display = 'flex';
     }
-    function closeRentalModal() { document.getElementById('rental-modal').style.display = 'none'; editingRentalId = null; }
+    function closeRentalModal() { document.getElementById('rental-modal').style.display = 'none'; editingRentalId = null; rentalSavedHook = null; }
     // ---- 輸入框下面的建議按鈕：iPhone（尤其加到主畫面的 App）不會跳出 <datalist> 的選單，改成直接列出可以點的名字 ----
     const suggestChipSources = {
       'rental-renter-chips': () => {
@@ -12211,15 +12120,16 @@
       if (!name) { who.style.display = 'none'; return; }
       let found = findRenterByName(name);
       let partial = rentalData.renters.some(x => x.name && x.name.toLowerCase().includes(name.toLowerCase()));
+      let stu = rentalStudentId({ renterName: name }), stuNote = stu ? '<br>✓ 已對應學生：' + escHTML(name) + '（沒付的會出現在他的收費明細）' : '';
       if (found) {
         who.className = 'who-box who-existing';
-        who.innerHTML = '✅ 已選：<b>' + escHTML(found.name) + '</b>（租借人名單上的人）';
+        who.innerHTML = '✅ 已選：<b>' + escHTML(found.name) + '</b>（租借人名單上的人）' + stuNote;
       } else if (partial) {
         who.className = 'who-box who-new';
         who.innerHTML = '👆 是名單上的人就點上面的名字；都不是的話，就當作 🆕 新的租借人「' + escHTML(name) + '」，按確定後會加進租借人名單。';
       } else {
         who.className = 'who-box who-new';
-        who.innerHTML = '🆕 新的租借人：<b>' + escHTML(name) + '</b>，按確定後會自動加進租借人名單。';
+        who.innerHTML = '🆕 新的租借人：<b>' + escHTML(name) + '</b>，按確定後會自動加進租借人名單。' + stuNote;
       }
       who.style.display = 'block';
     }
@@ -12288,8 +12198,12 @@
         paidDate: (payMode === 'single' && paid) ? (document.getElementById('rental-paid-date').value || formatDate(new Date())) : '',
         password: document.getElementById('rental-password').value.trim(), note: document.getElementById('rental-note').value.trim() });
       saveRentalToMemory();
+      let savedHook = rentalSavedHook;
       closeRentalModal();
       afterRentalChange();
+      refreshAfterPayment();
+      refreshFeesIfVisible();
+      if (savedHook) savedHook();
       if (timeChanged && (r.pwChanged || r.pwSent)) alert('✅ 已更新！\n\n時間或地點改了，記得確認門鎖密碼的設定和通知是不是也要跟著改。');
       else alert(isNew ? '✅ 已新增租借！' : '✅ 已更新租借！');
     }
@@ -13465,7 +13379,7 @@
 
     // ============ 版本更新檢查 ============
     // 每次修改程式、上傳新檔案時，要把這個版本號改掉（任何不一樣的字都可以），手機才會知道有新版本。
-    const APP_VERSION = 'sm-2026.12.19-1';
+    const APP_VERSION = 'sm-2026.12.22-1';
 
     // 加入主畫面的 App 常常直接拿手機裡存的舊檔案，而且沒有重新整理按鈕。
     // 做法：去網路上抓一份「現在的這個網頁」（網址加上時間，強迫不能用舊的），比對裡面寫的版本號，不一樣就提示更新。
