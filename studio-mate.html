@@ -2643,6 +2643,22 @@
 
   <script>
 
+    // ============ 載入時就會用到的常數、狀態（一定要放在最前面）============
+    // 一打開 App 就會先算選單紅點（誰還有未收款），會用到下面這些；放在後面的話，宣告還沒跑到就被用到，整頁會停住變白畫面。
+    const FEE_CATS_DEFAULT = [{ name: '樂器', stock: true }, { name: '伴奏', stock: false, noPass: true }];
+    const FEE_RENTAL = '琴房租借';
+    const FEE_CAT_ICON = { '琴房租借': '🔑', '教材': '📚', '樂器': '🎻', '伴奏': '🎹', '其他': '➕' };
+    const bySaleDate = (a, b) => (a.date + (a.createdAt || '')).localeCompare(b.date + (b.createdAt || ''));
+    const byPendDate = (a, b) => (a.date + (a.ref.createdAt || '')).localeCompare(b.date + (b.ref.createdAt || ''));
+    let feeCtx = null;
+    let rentalSavedHook = null;
+    let feesMonth = null, feesFilter = 'all';
+    let ledgerView = 'month', ledgerMonth = null, ledgerStudentId = null;
+    const INCOME_KINDS = [['all', '全部'], ['tuition', '學費'], ['other', '其他費用']];
+    let qpLastBatch = null; // 剛剛那次登記了什麼：{ studentId, payId, collected: [{ kind, id }] }（「登記錯了，刪掉這次」用）
+    let qpCheckAll = false; // 從收費明細按「收款」打開：未收款全部先勾好
+    let settingsDraftFeeCats = [];
+
     // ============ App 自己的提示框（取代手機原生的跳窗） ============
     // 原生跳窗在 iPhone 上會顯示網址、每次都要按「好」才會消失，看起來不像 App。
     // - 成功訊息（✅ 開頭、短短一句）：畫面下方浮出一行小提示，兩秒後自己消失，不用按
@@ -5985,14 +6001,11 @@
     // ============ 🧾 其他費用：類別 ============
     // 固定：琴房租借（用琴房租借表單）、教材（需登記進貨）、其他（不需登記進貨）
     // 可以自己改的：appSettings.feeCats = [{ name, stock: 需登記進貨, noPass: 不能勾代付 }]，預設樂器、伴奏
-    const FEE_CATS_DEFAULT = [{ name: '樂器', stock: true }, { name: '伴奏', stock: false, noPass: true }];
-    const FEE_RENTAL = '琴房租借';
     function customFeeCats() { return Array.isArray(appSettings.feeCats) ? appSettings.feeCats : FEE_CATS_DEFAULT; }
     function feeCatList() { return [{ name: '教材', stock: true, fixed: true }].concat(customFeeCats().filter(c => c && c.name && c.name !== '教材' && c.name !== '其他' && c.name !== FEE_RENTAL), [{ name: '其他', stock: false, fixed: true }]); }
     function feeCatOf(name) { return feeCatList().find(c => c.name === name) || null; }
     // 一筆其他費用屬於哪個類別：舊紀錄沒有類別，從庫存賣的算教材、其他的算其他
     function saleCat(m) { return m.cat || (m.fromInventory !== false ? '教材' : '其他'); }
-    const FEE_CAT_ICON = { '琴房租借': '🔑', '教材': '📚', '樂器': '🎻', '伴奏': '🎹', '其他': '➕' };
     function feeCatIcon(name) { return FEE_CAT_ICON[name] || '🏷️'; }
     function feeCatTag(name) { return name === FEE_RENTAL ? '琴房' : name; }
 
@@ -6042,7 +6055,6 @@
     // 舊的銷售紀錄沒有這個欄位＝當場收款；沒有 paidDate＝收款日就是銷售日。
     function saleIsUnpaid(m) { return !!(m && m.unpaid); }
     function salePaidDate(m) { return m.paidDate || m.date; }
-    const bySaleDate = (a, b) => (a.date + (a.createdAt || '')).localeCompare(b.date + (b.createdAt || ''));
     // 琴房租借對應到哪位學生：租借人的名字跟某位學生完全一樣（在學的優先；同名的不算）
     function rentalStudentId(r) {
       let name = (r.renterName || '').trim();
@@ -6060,7 +6072,6 @@
     // 未收款（統一格式）：{ kind: 'sale' | 'rental', id, date, name, amount, cat, ref }
     function pendItemOfSale(m) { return { kind: 'sale', id: m.id, date: m.date, name: saleItemLabel(m), amount: Number(m.salePrice) || 0, cat: saleCat(m), who: m.buyerName || '', sid: m.studentId || null, ref: m }; }
     function pendItemOfRental(r) { return { kind: 'rental', id: r.id, date: r.date, name: '琴房 ' + rentalLabel(r), amount: Number(r.amount) || 0, cat: FEE_RENTAL, who: r.renterName || '', sid: rentalStudentId(r), ref: r }; }
-    const byPendDate = (a, b) => (a.date + (a.ref.createdAt || '')).localeCompare(b.date + (b.ref.createdAt || ''));
     function pendingFeesOf(studentId) {
       if (!studentId) return [];
       return materialSales.filter(m => m.unpaid && m.studentId === studentId).map(pendItemOfSale)
@@ -6443,7 +6454,6 @@
 
     // ============ 🧾 其他費用：選類別、表單（新增／編輯） ============
     // ctx：{ studentId, date, fromQp, editId }
-    let feeCtx = null;
     function catAllowsPass(name) { return name !== '伴奏' && name !== FEE_RENTAL; }
     function openFeeCatPicker(ctx) {
       feeCtx = Object.assign({}, ctx || {});
@@ -6480,7 +6490,6 @@
       openFeeForm(Object.assign({}, feeCtx, { cat: name }));
     }
     // 琴房租借：用原本的租借表單（要佔時間、工作室）；租借人帶這位學生
-    let rentalSavedHook = null;
     function openRentalForFee(ctx) {
       let st = ctx.studentId && students.find(x => x.id === ctx.studentId);
       openRentalModal(null, ctx.date || null);
@@ -7375,7 +7384,6 @@
 
 
     // ============ 🧾 其他費用頁：依類別、月份看所有人的其他費用（含琴房租借），可以新增 ============
-    let feesMonth = null, feesFilter = 'all';
     function openFeesPage() { if (!feesMonth) feesMonth = getCurrentMonthStr(); showPage('fees-page'); }
     function shiftFeesMonth(n) {
       let p = (feesMonth || getCurrentMonthStr()).split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1);
@@ -7434,7 +7442,6 @@
     function refreshFeesIfVisible() { refreshIncomeIfVisible(); }
 
     // ============ 📒 學生的收費明細：學費（照上課日期）＋其他費用＋琴房租借 ============
-    let ledgerView = 'month', ledgerMonth = null, ledgerStudentId = null;
     function lessonDatesText(items) {
       let n = Math.round(items.reduce((t, u) => t + u.amount, 0) * 100) / 100;
       let ds = items.map(u => u.item.kind === 'adjust' ? envAdjustLabel(u.item.note) : envShortDate(u.item.date));
@@ -7505,7 +7512,6 @@
     // ============ 📋 收款紀錄表：學費、其他費用、琴房租金，照日期列出來 ============
     // 只是把各處已經存的紀錄集中起來看，不另外存資料；點一筆就打開它原本的修改視窗
     let incomeMonth = null, incomeKind = 'all';
-    const INCOME_KINDS = [['all', '全部'], ['tuition', '學費'], ['other', '其他費用']];
     function openIncomePage(monthStr) { if (monthStr) incomeMonth = monthStr; if (!incomeMonth) incomeMonth = getCurrentMonthStr(); showPage('income-page'); }
     function shiftIncomeMonth(n) {
       let p = (incomeMonth || getCurrentMonthStr()).split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1);
@@ -8403,8 +8409,6 @@
     // ============ 快速登記繳費（月曆、點名視窗、團體課、首頁都能直接打開）============
     // 表單跟學生詳細資料裡的「💰 登記繳費」完全一樣，只是不用先繞到學生名單找人。
     let qpStudentId = null, qpDoneStudentId = null, qpLastPayId = null, qpLocked = false, qpFromPicker = false;
-    let qpLastBatch = null; // 剛剛那次登記了什麼：{ studentId, payId, collected: [{ kind, id }] }（「登記錯了，刪掉這次」用）
-    let qpCheckAll = false; // 從收費明細按「收款」打開：未收款全部先勾好
     function openQuickPayAll(studentId) { qpCheckAll = true; openQuickPay(studentId); qpCheckAll = false; }
     function isAnyOtherModalOpen() {
       return Array.from(document.querySelectorAll('[id$="-modal"]')).some(el => el.id !== 'quickpay-modal' && (el.style.display === 'flex' || el.style.display === 'block'));
@@ -10904,7 +10908,6 @@
         '<div style="display:flex; gap:6px; margin-bottom:6px;"><input type="text" class="form-control settings-cat-input" style="flex:1;" value="' + escHTML(c) + '" placeholder="類別名稱">' +
         '<button class="small-btn" style="padding:0 10px; background-color:var(--c-danger); color:white;" onclick="removeSettingsTodoCategory(' + i + ')">✕</button></div>').join('');
     }
-    let settingsDraftFeeCats = [];
     function readSettingsFeeCats() {
       document.querySelectorAll('#settings-fee-cats .settings-feecat-row').forEach((row, i) => { settingsDraftFeeCats[i] = { name: row.querySelector('input[type=text]').value.trim(), stock: row.querySelector('input[type=checkbox]').checked }; });
     }
@@ -11978,7 +11981,6 @@
     }
     // 租借前一週內還沒改密碼，就要提醒
     function rentalNeedsPassword(r) { let n = daysUntil(r.date); return !r.pwChanged && n >= 0 && n <= 7; }
-    function rentalHours(r) { return Number(((Number(r.duration) || 0) / 60).toFixed(2)); }
     function getRenterBalance(renterId, excludeRentalId) {
       let bought = rentalData.purchases.filter(p => p.renterId === renterId).reduce((t, p) => t + (Number(p.hours) || 0), 0);
       let used = rentalData.rentals.filter(r => r.renterId === renterId && r.payMode === 'prepaid' && r.id !== excludeRentalId).reduce((t, r) => t + rentalHours(r), 0);
@@ -13379,7 +13381,7 @@
 
     // ============ 版本更新檢查 ============
     // 每次修改程式、上傳新檔案時，要把這個版本號改掉（任何不一樣的字都可以），手機才會知道有新版本。
-    const APP_VERSION = 'sm-2026.12.22-1';
+    const APP_VERSION = 'sm-2026.12.23-1';
 
     // 加入主畫面的 App 常常直接拿手機裡存的舊檔案，而且沒有重新整理按鈕。
     // 做法：去網路上抓一份「現在的這個網頁」（網址加上時間，強迫不能用舊的），比對裡面寫的版本號，不一樣就提示更新。
